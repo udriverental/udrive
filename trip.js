@@ -86,7 +86,8 @@
       legEl.classList.toggle('active', open && stage === d);
       if (v) {
         const date = fromIso(v);
-        btn.innerHTML = `${date.toLocaleDateString(loc, { weekday: 'short', day: 'numeric', month: 'short' })} <small>${date.getFullYear()}</small>`;
+        // Day and month large, weekday and year on a small line under it: short enough never to wrap.
+        btn.innerHTML = `${date.toLocaleDateString(loc, { day: 'numeric', month: 'short' })}<small>${date.toLocaleDateString(loc, { weekday: 'long' })} ${date.getFullYear()}</small>`;
         legEl.classList.remove('f-missing');
       } else {
         btn.textContent = s.choose;

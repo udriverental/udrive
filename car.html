@@ -27,6 +27,7 @@
   <link rel="apple-touch-icon" href="brand_assets/udrive-icon.png" />
   <script src="cars-data.js"></script>
 <script src="app-cars.js?v=1"></script>
+<script src="trip.js?v=1"></script>
 <script src="visit.js?v=1" defer></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -405,6 +406,7 @@
     }
     .notfound a:hover { background: var(--or-d); transform: translateY(-1px); }
   </style>
+<link rel="stylesheet" href="trip.css?v=1" />
 </head>
 <body>
 
@@ -444,11 +446,9 @@
       featuresTitle:'Features',
       bookTitle:'Book this car',
       labelLoc:'📍 Pickup Location',
-      airportPlaceholder:'Select airport…',
-      airportTia:'🇦🇱 Tirana Airport — TIA',
-      airportPrn:'🇽🇰 Pristina Airport — PRN',
-      labelPd:'📅 Pickup Date', labelPt:'⏰ Pickup Time',
-      labelRd:'📅 Return Date', labelRt:'⏰ Return Time',
+      airportTia:'🇦🇱 Tirana Airport',
+      airportPrn:'🇽🇰 Pristina Airport',
+      alertLoc:'Choose your pickup airport',
       sumDur:'Duration', sumRate:'Rate', sumTotal:'Total',
       sumDays:(d)=>`${d} day${d!==1?'s':''}`,
       sumRateVal:(p)=>`€${p}/day`,
@@ -457,7 +457,6 @@
       bookingNote:'💳 No credit card · Cash deposit · Returned instantly on key handover',
       copyBtn:"🔗 Copy this car's link",
       copyToast:'Link copied!', copyToastFail:'Could not copy.',
-      alertFill:'Please fill in all details before confirming.',
       alertDates:'Return date must be after pickup date.',
       notFoundTitle:'Car not found',
       notFoundBody:"The link you opened doesn't match any car in our fleet. It may have been removed or the link is mistyped.",
@@ -491,11 +490,9 @@
       featuresTitle:'Veçoritë',
       bookTitle:'Rezervoni këtë makinë',
       labelLoc:'📍 Pika e Marrjes',
-      airportPlaceholder:'Zgjidh aeroportin…',
-      airportTia:'🇦🇱 Aeroporti i Tiranës — TIA',
-      airportPrn:'🇽🇰 Aeroporti i Prishtinës — PRN',
-      labelPd:'📅 Data e Marrjes', labelPt:'⏰ Ora e Marrjes',
-      labelRd:'📅 Data e Kthimit', labelRt:'⏰ Ora e Kthimit',
+      airportTia:'🇦🇱 Aeroporti i Tiranës',
+      airportPrn:'🇽🇰 Aeroporti i Prishtinës',
+      alertLoc:'Zgjidhni aeroportin e marrjes',
       sumDur:'Kohëzgjatja', sumRate:'Tarifa', sumTotal:'Totali',
       sumDays:(d)=>`${d} ditë`,
       sumRateVal:(p)=>`€${p}/ditë`,
@@ -504,7 +501,6 @@
       bookingNote:'💳 Pa kartë krediti · Depozitë cash · Kthim i menjëhershëm',
       copyBtn:'🔗 Kopjo linkun e kësaj makine',
       copyToast:'Linku u kopjua!', copyToastFail:'Nuk u kopjua dot.',
-      alertFill:'Ju lutemi plotësoni të gjitha të dhënat para konfirmimit.',
       alertDates:'Data e kthimit duhet të jetë pas datës së marrjes.',
       notFoundTitle:'Makina nuk u gjet',
       notFoundBody:'Linku që hapet nuk përputhet me asnjë makinë në flotën tonë. Mund të jetë hequr ose linku është gabim.',
@@ -537,11 +533,9 @@
       featuresTitle:'المميزات',
       bookTitle:'احجز هذه السيارة',
       labelLoc:'📍 موقع الاستلام',
-      airportPlaceholder:'اختر المطار…',
-      airportTia:'🇦🇱 مطار تيرانا — TIA',
-      airportPrn:'🇽🇰 مطار بريشتينا — PRN',
-      labelPd:'📅 تاريخ الاستلام', labelPt:'⏰ وقت الاستلام',
-      labelRd:'📅 تاريخ الإرجاع', labelRt:'⏰ وقت الإرجاع',
+      airportTia:'🇦🇱 مطار تيرانا',
+      airportPrn:'🇽🇰 مطار بريشتينا',
+      alertLoc:'اختر مطار الاستلام',
       sumDur:'المدة', sumRate:'السعر', sumTotal:'الإجمالي',
       sumDays:(d)=>`${d} يوم`,
       sumRateVal:(p)=>`€${p}/يوم`,
@@ -550,7 +544,6 @@
       bookingNote:'💳 بدون بطاقة ائتمان · وديعة نقدية · تُرجع فوراً عند التسليم',
       copyBtn:'🔗 انسخ رابط هذه السيارة',
       copyToast:'تم نسخ الرابط!', copyToastFail:'تعذر النسخ.',
-      alertFill:'يرجى ملء جميع التفاصيل قبل التأكيد.',
       alertDates:'يجب أن يكون تاريخ الإرجاع بعد تاريخ الاستلام.',
       notFoundTitle:'لم يتم العثور على السيارة',
       notFoundBody:'الرابط الذي فتحته لا يطابق أي سيارة في أسطولنا. ربما تمت إزالتها أو أن الرابط غير صحيح.',
@@ -722,29 +715,15 @@
 
             <div class="form-grid">
               <div class="mg-full">
-                <label class="f-label" for="m-loc">${t.labelLoc}</label>
-                <select class="f-input" id="m-loc">
-                  <option value="">${t.airportPlaceholder}</option>
-                  <option value="Tirana International Airport (TIA)">${t.airportTia}</option>
-                  <option value="Pristina Airport (PRN)">${t.airportPrn}</option>
-                </select>
+<span class="f-label" id="m-loc-label">${t.labelLoc}</span>
+        <div class="loc-pick" id="m-loc-pick" role="radiogroup" aria-labelledby="m-loc-label">
+          <button type="button" class="loc-btn" role="radio" aria-checked="false" data-loc="Tirana International Airport (TIA)">${t.airportTia}</button>
+          <button type="button" class="loc-btn" role="radio" aria-checked="false" data-loc="Pristina Airport (PRN)">${t.airportPrn}</button>
+        </div>
+        <div class="loc-err">${t.alertLoc}</div>
+        <input type="hidden" id="m-loc" value="" />
               </div>
-              <div>
-                <label class="f-label" for="m-pd">${t.labelPd}</label>
-                <input type="date" class="f-input" id="m-pd" />
-              </div>
-              <div>
-                <label class="f-label" for="m-pt">${t.labelPt}</label>
-                <input type="time" class="f-input" id="m-pt" value="10:00" />
-              </div>
-              <div>
-                <label class="f-label" for="m-rd">${t.labelRd}</label>
-                <input type="date" class="f-input" id="m-rd" />
-              </div>
-              <div>
-                <label class="f-label" for="m-rt">${t.labelRt}</label>
-                <input type="time" class="f-input" id="m-rt" value="10:00" />
-              </div>
+              <div class="mg-full" id="trip-dates"></div>
             </div>
 
             <div class="summary" id="summary" style="display:none">
@@ -914,6 +893,7 @@
 
   // ── Booking ──
   function initBooking() {
+    Trip.mount();   // builds the Pickup / Return blocks inside #trip-dates
     const fmt = d => {
       const y = d.getFullYear();
       const m = String(d.getMonth() + 1).padStart(2, '0');
@@ -927,6 +907,7 @@
     const mRd = document.getElementById('m-rd');
     mPd.min = fmt(today); mRd.min = fmt(today);
     mPd.value = fmt(tomorrow); mRd.value = fmt(weekOut);
+    Trip.restore();   // a trip typed earlier (here or on the home page) wins over the default week
     ['m-pd','m-pt','m-rd','m-rt'].forEach(id =>
       document.getElementById(id).addEventListener('change', calcSummary)
     );
@@ -965,7 +946,7 @@
     const rd  = document.getElementById('m-rd').value;
     const rt  = document.getElementById('m-rt').value || '00:00';
     const t = T[lang] || T.en;
-    if (!loc || !pd || !rd) { alert(t.alertFill); return; }
+    if (!Trip.check()) return;   // marks a missing airport or date in red
     const pickup = new Date(`${pd}T${pt}`);
     const ret    = new Date(`${rd}T${rt}`);
     if (ret <= pickup) { alert(t.alertDates); return; }

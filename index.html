@@ -666,6 +666,7 @@
     /* Solid so the category stays readable on any photo. */
     .cat-economy, .cat-suv, .cat-luxury, .cat-van { background: rgba(7,7,15,0.78); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
   </style>
+<link rel="stylesheet" href="trip.css?v=1" />
 </head>
 <body>
 
@@ -1053,6 +1054,17 @@ const T = {
     prnName:'Pristina International Airport', prnIata:'PRN · Adem Jashari',
     prnDesc:"Serving Kosovo's capital and the wider region. Full fleet available at Pristina Airport — Gulf, Albanian, and international guests welcome.",
     locOpen:'🕐 Open 24 / 7 — Always Available',
+    mTitle:'Book Your Car', labelLoc:'📍 Pickup Location', airportTia:'🇦🇱 Tirana Airport', airportPrn:'🇽🇰 Pristina Airport', alertLoc:'Choose your pickup airport',
+    sumDur:'Duration', sumRate:'Rate', sumTotal:'Total', mNote:'💳 No credit card · Cash deposit · Returned instantly on key handover',
+    alertDates:'Return date must be after pickup date.',
+    sumDays:(d)=>`${d} day${d!==1?'s':''}`, sumRateVal:(p)=>`${p}€/day`,
+    sumDepLine:(dep)=>`💵 Security deposit: <b>${dep}€</b> — returned in cash immediately when you hand back the keys. No delays.`,
+    waHello:'Hello UDrive! 🚗', waHeader:'*Booking Request*',
+    waCar:(n)=>`🚙 Car: *${n}*`, waPickup:(loc)=>`📍 Pickup: *${loc}*`,
+    waFrom:(d,t)=>`📅 From: *${d} at ${t}*`, waTo:(d,t)=>`📅 To:   *${d} at ${t}*`,
+    waDur:(d)=>`⏱️ Duration: *${d} day${d!==1?'s':''}*`, waRate:(p)=>`💰 Rate: ${p}€/day`,
+    waTotal:(t)=>`💳 Total Rental: *${t}€*`, waDep:(dep)=>`🏦 Deposit: *${dep}€* _(returned in cash on key handover)_`,
+    waPlease:'Please confirm availability. Thank you!',
   },
   sq: {
     navWa:'Na Kontaktoni', navTagline:'🇦🇱 Shqipëri &amp; Kosovë · Marrje në aeroport · Pa kartë 🇽🇰', heroPill:'<span>🇦🇱</span> Shqipëri &amp; Kosovë - Marrje me Qira <span>🇽🇰</span>',
@@ -1074,6 +1086,17 @@ const T = {
     prnName:'Aeroporti Ndërkombëtar i Prishtinës', prnIata:'PRN · Adem Jashari',
     prnDesc:'Duke shërbyer kryeqytetin e Kosovës dhe rajonin e gjerë. Flotëza e plotë disponueshme në Aeroportin e Prishtinës — mysafirë nga Gjiri, shqiptarë dhe ndërkombëtarë të mirëpritur.',
     locOpen:'🕐 Hapur 24/7 — Gjithmonë i Disponueshëm',
+    mTitle:'Rezervoni Makinën', labelLoc:'📍 Pika e Marrjes', airportTia:'🇦🇱 Aeroporti i Tiranës', airportPrn:'🇽🇰 Aeroporti i Prishtinës', alertLoc:'Zgjidhni aeroportin e marrjes',
+    sumDur:'Kohëzgjatja', sumRate:'Tarifa', sumTotal:'Totali', mNote:'💳 Pa kartë krediti · Depozitë cash · Kthim i menjëhershëm',
+    alertDates:'Data e kthimit duhet të jetë pas datës së marrjes.',
+    sumDays:(d)=>`${d} ditë`, sumRateVal:(p)=>`${p}€/ditë`,
+    sumDepLine:(dep)=>`💵 Depozita e sigurisë: <b>${dep}€</b>, kthehet në cash menjëherë sapo dorëzoni çelësat. Pa vonesa.`,
+    waHello:'Përshëndetje UDrive! 🚗', waHeader:'*Kërkesë Rezervimi*',
+    waCar:(n)=>`🚙 Makina: *${n}*`, waPickup:(loc)=>`📍 Marrja: *${loc}*`,
+    waFrom:(d,t)=>`📅 Nga: *${d} në ${t}*`, waTo:(d,t)=>`📅 Deri: *${d} në ${t}*`,
+    waDur:(d)=>`⏱️ Kohëzgjatja: *${d} ditë*`, waRate:(p)=>`💰 Tarifa: ${p}€/ditë`,
+    waTotal:(t)=>`💳 Totali: *${t}€*`, waDep:(dep)=>`🏦 Depozita: *${dep}€* _(kthim në cash sapo dorëzoni çelësat)_`,
+    waPlease:'Ju lutem konfirmoni disponueshmërinë. Faleminderit!',
   },
   ar: {
     navWa:'واتساب', navTagline:'🇦🇱 ألبانيا وكوسوفو · استلام من المطار · بدون بطاقة 🇽🇰', heroPill:'<span>🇦🇱</span> تأجير سيارات — ألبانيا وكوسوفو <span>🇽🇰</span>',
@@ -1095,6 +1118,17 @@ const T = {
     prnName:'مطار بريشتينا الدولي', prnIata:'PRN · آدم ياشاري',
     prnDesc:'نخدم عاصمة كوسوفو والمنطقة الأوسع. أسطول كامل متاح في مطار بريشتينا — مرحباً بالضيوف من الخليج وألبانيا والعالم.',
     locOpen:'🕐 مفتوح 24/7 — متاح دائماً',
+    mTitle:'احجز سيارتك', labelLoc:'📍 مكان الاستلام', airportTia:'🇦🇱 مطار تيرانا', airportPrn:'🇽🇰 مطار بريشتينا', alertLoc:'اختر مطار الاستلام',
+    sumDur:'المدة', sumRate:'السعر', sumTotal:'الاجمالي', mNote:'💳 بدون بطاقة ائتمان · وديعة نقدية · ترجع فورا عند تسليم المفاتيح',
+    alertDates:'تاريخ الارجاع لازم يكون بعد تاريخ الاستلام.',
+    sumDays:(d)=>d===1?'يوم واحد':d===2?'يومين':d<=10?`${d} ايام`:`${d} يوم`, sumRateVal:(p)=>`${p}€ في اليوم`,
+    sumDepLine:(dep)=>`💵 وديعة الامان: <b>${dep}€</b>، ترجع نقدا فور تسليم المفاتيح بدون تأخير.`,
+    waHello:'مرحبا UDrive! 🚗', waHeader:'*طلب حجز*',
+    waCar:(n)=>`🚙 السيارة: *${n}*`, waPickup:(loc)=>`📍 الاستلام: *${loc}*`,
+    waFrom:(d,t)=>`📅 من: *${d} الساعة ${t}*`, waTo:(d,t)=>`📅 الى: *${d} الساعة ${t}*`,
+    waDur:(d)=>`⏱️ المدة: *${d===1?'يوم واحد':d===2?'يومين':d<=10?d+' ايام':d+' يوم'}*`, waRate:(p)=>`💰 السعر: ${p}€ في اليوم`,
+    waTotal:(t)=>`💳 الاجمالي: *${t}€*`, waDep:(dep)=>`🏦 الوديعة: *${dep}€* _(ترجع نقدا عند تسليم المفاتيح)_`,
+    waPlease:'ممكن تأكدون لي التوفر؟ شكرا!',
   },
 };
 
@@ -1135,6 +1169,7 @@ function setLang(code) {
   const t = T[code];
   document.documentElement.lang = code;
   document.documentElement.dir = code === 'ar' ? 'rtl' : 'ltr';
+  if (window.Trip) Trip.render();   // dates in words follow the language
   document.querySelectorAll('[data-i18n]').forEach(el => {
     const k = el.dataset.i18n;
     if (t[k] !== undefined) el.innerHTML = t[k];
@@ -1235,41 +1270,27 @@ function setLang(code) {
   <div class="modal" id="modal">
     <div class="modal-drag"></div>
     <button class="modal-close-btn" onclick="closeModal()" aria-label="Close">✕</button>
-    <h2 class="modal-title">Book Your Car</h2>
+    <h2 class="modal-title" data-i18n="mTitle">Book Your Car</h2>
     <div class="modal-sub" id="modal-sub"></div>
 
     <div class="modal-grid">
       <div class="mg-full">
-        <label class="f-label" for="m-loc">📍 Pickup Location</label>
-        <select class="f-input" id="m-loc">
-          <option value="">Select airport…</option>
-          <option value="Tirana International Airport (TIA)">🇦🇱 Tirana Airport — TIA</option>
-          <option value="Pristina Airport (PRN)">🇽🇰 Pristina Airport — PRN</option>
-        </select>
+<span class="f-label" id="m-loc-label" data-i18n="labelLoc">📍 Pickup Location</span>
+        <div class="loc-pick" id="m-loc-pick" role="radiogroup" aria-labelledby="m-loc-label">
+          <button type="button" class="loc-btn" role="radio" aria-checked="false" data-loc="Tirana International Airport (TIA)" data-i18n="airportTia">🇦🇱 Tirana Airport</button>
+          <button type="button" class="loc-btn" role="radio" aria-checked="false" data-loc="Pristina Airport (PRN)" data-i18n="airportPrn">🇽🇰 Pristina Airport</button>
+        </div>
+        <div class="loc-err" data-i18n="alertLoc">Choose your pickup airport</div>
+        <input type="hidden" id="m-loc" value="" />
       </div>
-      <div>
-        <label class="f-label" for="m-pd">📅 Pickup Date</label>
-        <input type="date" class="f-input" id="m-pd" />
-      </div>
-      <div>
-        <label class="f-label" for="m-pt">⏰ Pickup Time</label>
-        <input type="time" class="f-input" id="m-pt" value="10:00" />
-      </div>
-      <div>
-        <label class="f-label" for="m-rd">📅 Return Date</label>
-        <input type="date" class="f-input" id="m-rd" />
-      </div>
-      <div>
-        <label class="f-label" for="m-rt">⏰ Return Time</label>
-        <input type="time" class="f-input" id="m-rt" value="10:00" />
-      </div>
+      <div class="mg-full" id="trip-dates"></div>
     </div>
 
     <div class="summary" id="summary" style="display:none">
-      <div class="sum-row"><span class="sum-lbl">Duration</span><span class="sum-val" id="s-days">—</span></div>
-      <div class="sum-row"><span class="sum-lbl">Rate</span><span class="sum-val" id="s-rate">—</span></div>
+      <div class="sum-row"><span class="sum-lbl" data-i18n="sumDur">Duration</span><span class="sum-val" id="s-days">—</span></div>
+      <div class="sum-row"><span class="sum-lbl" data-i18n="sumRate">Rate</span><span class="sum-val" id="s-rate">—</span></div>
       <div class="sum-div"></div>
-      <div class="sum-row sum-total"><span class="sum-lbl">Total</span><span class="sum-val" id="s-total">—</span></div>
+      <div class="sum-row sum-total"><span class="sum-lbl" data-i18n="sumTotal">Total</span><span class="sum-val" id="s-total">—</span></div>
       <div class="sum-dep" id="s-dep"></div>
     </div>
 
@@ -1277,10 +1298,11 @@ function setLang(code) {
       <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
       <span data-i18n="waSend">Send Request on WhatsApp</span>
     </button>
-    <div class="modal-note">💳 No credit card · Cash deposit · Returned instantly on key handover</div>
+    <div class="modal-note" data-i18n="mNote">💳 No credit card · Cash deposit · Returned instantly on key handover</div>
   </div>
 </div>
 
+<script src="trip.js?v=1"></script>
 <script>
 // ── BOOKING MODAL LOGIC ──
 let activeCar = null;
@@ -1288,12 +1310,13 @@ let activeCar = null;
 function openModal(id) {
   activeCar = (window.CARS || []).find(c => String(c.id) === String(id));
   if (!activeCar) return;
-  document.getElementById('modal-sub').textContent = `${activeCar.name} · ${activeCar.ppd}€/day`;
+  document.getElementById('modal-sub').textContent = `${activeCar.name} · ${(T[lang]||T.en).sumRateVal(activeCar.ppd)}`;
   // Default dates if blank
   const mPd = document.getElementById('m-pd');
   const mRd = document.getElementById('m-rd');
-  if (!mPd.value) mPd.value = mPd.dataset.default || '';
-  if (!mRd.value) mRd.value = mRd.dataset.default || '';
+  // Default week only on a blank form: a pickup the customer chose keeps its empty return.
+  if (!mPd.value && !mRd.value) { mPd.value = mPd.dataset.default || ''; mRd.value = mRd.dataset.default || ''; }
+  Trip.render();
   document.getElementById('modal-bg').classList.add('open');
   document.body.style.overflow = 'hidden';
   calcSummary();
@@ -1317,11 +1340,11 @@ function calcSummary() {
   if (ms <= 0) { box.style.display = 'none'; return; }
   const days  = Math.ceil(ms / 86400000);
   const total = days * activeCar.ppd;
-  document.getElementById('s-days').textContent  = `${days} day${days!==1?'s':''}`;
-  document.getElementById('s-rate').textContent  = `${activeCar.ppd}€/day`;
+  const t = T[lang] || T.en;
+  document.getElementById('s-days').textContent  = t.sumDays(days);
+  document.getElementById('s-rate').textContent  = t.sumRateVal(activeCar.ppd);
   document.getElementById('s-total').textContent = `${total}€`;
-  document.getElementById('s-dep').innerHTML =
-    `💵 Security deposit: <b>${activeCar.dep}€</b> — returned in cash immediately when you hand back the keys. No delays.`;
+  document.getElementById('s-dep').innerHTML     = t.sumDepLine(activeCar.dep);
   box.style.display = 'block';
 }
 
@@ -1331,34 +1354,41 @@ function calcSummary() {
 
 function sendWA() {
   if (!activeCar) return;
+  if (!Trip.check()) return;   // marks a missing airport or date in red
+  const t = T[lang] || T.en;
   const loc = document.getElementById('m-loc').value;
   const pd  = document.getElementById('m-pd').value;
   const pt  = document.getElementById('m-pt').value || '00:00';
   const rd  = document.getElementById('m-rd').value;
   const rt  = document.getElementById('m-rt').value || '00:00';
-  if (!loc || !pd || !rd) { alert('Please fill in all details before confirming.'); return; }
   const pickup = new Date(`${pd}T${pt}`);
   const ret    = new Date(`${rd}T${rt}`);
-  if (ret <= pickup) { alert('Return date must be after pickup date.'); return; }
+  if (ret <= pickup) { alert(t.alertDates); return; }
   const days = Math.ceil((ret - pickup) / 86400000);
   const total = days * activeCar.ppd;
-  const fmtDate = d => d.toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'});
-  const fmtTime = d => d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
+  const locale = ({ en:'en-GB', sq:'sq-AL', ar:'ar' })[lang] || 'en-GB';
+  const fmtDate = d => d.toLocaleDateString(locale,{day:'2-digit',month:'short',year:'numeric'});
+  const fmtTime = d => d.toLocaleTimeString(locale,{hour:'2-digit',minute:'2-digit'});
+  // Short /c/<slug> link: those pages carry the car's photo for chat previews.
+  const slug = window.carSlug ? window.carSlug(activeCar, CARS) : '';
+  const link = slug ? `${location.origin}/c/${slug}` : new URL(`car.html?car=${activeCar.id}`, location.href).href;
   const lines = [
-    'Hello UDrive! 🚗',
+    t.waHello,
     '',
-    '*Booking Request*',
+    t.waHeader,
     '',
-    `🚙 Car: *${activeCar.name} ${activeCar.year}*`,
-    `📍 Pickup: *${loc}*`,
-    `📅 From: *${fmtDate(pickup)} at ${fmtTime(pickup)}*`,
-    `📅 To:   *${fmtDate(ret)} at ${fmtTime(ret)}*`,
-    `⏱️ Duration: *${days} day${days!==1?'s':''}*`,
-    `💰 Rate: ${activeCar.ppd}€/day`,
-    `💳 Total Rental: *${total}€*`,
-    `🏦 Deposit: *${activeCar.dep}€* _(returned in cash on key handover)_`,
+    t.waCar([activeCar.name, activeCar.year].filter(Boolean).join(' ')),
+    t.waPickup(loc),
+    t.waFrom(fmtDate(pickup), fmtTime(pickup)),
+    t.waTo(fmtDate(ret), fmtTime(ret)),
+    t.waDur(days),
+    t.waRate(activeCar.ppd),
+    t.waTotal(total),
+    t.waDep(activeCar.dep),
     '',
-    'Please confirm availability. Thank you!',
+    `🔗 ${link}`,
+    '',
+    t.waPlease,
   ];
   window.open(`https://wa.me/355693755827?text=${encodeURIComponent(lines.join('\n'))}`, '_blank');
 }
@@ -1374,6 +1404,13 @@ function sendWA() {
   mPd.min = fmt(today); mRd.min = fmt(today);
   mPd.dataset.default = fmt(tomorrow);
   mRd.dataset.default = fmt(weekOut);
+  Trip.restore();   // a trip typed earlier wins over the default week
+  // The pop-up sits below the script that applies a saved language on load,
+  // so a returning Arabic or Albanian visitor would get it in English: apply it here.
+  const t = T[lang] || T.en;
+  document.querySelectorAll('#modal-bg [data-i18n]').forEach(el => {
+    if (t[el.dataset.i18n] !== undefined) el.innerHTML = t[el.dataset.i18n];
+  });
 })();
 
 // ESC closes the modal

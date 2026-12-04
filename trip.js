@@ -1,0 +1,206 @@
+// Trip form shared by index.html (pop-up) and car.html. Styles are in trip.css.
+//  - two airport buttons
+//  - Pickup / Return blocks with the date written in words
+//  - one calendar: tap the pickup day, then the return day
+//  - remembers the trip (airport, dates, times) so the next car opens with it
+// The values live in inputs with the old ids (m-loc, m-pd, m-pt, m-rd, m-rt),
+// so each page's own summary and WhatsApp code reads them as before.
+// Listeners sit on the document because car.html rebuilds its form whenever
+// the language changes.
+(function () {
+  const KEY = 'udriveTrip';
+  const IDS = ['m-loc', 'm-pd', 'm-pt', 'm-rd', 'm-rt'];
+  const STR = {
+    en: { pd: 'Pickup', rd: 'Return', choose: 'Choose date', hintPd: 'Tap your pickup day', hintRd: 'Now tap your return day',
+          done: 'Done', timePd: 'Pickup time', timeRd: 'Return time', prev: 'Previous month', next: 'Next month' },
+    sq: { pd: 'Marrja', rd: 'Kthimi', choose: 'Zgjidh datën', hintPd: 'Prekni ditën e marrjes', hintRd: 'Tani prekni ditën e kthimit',
+          done: 'U krye', timePd: 'Ora e marrjes', timeRd: 'Ora e kthimit', prev: 'Muaji i kaluar', next: 'Muaji tjetër' },
+    ar: { pd: 'الاستلام', rd: 'الارجاع', choose: 'اختر التاريخ', hintPd: 'اضغط على يوم الاستلام', hintRd: 'والان اضغط على يوم الارجاع',
+          done: 'تم', timePd: 'وقت الاستلام', timeRd: 'وقت الارجاع', prev: 'الشهر السابق', next: 'الشهر التالي' },
+  };
+  // Arabic: western digits and the ordinary calendar, whatever the phone's region.
+  const LOCALE = { en: 'en-GB', sq: 'sq-AL', ar: 'ar-u-nu-latn-ca-gregory' };
+
+  const el = id => document.getElementById(id);
+  const lang = () => { const l = (document.documentElement.lang || 'en').slice(0, 2); return STR[l] ? l : 'en'; };
+  const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  const fromIso = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
+  const today = () => iso(new Date());
+
+  let open = false;          // is the calendar showing
+  let stage = 'pd';          // which day the next tap sets: 'pd' pickup, 'rd' return
+  let view = null;           // month on show: { y, m }
+
+  function save() {
+    const t = {};
+    IDS.forEach(id => { if (el(id)) t[id] = el(id).value; });
+    try { localStorage.setItem(KEY, JSON.stringify(t)); } catch {}
+  }
+
+  // The airport value lives in a hidden input; the two buttons show and set it.
+  function setLoc(value) {
+    const input = el('m-loc');
+    if (!input) return;
+    const known = [...document.querySelectorAll('.loc-btn')].some(b => b.dataset.loc === value);
+    input.value = known ? value : '';
+    document.querySelectorAll('.loc-btn').forEach(b => {
+      const on = b.dataset.loc === input.value;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-checked', on ? 'true' : 'false');
+    });
+    if (input.value) el('m-loc-pick')?.classList.remove('f-missing');
+  }
+
+  // Set a date and tell the page (its summary listens for 'change').
+  function setDate(id, value) {
+    el(id).value = value;
+    el(id).dispatchEvent(new Event('change', { bubbles: true }));
+  }
+
+  // Build the Pickup / Return blocks inside #trip-dates.
+  function mount() {
+    const host = el('trip-dates');
+    if (!host) return;
+    const leg = (d, t) => `
+      <div class="trip-leg" data-leg="${d}">
+        <span class="trip-leg-h"></span>
+        <button type="button" class="trip-date" id="m-${d}-btn" data-leg="${d}" aria-expanded="false"></button>
+        <input type="time" class="trip-time" id="m-${t}" value="10:00" />
+        <input type="hidden" id="m-${d}" />
+      </div>`;
+    host.innerHTML = `
+      <div class="trip-legs">${leg('pd', 'pt')}<span class="trip-arrow" aria-hidden="true"></span>${leg('rd', 'rt')}</div>
+      <div class="cal" id="trip-cal" hidden></div>`;
+    open = false;
+    render();
+  }
+
+  // Redraw every text from the current values and language.
+  function render() {
+    if (!el('trip-dates') || !el('m-pd')) return;
+    const s = STR[lang()], loc = LOCALE[lang()];
+    ['pd', 'rd'].forEach(d => {
+      const legEl = document.querySelector(`.trip-leg[data-leg="${d}"]`);
+      const btn = el(`m-${d}-btn`), v = el(`m-${d}`).value;
+      legEl.querySelector('.trip-leg-h').textContent = s[d];
+      legEl.classList.toggle('active', open && stage === d);
+      if (v) {
+        const date = fromIso(v);
+        btn.innerHTML = `${date.toLocaleDateString(loc, { weekday: 'short', day: 'numeric', month: 'short' })} <small>${date.getFullYear()}</small>`;
+        legEl.classList.remove('f-missing');
+      } else {
+        btn.textContent = s.choose;
+      }
+      btn.classList.toggle('empty', !v);
+      btn.setAttribute('aria-expanded', open && stage === d ? 'true' : 'false');
+    });
+    el('m-pt').setAttribute('aria-label', s.timePd);
+    el('m-rt').setAttribute('aria-label', s.timeRd);
+    drawCal();
+  }
+
+  function drawCal() {
+    const cal = el('trip-cal');
+    cal.hidden = !open;
+    if (!open) { cal.innerHTML = ''; return; }
+    const s = STR[lang()], loc = LOCALE[lang()];
+    const first = new Date(view.y, view.m, 1);
+    const days = new Date(view.y, view.m + 1, 0).getDate();
+    const lead = (first.getDay() + 6) % 7;                       // weeks start on Monday
+    const now = new Date(), tdy = today();
+    const pd = el('m-pd').value, rd = el('m-rd').value;
+    // 1 Jan 2024 was a Monday
+    let cells = Array.from({ length: 7 }, (_, i) =>
+      `<span class="cal-wd">${new Date(2024, 0, 1 + i).toLocaleDateString(loc, { weekday: 'narrow' })}</span>`).join('');
+    cells += '<span></span>'.repeat(lead);
+    for (let d = 1; d <= days; d++) {
+      const v = iso(new Date(view.y, view.m, d));
+      const cls = ['cal-day'];
+      if (v === tdy) cls.push('today');
+      if (v === pd || v === rd) cls.push('sel');
+      else if (pd && rd && v > pd && v < rd) cls.push('in');
+      cells += `<button type="button" class="${cls.join(' ')}" data-day="${v}"${v < tdy ? ' disabled' : ''}>${d}</button>`;
+    }
+    const atStart = view.y === now.getFullYear() && view.m === now.getMonth();
+    cal.innerHTML = `
+      <div class="cal-hint">${stage === 'pd' ? s.hintPd : s.hintRd}</div>
+      <div class="cal-head">
+        <button type="button" class="cal-nav" data-nav="-1" aria-label="${s.prev}"${atStart ? ' disabled' : ''}>‹</button>
+        <span class="cal-title">${first.toLocaleDateString(loc, { month: 'long', year: 'numeric' })}</span>
+        <button type="button" class="cal-nav" data-nav="1" aria-label="${s.next}">›</button>
+      </div>
+      <div class="cal-grid">${cells}</div>
+      <button type="button" class="cal-done">${s.done}</button>`;
+  }
+
+  function showMonthOf(value) {
+    const d = value ? fromIso(value) : new Date();
+    view = { y: d.getFullYear(), m: d.getMonth() };
+  }
+
+  // A tap on a day. Pickup first, then return; a day on or before the pickup
+  // while choosing the return is read as a new pickup.
+  function pickDay(v) {
+    const pd = el('m-pd').value, rd = el('m-rd').value;
+    if (stage === 'rd' && pd && v > pd) {
+      setDate('m-rd', v);
+      open = false;
+    } else {
+      setDate('m-pd', v);
+      if (rd && rd <= v) setDate('m-rd', '');
+      stage = 'rd';
+    }
+    render();
+  }
+
+  // Fill the form from the saved trip. Dates that have passed are dropped.
+  function restore() {
+    let t = null;
+    try { t = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch {}
+    if (t && typeof t === 'object') {
+      if (t['m-loc']) setLoc(t['m-loc']);
+      if (t['m-pd'] && t['m-rd'] && t['m-pd'] >= today() && t['m-rd'] > t['m-pd']) {
+        ['m-pd', 'm-pt', 'm-rd', 'm-rt'].forEach(id => { if (el(id) && t[id]) el(id).value = t[id]; });
+      }
+    }
+    render();
+  }
+
+  // True when airport and both dates are there; otherwise marks what's missing in red.
+  function check() {
+    const missing = [];
+    if (!el('m-loc').value) missing.push(el('m-loc-pick'));
+    ['pd', 'rd'].forEach(d => { if (!el(`m-${d}`).value) missing.push(document.querySelector(`.trip-leg[data-leg="${d}"]`)); });
+    missing.forEach(m => m.classList.add('f-missing'));
+    if (missing[0]) missing[0].scrollIntoView({ block: 'center', behavior: 'smooth' });
+    return !missing.length;
+  }
+
+  document.addEventListener('click', e => {
+    const t = e.target.closest && e.target.closest('.loc-btn, .trip-date, .cal-day, .cal-nav, .cal-done');
+    if (!t) return;
+    if (t.classList.contains('loc-btn')) { setLoc(t.dataset.loc); save(); return; }
+    if (t.classList.contains('trip-date')) {
+      let want = t.dataset.leg;
+      if (want === 'rd' && !el('m-pd').value) want = 'pd';       // no pickup yet: start there
+      open = !(open && stage === want);
+      stage = want;
+      showMonthOf(el(`m-${want}`).value || el('m-pd').value);
+      render();
+      if (open) el('trip-cal').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      return;
+    }
+    if (t.classList.contains('cal-day')) { pickDay(t.dataset.day); return; }
+    if (t.classList.contains('cal-nav')) {
+      const d = new Date(view.y, view.m + Number(t.dataset.nav), 1);
+      view = { y: d.getFullYear(), m: d.getMonth() };
+      render();
+      return;
+    }
+    open = false; render();                                       // Done
+  });
+  document.addEventListener('change', e => { if (e.target && IDS.includes(e.target.id)) save(); });
+
+  window.Trip = { mount, render, restore, check, setLoc };
+  mount();   // index.html: the pop-up is already in the page. car.html calls mount() after it draws its form.
+})();

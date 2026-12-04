@@ -304,6 +304,7 @@
       font-size: 1.5rem; font-weight: 600; margin-bottom: 4px;
     }
     .booking-sub { font-size: 12.5px; color: var(--or); font-weight: 500; margin-bottom: 16px; }
+    .booking-hint { font-size: 12.5px; color: var(--muted); margin: -8px 0 16px; line-height: 1.5; }
 
     .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; }
     .mg-full { grid-column: 1 / -1; }
@@ -442,7 +443,8 @@
       depositLine:(dep)=>`Deposit: <b>€${dep}</b> (cash, returned instantly)`,
       specTx:'Transmission', specFuel:'Fuel', specSeats:'Seats', specYear:'Year',
       featuresTitle:'Features',
-      bookTitle:'Book this car',
+      bookTitle:'Ask about this car',
+      bookHint:'Add your dates if you know them, or just send the message.',
       labelLoc:'📍 Pickup Location',
       airportPlaceholder:'Select airport…',
       airportTia:'🇦🇱 Tirana Airport — TIA',
@@ -453,11 +455,10 @@
       sumDays:(d)=>`${d} day${d!==1?'s':''}`,
       sumRateVal:(p)=>`€${p}/day`,
       sumDepLine:(dep)=>`💵 Security deposit: <b>€${dep}</b> — returned in cash immediately when you hand back the keys. No delays.`,
-      waBtn:'Send Request on WhatsApp',
+      waBtn:'Ask on WhatsApp',
       bookingNote:'💳 No credit card · Cash deposit · Returned instantly on key handover',
       copyBtn:"🔗 Copy this car's link",
       copyToast:'Link copied!', copyToastFail:'Could not copy.',
-      alertFill:'Please fill in all details before confirming.',
       alertDates:'Return date must be after pickup date.',
       notFoundTitle:'Car not found',
       notFoundBody:"The link you opened doesn't match any car in our fleet. It may have been removed or the link is mistyped.",
@@ -469,18 +470,12 @@
       photoAlt:(name,n)=>`${name} photo ${n}`,
       ariaPrev:'Previous photo', ariaNext:'Next photo',
       loading:'Loading…',
-      // WhatsApp message template
-      waHello:'Hello UDrive! 🚗',
-      waHeader:'*Booking Request*',
-      waCar:(n,y)=>`🚙 Car: *${n} ${y}*`,
-      waPickup:(loc)=>`📍 Pickup: *${loc}*`,
-      waFrom:(d,t)=>`📅 From: *${d} at ${t}*`,
-      waTo:(d,t)=>`📅 To:   *${d} at ${t}*`,
-      waDur:(d)=>`⏱️ Duration: *${d} day${d!==1?'s':''}*`,
-      waRate:(p)=>`💰 Rate: €${p}/day`,
-      waTotal:(t)=>`💳 Total Rental: *€${t}*`,
-      waDep:(dep)=>`🏦 Deposit: *€${dep}* _(returned in cash on key handover)_`,
-      waPlease:'Please confirm availability. Thank you!',
+      // WhatsApp message: one plain line per fact, only the facts the customer gave
+      waAsk:(n)=>`Hi UDrive, I'm interested in the ${n}.`,
+      waDates:(d1,t1,d2,t2,days)=>`From ${d1} ${t1} to ${d2} ${t2} (${days} day${days!==1?'s':''}).`,
+      waFromOnly:(d1,t1)=>`From ${d1} ${t1}.`,
+      waPickup:(loc)=>`Pickup at ${loc}.`,
+      waPlease:'Is it available?',
     },
     sq: {
       navBack:'← Të gjitha makinat',
@@ -489,7 +484,8 @@
       depositLine:(dep)=>`Depozitë: <b>€${dep}</b> (cash, kthim i menjëhershëm)`,
       specTx:'Transmisioni', specFuel:'Karburanti', specSeats:'Vendet', specYear:'Viti',
       featuresTitle:'Veçoritë',
-      bookTitle:'Rezervoni këtë makinë',
+      bookTitle:'Pyesni për këtë makinë',
+      bookHint:'Shtoni datat nëse i dini, ose thjesht dërgoni mesazhin.',
       labelLoc:'📍 Pika e Marrjes',
       airportPlaceholder:'Zgjidh aeroportin…',
       airportTia:'🇦🇱 Aeroporti i Tiranës — TIA',
@@ -500,11 +496,10 @@
       sumDays:(d)=>`${d} ditë`,
       sumRateVal:(p)=>`€${p}/ditë`,
       sumDepLine:(dep)=>`💵 Depozita e sigurisë: <b>€${dep}</b> — kthehet në cash menjëherë sapo dorëzoni çelësat. Pa vonesa.`,
-      waBtn:'Dërgo Kërkesën në WhatsApp',
+      waBtn:'Pyet në WhatsApp',
       bookingNote:'💳 Pa kartë krediti · Depozitë cash · Kthim i menjëhershëm',
       copyBtn:'🔗 Kopjo linkun e kësaj makine',
       copyToast:'Linku u kopjua!', copyToastFail:'Nuk u kopjua dot.',
-      alertFill:'Ju lutemi plotësoni të gjitha të dhënat para konfirmimit.',
       alertDates:'Data e kthimit duhet të jetë pas datës së marrjes.',
       notFoundTitle:'Makina nuk u gjet',
       notFoundBody:'Linku që hapet nuk përputhet me asnjë makinë në flotën tonë. Mund të jetë hequr ose linku është gabim.',
@@ -516,17 +511,11 @@
       photoAlt:(name,n)=>`${name} foto ${n}`,
       ariaPrev:'Foto e mëparshme', ariaNext:'Foto tjetër',
       loading:'Duke u ngarkuar…',
-      waHello:'Përshëndetje UDrive! 🚗',
-      waHeader:'*Kërkesë Rezervimi*',
-      waCar:(n,y)=>`🚙 Makina: *${n} ${y}*`,
-      waPickup:(loc)=>`📍 Marrja: *${loc}*`,
-      waFrom:(d,t)=>`📅 Nga: *${d} në ${t}*`,
-      waTo:(d,t)=>`📅 Deri: *${d} në ${t}*`,
-      waDur:(d)=>`⏱️ Kohëzgjatja: *${d} ditë*`,
-      waRate:(p)=>`💰 Tarifa: €${p}/ditë`,
-      waTotal:(t)=>`💳 Totali: *€${t}*`,
-      waDep:(dep)=>`🏦 Depozita: *€${dep}* _(kthim në cash sapo dorëzoni çelësat)_`,
-      waPlease:'Ju lutem konfirmoni disponueshmërinë. Faleminderit!',
+      waAsk:(n)=>`Përshëndetje UDrive, më intereson ${n}.`,
+      waDates:(d1,t1,d2,t2,days)=>`Nga ${d1} ora ${t1} deri më ${d2} ora ${t2} (${days} ditë).`,
+      waFromOnly:(d1,t1)=>`Nga ${d1} ora ${t1}.`,
+      waPickup:(loc)=>`Marrja në ${loc}.`,
+      waPlease:'A është e lirë?',
     },
     ar: {
       navBack:'→ كل السيارات',
@@ -535,7 +524,8 @@
       depositLine:(dep)=>`الوديعة: <b>€${dep}</b> (نقداً، تُرجع فوراً)`,
       specTx:'ناقل الحركة', specFuel:'الوقود', specSeats:'المقاعد', specYear:'السنة',
       featuresTitle:'المميزات',
-      bookTitle:'احجز هذه السيارة',
+      bookTitle:'اسأل عن هذه السيارة',
+      bookHint:'اكتب التواريخ اذا كنت تعرفها، او ارسل الرسالة مباشرة.',
       labelLoc:'📍 موقع الاستلام',
       airportPlaceholder:'اختر المطار…',
       airportTia:'🇦🇱 مطار تيرانا — TIA',
@@ -546,11 +536,10 @@
       sumDays:(d)=>`${d} يوم`,
       sumRateVal:(p)=>`€${p}/يوم`,
       sumDepLine:(dep)=>`💵 وديعة الأمان: <b>€${dep}</b> — تُرجع نقداً فوراً عند تسليم المفاتيح. بدون تأخير.`,
-      waBtn:'إرسال الطلب عبر واتساب',
+      waBtn:'اسأل على واتساب',
       bookingNote:'💳 بدون بطاقة ائتمان · وديعة نقدية · تُرجع فوراً عند التسليم',
       copyBtn:'🔗 انسخ رابط هذه السيارة',
       copyToast:'تم نسخ الرابط!', copyToastFail:'تعذر النسخ.',
-      alertFill:'يرجى ملء جميع التفاصيل قبل التأكيد.',
       alertDates:'يجب أن يكون تاريخ الإرجاع بعد تاريخ الاستلام.',
       notFoundTitle:'لم يتم العثور على السيارة',
       notFoundBody:'الرابط الذي فتحته لا يطابق أي سيارة في أسطولنا. ربما تمت إزالتها أو أن الرابط غير صحيح.',
@@ -562,17 +551,11 @@
       photoAlt:(name,n)=>`${name} صورة ${n}`,
       ariaPrev:'الصورة السابقة', ariaNext:'الصورة التالية',
       loading:'جارٍ التحميل…',
-      waHello:'مرحباً UDrive! 🚗',
-      waHeader:'*طلب حجز*',
-      waCar:(n,y)=>`🚙 السيارة: *${n} ${y}*`,
-      waPickup:(loc)=>`📍 الاستلام: *${loc}*`,
-      waFrom:(d,t)=>`📅 من: *${d} في ${t}*`,
-      waTo:(d,t)=>`📅 إلى: *${d} في ${t}*`,
-      waDur:(d)=>`⏱️ المدة: *${d} يوم*`,
-      waRate:(p)=>`💰 السعر: €${p}/يوم`,
-      waTotal:(t)=>`💳 الإجمالي: *€${t}*`,
-      waDep:(dep)=>`🏦 الوديعة: *€${dep}* _(تُرجع نقداً عند تسليم المفاتيح)_`,
-      waPlease:'يرجى تأكيد التوفر. شكراً!',
+      waAsk:(n)=>`مرحبا UDrive، مهتم بسيارة ${n}.`,
+      waDates:(d1,t1,d2,t2,days)=>`من ${d1} ${t1} الى ${d2} ${t2} (${days===1?'يوم واحد':days===2?'يومين':days<=10?days+' ايام':days+' يوم'}).`,
+      waFromOnly:(d1,t1)=>`من ${d1} ${t1}.`,
+      waPickup:(loc)=>`الاستلام من ${loc}.`,
+      waPlease:'هل هي متوفرة؟',
     },
   };
 
@@ -719,6 +702,7 @@
           ${focus ? '' : `<div class="booking">
             <h2 class="booking-title">${t.bookTitle}</h2>
             <div class="booking-sub">${car.name} · €${car.ppd} ${t.perDay}</div>
+            <div class="booking-hint">${t.bookHint}</div>
 
             <div class="form-grid">
               <div class="mg-full">
@@ -926,7 +910,6 @@
     const mPd = document.getElementById('m-pd');
     const mRd = document.getElementById('m-rd');
     mPd.min = fmt(today); mRd.min = fmt(today);
-    mPd.value = fmt(tomorrow); mRd.value = fmt(weekOut);
     ['m-pd','m-pt','m-rd','m-rt'].forEach(id =>
       document.getElementById(id).addEventListener('change', calcSummary)
     );
@@ -965,47 +948,39 @@
     const rd  = document.getElementById('m-rd').value;
     const rt  = document.getElementById('m-rt').value || '00:00';
     const t = T[lang] || T.en;
-    if (!loc || !pd || !rd) { alert(t.alertFill); return; }
-    const pickup = new Date(`${pd}T${pt}`);
-    const ret    = new Date(`${rd}T${rt}`);
-    if (ret <= pickup) { alert(t.alertDates); return; }
+    const pickup = pd ? new Date(`${pd}T${pt}`) : null;
+    const ret    = rd ? new Date(`${rd}T${rt}`) : null;
+    if (pickup && ret && ret <= pickup) { alert(t.alertDates); return; }
 
-    const days = Math.ceil((ret - pickup) / 86400000);
-    const total = days * car.ppd;
     const localeMap = { en:'en-GB', sq:'sq-AL', ar:'ar' };
     const locale = localeMap[lang] || 'en-GB';
-    const fmtDate = d => d.toLocaleDateString(locale,{day:'2-digit',month:'short',year:'numeric'});
+    const fmtDate = d => d.toLocaleDateString(locale,{day:'numeric',month:'short',year:'numeric'});
     const fmtTime = d => d.toLocaleTimeString(locale,{hour:'2-digit',minute:'2-digit'});
-    const lines = [
-      t.waHello,
-      '',
-      t.waHeader,
-      '',
-      t.waCar(car.name, car.year),
-      t.waPickup(loc),
-      t.waFrom(fmtDate(pickup), fmtTime(pickup)),
-      t.waTo(fmtDate(ret), fmtTime(ret)),
-      t.waDur(days),
-      t.waRate(car.ppd),
-      t.waTotal(total),
-      t.waDep(car.dep),
-      '',
-      `🔗 ${location.href}`,
-      '',
-      t.waPlease,
-    ];
+    const lines = [t.waAsk([car.name, car.year].filter(Boolean).join(' '))];
+    if (pickup && ret) {
+      lines.push(t.waDates(fmtDate(pickup), fmtTime(pickup), fmtDate(ret), fmtTime(ret), Math.ceil((ret - pickup) / 86400000)));
+    } else if (pickup) {
+      lines.push(t.waFromOnly(fmtDate(pickup), fmtTime(pickup)));
+    }
+    if (loc) lines.push(t.waPickup(loc));
+    lines.push(t.waPlease, shareUrl());
     window.open(`https://wa.me/355693755827?text=${encodeURIComponent(lines.join('\n'))}`, '_blank');
+  }
+
+  // Short /c/<slug> link: those pages carry the car's photo for chat previews.
+  function shareUrl() {
+    if (car && window.carSlug) {
+      const slug = window.carSlug(car, window.CARS);
+      if (slug) return `${location.origin}/c/${slug}`;
+    }
+    return location.href;
   }
 
   // ── Copy link ──
   function copyLink() {
     // Prefer the short /c/<slug> URL — those stub pages carry the right
     // OpenGraph tags so WhatsApp/iMessage previews show this car's photo.
-    let url = location.href;
-    if (car && window.carSlug) {
-      const slug = window.carSlug(car, window.CARS);
-      if (slug) url = `${location.origin}/c/${slug}`;
-    }
+    const url = shareUrl();
     if (navigator.share) {
       navigator.share({ title: document.title, url }).catch(() => doCopy(url));
     } else {

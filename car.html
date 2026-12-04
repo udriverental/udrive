@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>UDrive — Car Details</title>
-  <meta name="description" content="UDrive Car Rental — premium fleet at Tirana Airport (TIA) and Pristina Airport (PRN). Cash deposit, returned instantly." />
+  <title>UDrive Car Rental</title>
+  <meta name="description" content="UDrive Car Rental: cars at Tirana Airport (TIA) and Pristina Airport (PRN). Cash deposit, returned when you hand back the keys." />
 
   <!-- STATIC fallback preview only. This page picks its car from ?car= at
        runtime, and crawlers don't run JS — so per-car previews come from the
@@ -12,15 +12,15 @@
        those, not this URL, when you want the car's own photo in the card. -->
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="UDrive Car Rental" />
-  <meta property="og:title" content="UDrive Car Rental — Albania &amp; Kosovo" />
-  <meta property="og:description" content="Premium car rental at Tirana (TIA) and Pristina (PRN). No hidden fees, no credit card — your cash deposit comes back the moment you hand over the keys." />
+  <meta property="og:title" content="UDrive Car Rental in Albania &amp; Kosovo" />
+  <meta property="og:description" content="Premium car rental at Tirana (TIA) and Pristina (PRN). No hidden fees and no credit card. Your cash deposit comes back the moment you hand over the keys." />
   <meta property="og:image" content="https://rihladrive.com/brand_assets/og-home.jpg" />
   <meta property="og:image:type" content="image/jpeg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="UDrive Car Rental — Albania and Kosovo" />
+  <meta property="og:image:alt" content="UDrive Car Rental in Albania and Kosovo" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="UDrive Car Rental — Albania &amp; Kosovo" />
+  <meta name="twitter:title" content="UDrive Car Rental in Albania &amp; Kosovo" />
   <meta name="twitter:image" content="https://rihladrive.com/brand_assets/og-home.jpg" />
 
   <link rel="icon" type="image/png" href="brand_assets/udrive-icon.png" />
@@ -451,7 +451,7 @@
       navBack:'← All cars',
       catEconomy:'Economy', catSuv:'SUV', catLuxury:'Luxury', catVan:'Van & MPV',
       perDay:'per day',
-      depositLine:(dep)=>`Deposit: <b>€${dep}</b> (cash, returned instantly)`,
+      depositLine:(dep)=>`Deposit: <b>${dep}€</b> (cash, returned instantly)`,
       specTx:'Transmission', specFuel:'Fuel', specSeats:'Seats', specYear:'Year',
       featuresTitle:'Features',
       bookTitle:'Book this car',
@@ -461,8 +461,8 @@
       alertLoc:'Choose your pickup airport',
       sumDur:'Duration', sumRate:'Rate', sumTotal:'Total',
       sumDays:(d)=>`${d} day${d!==1?'s':''}`,
-      sumRateVal:(p)=>`€${p}/day`,
-      sumDepLine:(dep)=>`💵 Security deposit: <b>€${dep}</b> — returned in cash immediately when you hand back the keys. No delays.`,
+      sumRateVal:(p)=>`${p}€/day`,
+      sumDepLine:(dep)=>`💵 Security deposit: <b>${dep}€</b>, returned in cash immediately when you hand back the keys. No delays.`,
       waBtn:'Send Request on WhatsApp',
       bookingNote:'💳 No credit card · Cash deposit · Returned instantly on key handover',
       copyBtn:"🔗 Copy this car's link",
@@ -473,8 +473,8 @@
       notFoundCta:'See all cars →',
       notFoundWa:'Message us on WhatsApp →',
       notFoundWaMsg:"Hi UDrive! The car link you sent me isn't working:",
-      titleSuffix:' — UDrive Car Rental',
-      metaDesc:(name,ppd)=>`Rent the ${name} from UDrive — €${ppd}/day, deposit returned in cash on key handover.`,
+      titleSuffix:' | UDrive Car Rental',
+      metaDesc:(name,ppd)=>`Rent the ${name} from UDrive, ${ppd}€/day, deposit returned in cash on key handover.`,
       photoAlt:(name,n)=>`${name} photo ${n}`,
       ariaPrev:'Previous photo', ariaNext:'Next photo',
       loading:'Loading…',
@@ -486,9 +486,9 @@
       waFrom:(d,t)=>`📅 From: *${d} at ${t}*`,
       waTo:(d,t)=>`📅 To:   *${d} at ${t}*`,
       waDur:(d)=>`⏱️ Duration: *${d} day${d!==1?'s':''}*`,
-      waRate:(p)=>`💰 Rate: €${p}/day`,
-      waTotal:(t)=>`💳 Total Rental: *€${t}*`,
-      waDep:(dep)=>`🏦 Deposit: *€${dep}* _(returned in cash on key handover)_`,
+      waRate:(p)=>`💰 Rate: ${p}€/day`,
+      waTotal:(t)=>`💳 Total Rental: *${t}€*`,
+      waDep:(dep)=>`🏦 Deposit: *${dep}€* _(returned in cash on key handover)_`,
       waPlease:'Please confirm availability. Thank you!',
     },
     sq: {
@@ -497,7 +497,7 @@
       fuel:{ Petrol:'Benzinë', Diesel:'Naftë', Hybrid:'Hibrid', 'Petrol+LPG':'Benzinë + gaz', 'Petrol/LPG':'Benzinë + gaz' },
       catEconomy:'Ekonomike', catSuv:'SUV', catLuxury:'Luksoze', catVan:'Van & MPV',
       perDay:'në ditë',
-      depositLine:(dep)=>`Depozitë: <b>€${dep}</b> (cash, kthim i menjëhershëm)`,
+      depositLine:(dep)=>`Depozitë: <b>${dep}€</b> (cash, kthim i menjëhershëm)`,
       specTx:'Transmisioni', specFuel:'Karburanti', specSeats:'Vendet', specYear:'Viti',
       featuresTitle:'Veçoritë',
       bookTitle:'Rezervoni këtë makinë',
@@ -507,8 +507,8 @@
       alertLoc:'Zgjidhni aeroportin e marrjes',
       sumDur:'Kohëzgjatja', sumRate:'Tarifa', sumTotal:'Totali',
       sumDays:(d)=>`${d} ditë`,
-      sumRateVal:(p)=>`€${p}/ditë`,
-      sumDepLine:(dep)=>`💵 Depozita e sigurisë: <b>€${dep}</b> — kthehet në cash menjëherë sapo dorëzoni çelësat. Pa vonesa.`,
+      sumRateVal:(p)=>`${p}€/ditë`,
+      sumDepLine:(dep)=>`💵 Depozita e sigurisë: <b>${dep}€</b>, kthehet në cash menjëherë sapo dorëzoni çelësat. Pa vonesa.`,
       waBtn:'Dërgo Kërkesën në WhatsApp',
       bookingNote:'💳 Pa kartë krediti · Depozitë cash · Kthim i menjëhershëm',
       copyBtn:'🔗 Kopjo linkun e kësaj makine',
@@ -519,8 +519,8 @@
       notFoundCta:'Shiko të gjitha makinat →',
       notFoundWa:'Na shkruani në WhatsApp →',
       notFoundWaMsg:'Përshëndetje UDrive! Linku i makinës që më dërguat nuk punon:',
-      titleSuffix:' — UDrive Marrje me Qira',
-      metaDesc:(name,ppd)=>`Merrni me qira ${name} nga UDrive — €${ppd}/ditë, depozita kthehet në cash sapo dorëzoni çelësat.`,
+      titleSuffix:' | UDrive Marrje me Qira',
+      metaDesc:(name,ppd)=>`Merrni me qira ${name} nga UDrive, ${ppd}€/ditë, depozita kthehet në cash sapo dorëzoni çelësat.`,
       photoAlt:(name,n)=>`${name} foto ${n}`,
       ariaPrev:'Foto e mëparshme', ariaNext:'Foto tjetër',
       loading:'Duke u ngarkuar…',
@@ -531,9 +531,9 @@
       waFrom:(d,t)=>`📅 Nga: *${d} në ${t}*`,
       waTo:(d,t)=>`📅 Deri: *${d} në ${t}*`,
       waDur:(d)=>`⏱️ Kohëzgjatja: *${d} ditë*`,
-      waRate:(p)=>`💰 Tarifa: €${p}/ditë`,
-      waTotal:(t)=>`💳 Totali: *€${t}*`,
-      waDep:(dep)=>`🏦 Depozita: *€${dep}* _(kthim në cash sapo dorëzoni çelësat)_`,
+      waRate:(p)=>`💰 Tarifa: ${p}€/ditë`,
+      waTotal:(t)=>`💳 Totali: *${t}€*`,
+      waDep:(dep)=>`🏦 Depozita: *${dep}€* _(kthim në cash sapo dorëzoni çelësat)_`,
       waPlease:'Ju lutem konfirmoni disponueshmërinë. Faleminderit!',
     },
     ar: {
@@ -542,7 +542,7 @@
       fuel:{ Petrol:'بنزين', Diesel:'ديزل', Hybrid:'هايبرد', 'Petrol+LPG':'بنزين وغاز', 'Petrol/LPG':'بنزين وغاز' },
       catEconomy:'اقتصادية', catSuv:'SUV', catLuxury:'فاخرة', catVan:'فان',
       perDay:'في اليوم',
-      depositLine:(dep)=>`الوديعة: <b>€${dep}</b> (نقدا، ترجع فورا)`,
+      depositLine:(dep)=>`الوديعة: <b>${dep}€</b> (نقدا، ترجع فورا)`,
       specTx:'ناقل الحركة', specFuel:'الوقود', specSeats:'المقاعد', specYear:'السنة',
       featuresTitle:'المميزات',
       bookTitle:'احجز هذه السيارة',
@@ -552,8 +552,8 @@
       alertLoc:'اختر مطار الاستلام',
       sumDur:'المدة', sumRate:'السعر', sumTotal:'الإجمالي',
       sumDays:(d)=>d===1?'يوم واحد':d===2?'يومين':d<=10?`${d} ايام`:`${d} يوم`,
-      sumRateVal:(p)=>`€${p}/يوم`,
-      sumDepLine:(dep)=>`💵 وديعة الأمان: <b>€${dep}</b> — ترجع نقدا فورا عند تسليم المفاتيح. بدون تأخير.`,
+      sumRateVal:(p)=>`${p}€/يوم`,
+      sumDepLine:(dep)=>`💵 وديعة الأمان: <b>${dep}€</b>، ترجع نقدا فورا عند تسليم المفاتيح. بدون تأخير.`,
       waBtn:'إرسال الطلب عبر واتساب',
       bookingNote:'💳 بدون بطاقة ائتمان · وديعة نقدية · ترجع فورا عند التسليم',
       copyBtn:'🔗 انسخ رابط هذه السيارة',
@@ -564,8 +564,8 @@
       notFoundCta:'← شاهد كل السيارات',
       notFoundWa:'← راسلنا على واتساب',
       notFoundWaMsg:'مرحبا UDrive! رابط السيارة الذي أرسلتموه لا يعمل:',
-      titleSuffix:' — UDrive لتأجير السيارات',
-      metaDesc:(name,ppd)=>`استأجر ${name} من UDrive — €${ppd}/يوم، الوديعة ترجع نقدا عند تسليم المفاتيح.`,
+      titleSuffix:' | UDrive لتأجير السيارات',
+      metaDesc:(name,ppd)=>`استأجر ${name} من UDrive، ${ppd}€/يوم، الوديعة ترجع نقدا عند تسليم المفاتيح.`,
       photoAlt:(name,n)=>`${name} صورة ${n}`,
       ariaPrev:'الصورة السابقة', ariaNext:'الصورة التالية',
       loading:'جاري التحميل…',
@@ -576,9 +576,9 @@
       waFrom:(d,t)=>`📅 من: *${d} في ${t}*`,
       waTo:(d,t)=>`📅 إلى: *${d} في ${t}*`,
       waDur:(d)=>`⏱️ المدة: *${d===1?'يوم واحد':d===2?'يومين':d<=10?d+' ايام':d+' يوم'}*`,
-      waRate:(p)=>`💰 السعر: €${p}/يوم`,
-      waTotal:(t)=>`💳 الإجمالي: *€${t}*`,
-      waDep:(dep)=>`🏦 الوديعة: *€${dep}* _(ترجع نقدا عند تسليم المفاتيح)_`,
+      waRate:(p)=>`💰 السعر: ${p}€/يوم`,
+      waTotal:(t)=>`💳 الإجمالي: *${t}€*`,
+      waDep:(dep)=>`🏦 الوديعة: *${dep}€* _(ترجع نقدا عند تسليم المفاتيح)_`,
       waPlease:'ممكن تأكدون لي التوفر؟ شكرا!',
     },
   };
@@ -706,7 +706,7 @@
           ${descText(car) ? `<p class="car-desc car-desc-mobile">${descText(car)}</p>` : ''}
 
           <div class="price-row">
-            <span class="price-num">€${car.ppd}</span>
+            <span class="price-num">${car.ppd}€</span>
             <span class="price-unit">${t.perDay}</span>
             <span class="price-dep">${t.depositLine(car.dep)}</span>
           </div>
@@ -727,7 +727,7 @@
 
           ${focus ? '' : `<div class="booking">
             <h2 class="booking-title">${t.bookTitle}</h2>
-            <div class="booking-sub">${car.name} · €${car.ppd} ${t.perDay}</div>
+            <div class="booking-sub">${car.name} · ${car.ppd}€ ${t.perDay}</div>
 
             <div class="form-grid">
               <div class="mg-full">
@@ -946,7 +946,7 @@
     const t = T[lang] || T.en;
     document.getElementById('s-days').textContent  = t.sumDays(days);
     document.getElementById('s-rate').textContent  = t.sumRateVal(car.ppd);
-    document.getElementById('s-total').textContent = `€${total}`;
+    document.getElementById('s-total').textContent = `${total}€`;
     document.getElementById('s-dep').innerHTML     = t.sumDepLine(car.dep);
     box.style.display = 'block';
   }
@@ -1039,7 +1039,6 @@
      hardcoded fleet from cars-data.js.
      ═══════════════════════════════════════════════════════════ -->
 <script type="module">
-  import { firebaseConfig, isFirebaseConfigured } from './firebase-config.js';
 
   function toDeliveryUrl(url){
     if (!url || typeof url !== 'string' || !url.includes('/upload/')) return url;
@@ -1055,50 +1054,8 @@
   const appCars = typeof window.loadAppCars === 'function' ? await window.loadAppCars(toDeliveryUrl) : null;
   if (appCars && typeof window.__udriveApplyCars === 'function') {
     window.__udriveApplyCars(appCars);
-  } else if (isFirebaseConfigured()) {
-    try {
-      const { initializeApp } = await import('https://www.gstatic.com/firebasejs/10.13.2/firebase-app.js');
-      const { getFirestore, collection, getDocs, query, orderBy } =
-        await import('https://www.gstatic.com/firebasejs/10.13.2/firebase-firestore.js');
-
-      const app = initializeApp(firebaseConfig);
-      const db  = getFirestore(app);
-
-      const snap = await getDocs(query(collection(db, 'cars'), orderBy('order', 'asc')));
-      const cars = [];
-      snap.forEach(doc => {
-        const d = doc.data();
-        if (d.hidden === true) return;
-        const car = {
-          id:       doc.id,
-          name:     d.name || '',
-          year:     d.year || '',
-          variant:  d.variant || '',
-          cat:      d.cat || 'economy',
-          tx:       d.tx || 'Automatic',
-          fuel:     d.fuel || 'Diesel',
-          seats:    d.seats || 5,
-          ppd:      Number(d.ppd) || 0,
-          dep:      300,
-          imgs:     Array.isArray(d.imgs) ? d.imgs.map(toDeliveryUrl) : [],
-          features: Array.isArray(d.features) ? d.features : [],
-          desc:     d.desc || '',
-        };
-        // Inherit hardcoded description if the admin doc doesn't have one.
-        cars.push(window.fillFromHardcoded ? window.fillFromHardcoded(car) : car);
-      });
-
-      if (cars.length && typeof window.__udriveApplyCars === 'function') {
-        window.__udriveApplyCars(cars);
-      } else if (typeof window.__udriveFleetReady === 'function') {
-        window.__udriveFleetReady();
-      }
-    } catch (err) {
-      console.warn('[UDrive] Firebase fetch failed — using built-in fleet data.', err);
-      if (typeof window.__udriveFleetReady === 'function') window.__udriveFleetReady();
-    }
   } else if (typeof window.__udriveFleetReady === 'function') {
-    window.__udriveFleetReady();
+    window.__udriveFleetReady();   // feed unreachable: the page says so, no old car list
   }
 </script>
 

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>UDrive Car Rental — Albania & Kosovo</title>
+  <title>UDrive Car Rental in Albania & Kosovo</title>
   <meta name="description" content="Premium car rental at Tirana Airport (TIA) and Pristina Airport (PRN). No hidden fees, no credit card required. Deposit returned instantly in cash." />
 
   <!-- Link preview. Same tag set/order as the /c/<slug> stubs in
@@ -11,22 +11,25 @@
   <link rel="canonical" href="https://rihladrive.com/" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="UDrive Car Rental" />
-  <meta property="og:title" content="UDrive Car Rental — Albania &amp; Kosovo" />
-  <meta property="og:description" content="Premium car rental at Tirana (TIA) and Pristina (PRN). No hidden fees, no credit card — your cash deposit comes back the moment you hand over the keys." />
+  <meta property="og:title" content="UDrive Car Rental in Albania &amp; Kosovo" />
+  <meta property="og:description" content="Premium car rental at Tirana (TIA) and Pristina (PRN). No hidden fees and no credit card. Your cash deposit comes back the moment you hand over the keys." />
   <meta property="og:image" content="https://rihladrive.com/brand_assets/og-home.jpg" />
   <meta property="og:image:type" content="image/jpeg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="UDrive Car Rental — Albania and Kosovo" />
+  <meta property="og:image:alt" content="UDrive Car Rental in Albania and Kosovo" />
   <meta property="og:url" content="https://rihladrive.com/" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="UDrive Car Rental — Albania &amp; Kosovo" />
-  <meta name="twitter:description" content="Premium car rental at Tirana (TIA) and Pristina (PRN). No hidden fees, no credit card — your cash deposit comes back the moment you hand over the keys." />
+  <meta name="twitter:title" content="UDrive Car Rental in Albania &amp; Kosovo" />
+  <meta name="twitter:description" content="Premium car rental at Tirana (TIA) and Pristina (PRN). No hidden fees and no credit card. Your cash deposit comes back the moment you hand over the keys." />
   <meta name="twitter:image" content="https://rihladrive.com/brand_assets/og-home.jpg" />
 
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"AutoRental","name":"UDrive Car Rental","url":"https://rihladrive.com/","image":"https://rihladrive.com/brand_assets/og-home.jpg","logo":"https://rihladrive.com/brand_assets/udrive-icon.png","telephone":"+355693999646","priceRange":"€€","areaServed":[{"@type":"Country","name":"Albania"},{"@type":"Country","name":"Kosovo"}],"address":{"@type":"PostalAddress","addressLocality":"Tirana","addressCountry":"AL"}}
+  </script>
   <link rel="icon" type="image/png" href="brand_assets/udrive-icon.png" />
   <link rel="apple-touch-icon" href="brand_assets/udrive-icon.png" />
-  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- styling library removed: nothing on this page used it -->
   <script src="cars-data.js"></script>
 <script src="app-cars.js?v=2"></script>
 <script src="visit.js?v=1" defer></script>
@@ -513,9 +516,13 @@
     ════════════════════════════ */
     .footer { padding: 44px 20px 60px; text-align: center; }
     .footer-logo { height: 38px; margin: 0 auto 18px; opacity: 0.65; display: block; }
-    .footer-txt { font-size: 12.5px; color: var(--dim); line-height: 1.8; }
-    .footer-langs { display: flex; justify-content: center; gap: 14px; margin-top: 14px; font-size: 12px; color: var(--muted); }
-    .footer-copy { margin-top: 20px; font-size: 11px; color: var(--dim); opacity: 0.55; }
+    .footer-txt { font-size: 12.5px; color: var(--muted); line-height: 1.8; }
+    .footer-langs { display: flex; justify-content: center; align-items: center; gap: 8px; margin-top: 14px; font-size: 12px; color: var(--muted); }
+    .footer-copy { margin-top: 20px; font-size: 11px; color: var(--muted); opacity: 0.75; }
+    .footer-lang { background: none; border: 0; padding: 6px 4px; color: inherit; font: inherit; cursor: pointer; border-radius: 6px; transition: color .18s ease, opacity .18s ease; }
+    .footer-lang:hover { color: var(--txt); }
+    .footer-lang:focus-visible { outline: 2px solid var(--or-l); outline-offset: 2px; }
+    .footer-lang:active { opacity: 0.6; }
 
     /* ════════════════════════════
        WA FAB
@@ -699,7 +706,7 @@
   <div class="sec-head fade-up">
     <p class="phone-tagline" data-i18n="navTagline">🇦🇱 Albania &amp; Kosovo · Airport pickup · No credit card 🇽🇰</p>
     <span class="sec-eye" data-i18n="fleetEye">Our Fleet</span>
-    <h2 class="sec-title" data-i18n="fleetTitle">Choose Your Perfect Ride</h2>
+    <h1 class="sec-title" data-i18n="fleetTitle">Choose Your Perfect Ride</h1>
   </div>
 
   <div class="tabs-row">
@@ -761,7 +768,7 @@
       <div class="trust-ico">💵</div>
       <div>
         <div class="trust-main" data-i18n="trust4h">Instant Cash Deposit Return</div>
-        <div class="trust-sub" data-i18n="trust4s">On the spot — no waiting</div>
+        <div class="trust-sub" data-i18n="trust4s">On the spot, no waiting</div>
       </div>
     </div>
   </div>
@@ -774,10 +781,7 @@
     <div>
       <h3 class="deposit-title" data-i18n="depTitle">Deposit returned the moment you hand back the keys</h3>
       <p class="deposit-body" data-i18n="depBody">
-        We believe in <strong>complete transparency</strong>. Your security deposit is returned
-        <strong>in cash, immediately</strong> when you return the car — not in 2 weeks, not after a
-        bank review, not "pending assessment". Right there at the airport,
-        <strong>cash in hand.</strong>
+        Your deposit comes back <strong>in cash</strong> when you return the car, <strong>right there at the airport</strong>. You don't wait weeks for a bank to release it.
       </p>
       <div class="deposit-chips">
         <span class="chip" data-i18n="chip1">✓ No credit card required</span>
@@ -800,11 +804,12 @@
     Tirana International Airport (TIA) &amp; Pristina Airport (PRN)
   </p>
   <div class="footer-langs">
-    <span>🇬🇧 English</span><span>·</span>
-    <span>🇦🇱 Shqip</span><span>·</span>
-    <span>🇸🇦 العربية</span>
+    <button type="button" class="footer-lang" onclick="setLang('en')">🇬🇧 English</button><span>·</span>
+    <button type="button" class="footer-lang" onclick="setLang('sq')">🇦🇱 Shqip</button><span>·</span>
+    <button type="button" class="footer-lang" onclick="setLang('ar')">🇸🇦 العربية</button>
   </div>
-  <p class="footer-copy">© 2025 UDrive Car Rental. All rights reserved.</p>
+  <p class="footer-copy" dir="ltr">© <span id="yr">2026</span> UDrive Car Rental. All rights reserved.</p>
+  <script>document.getElementById('yr').textContent = new Date().getFullYear();</script>
 </footer>
 
 <!-- ── WA FAB ── -->
@@ -832,7 +837,9 @@ function renderCars(cat) {
   const list = activeCat === 'all' ? listed : listed.filter(c => c.cat === activeCat);
 
   if (!list.length) {
-    grid.innerHTML = `<div class="empty-state">${(T[lang]||T.en).emptyCat}</div>`;
+    grid.innerHTML = listed.length
+      ? `<div class="empty-state">${(T[lang]||T.en).emptyCat}</div>`
+      : `<div class="empty-state">${(T[lang]||T.en).loadFail}<br><a class="book-btn" style="display:inline-block;margin-top:14px;text-decoration:none" href="https://wa.me/355693999646" target="_blank" rel="noopener">WhatsApp</a></div>`;
     return;
   }
 
@@ -1043,27 +1050,28 @@ const T = {
     trust1h:'No Hidden Fees', trust1s:'What you see is what you pay',
     trust2h:'24/7 Support', trust2s:'Always on WhatsApp',
     trust3h:'Albanian Hospitality', trust3s:'Genuine care, every rental',
-    trust4h:'Instant Cash Deposit Return', trust4s:'On the spot — no waiting',
+    trust4h:'Instant Cash Deposit Return', trust4s:'On the spot, no waiting',
     depTitle:'Deposit returned the moment you hand back the keys',
-    depBody:'We believe in <strong>complete transparency</strong>. Your security deposit is returned <strong>in cash, immediately</strong> when you return the car — not in 2 weeks, not after a bank review, not "pending assessment". Right there at the airport, <strong>cash in hand.</strong>',
+    depBody:"Your deposit comes back <strong>in cash</strong> when you return the car, <strong>right there at the airport</strong>. You don't wait weeks for a bank to release it.",
     chip1:'✓ No credit card required', chip2:'✓ Cash deposit only', chip3:'✓ Instant return on key handover', chip4:'✓ Problem-free cars guaranteed',
     fleetEye:'Our Fleet', fleetTitle:'Choose Your Perfect Ride',
     tabAll:'All Cars', tabEco:'Economy', tabSuv:'SUV', tabLux:'Luxury', tabVan:'Van &amp; MPV',
+    loadFail:"We couldn't load the cars just now. Message us on WhatsApp and we'll send you what's free.",
     loading:'Loading cars…', emptyCat:'No cars in this category right now.',
     seats:(n)=>`${n} seats`, tx:{ Automatic:'Automatic', Manual:'Manual' },
     cat:{ economy:'Economy', suv:'SUV', luxury:'Luxury', van:'Van &amp; MPV' },
     perDay:'per day', depositLabel:'Deposit', bookNow:'Reserve', waSend:'Send Request on WhatsApp', noCard:'✓ No credit card · Cash deposit only',
     locEye:'Pickup Points', locTitle:'Two Countries, One Service',
     tiaName:'Tirana International Airport', tiaIata:'TIA · Nënë Tereza',
-    tiaDesc:"Serving all arrivals at Albania's main international gateway. Meet &amp; greet at arrivals terminal — we'll be there whenever your flight lands.",
+    tiaDesc:"Serving all arrivals at Albania's main international gateway. Meet &amp; greet at arrivals terminal, we'll be there whenever your flight lands.",
     prnName:'Pristina International Airport', prnIata:'PRN · Adem Jashari',
-    prnDesc:"Serving Kosovo's capital and the wider region. Full fleet available at Pristina Airport — Gulf, Albanian, and international guests welcome.",
-    locOpen:'🕐 Open 24 / 7 — Always Available',
+    prnDesc:"Serving Kosovo's capital and the wider region. Full fleet available at Pristina Airport, Gulf, Albanian, and international guests welcome.",
+    locOpen:'🕐 Open 24 / 7, Always Available',
     mTitle:'Book Your Car', labelLoc:'📍 Airport', airportTia:'🇦🇱 Tirana Airport', airportPrn:'🇽🇰 Pristina Airport', alertLoc:'Choose your pickup airport',
     sumDur:'Duration', sumRate:'Rate', sumTotal:'Total', mNote:'💳 No credit card · Cash deposit · Returned instantly on key handover',
     alertDates:'Return date must be after pickup date.',
     sumDays:(d)=>`${d} day${d!==1?'s':''}`, sumRateVal:(p)=>`${p}€/day`,
-    sumDepLine:(dep)=>`💵 Security deposit: <b>${dep}€</b> — returned in cash immediately when you hand back the keys. No delays.`,
+    sumDepLine:(dep)=>`💵 Security deposit: <b>${dep}€</b>, returned in cash when you hand back the keys.`,
     waHello:'Hello UDrive! 🚗', waHeader:'*Booking Request*',
     waCar:(n)=>`🚙 Car: *${n}*`, waPickup:(loc)=>`📍 Pickup: *${loc}*`,
     waFrom:(d,t)=>`📅 From: *${d} at ${t}*`, waTo:(d,t)=>`📅 To:   *${d} at ${t}*`,
@@ -1078,22 +1086,23 @@ const T = {
     trust1h:'Pa Tarifa të Fshehura', trust1s:'Çfarë shihni, atë paguani',
     trust2h:'Mbështetje 24/7', trust2s:'Gjithmonë në WhatsApp',
     trust3h:'Mikpritja Shqiptare', trust3s:'Kujdes i vërtetë, çdo herë',
-    trust4h:'Kthim i Menjëhershëm', trust4s:'Menjëherë — pa pritje',
+    trust4h:'Kthim i Menjëhershëm', trust4s:'Menjëherë, pa pritje',
     depTitle:'Depozita kthehet sapo dorëzoni çelësat',
-    depBody:'Besojmë në <strong>transparencë të plotë</strong>. Depozita juaj kthehet <strong>në cash, menjëherë</strong> kur ktheni makinën — jo pas 2 javëve, jo pas rishikimit bankar. Menjëherë në aeroport, <strong>cash në dorë.</strong>',
+    depBody:'Depozita ju kthehet <strong>në cash</strong> kur ktheni makinën, <strong>aty në aeroport</strong>. Nuk prisni javë të tëra që ta lirojë banka.',
     chip1:'✓ Nuk kërkohet kartë krediti', chip2:'✓ Vetëm depozitë cash', chip3:'✓ Kthim i menjëhershëm', chip4:'✓ Makina të garantuara',
     fleetEye:'Flotëza Jonë', fleetTitle:'Zgjidhni Makinën e Duhur',
     tabAll:'Të Gjitha', tabEco:'Ekonomike', tabSuv:'SUV', tabLux:'Luksoze', tabVan:'Van &amp; MPV',
+    loadFail:'Makinat nuk u ngarkuan tani. Na shkruani në WhatsApp dhe ju dërgojmë çfarë kemi të lirë.',
     loading:'Po ngarkohen makinat…', emptyCat:'Nuk ka makina në këtë kategori tani.',
     seats:(n)=>`${n} vende`, tx:{ Automatic:'Automatik', Manual:'Manual' },
     cat:{ economy:'Ekonomike', suv:'SUV', luxury:'Luksoze', van:'Van &amp; MPV' },
     perDay:'në ditë', depositLabel:'Depozitë', bookNow:'Rezervo', waSend:'Dërgo Kërkesën në WhatsApp', noCard:'✓ Pa kartë · Vetëm cash',
     locEye:'Pikat e Marrjes', locTitle:'Dy Vende, Një Shërbim',
     tiaName:'Aeroporti Ndërkombëtar i Tiranës', tiaIata:'TIA · Nënë Tereza',
-    tiaDesc:'Duke shërbyer të gjithë pasagjerët në portën kryesore ndërkombëtare të Shqipërisë. Takim dhe përshëndetje në terminalin e mbërritjeve — jemi aty kur zbret fluturimi juaj.',
+    tiaDesc:'Duke shërbyer të gjithë pasagjerët në portën kryesore ndërkombëtare të Shqipërisë. Takim dhe përshëndetje në terminalin e mbërritjeve, jemi aty kur zbret fluturimi juaj.',
     prnName:'Aeroporti Ndërkombëtar i Prishtinës', prnIata:'PRN · Adem Jashari',
-    prnDesc:'Duke shërbyer kryeqytetin e Kosovës dhe rajonin e gjerë. Flotëza e plotë disponueshme në Aeroportin e Prishtinës — mysafirë nga Gjiri, shqiptarë dhe ndërkombëtarë të mirëpritur.',
-    locOpen:'🕐 Hapur 24/7 — Gjithmonë i Disponueshëm',
+    prnDesc:'Duke shërbyer kryeqytetin e Kosovës dhe rajonin e gjerë. Flotëza e plotë disponueshme në Aeroportin e Prishtinës, mysafirë nga Gjiri, shqiptarë dhe ndërkombëtarë të mirëpritur.',
+    locOpen:'🕐 Hapur 24/7, Gjithmonë i Disponueshëm',
     mTitle:'Rezervoni Makinën', labelLoc:'📍 Aeroporti', airportTia:'🇦🇱 Aeroporti i Tiranës', airportPrn:'🇽🇰 Aeroporti i Prishtinës', alertLoc:'Zgjidhni aeroportin e marrjes',
     sumDur:'Kohëzgjatja', sumRate:'Tarifa', sumTotal:'Totali', mNote:'💳 Pa kartë krediti · Depozitë cash · Kthim i menjëhershëm',
     alertDates:'Data e kthimit duhet të jetë pas datës së marrjes.',
@@ -1107,28 +1116,29 @@ const T = {
     waPlease:'Ju lutem konfirmoni disponueshmërinë. Faleminderit!',
   },
   ar: {
-    navWa:'واتساب', navTagline:'🇦🇱 ألبانيا وكوسوفو · استلام من المطار · بدون بطاقة 🇽🇰', heroPill:'<span>🇦🇱</span> تأجير سيارات — ألبانيا وكوسوفو <span>🇽🇰</span>',
+    navWa:'واتساب', navTagline:'🇦🇱 ألبانيا وكوسوفو · استلام من المطار · بدون بطاقة 🇽🇰', heroPill:'<span>🇦🇱</span> تأجير سيارات، ألبانيا وكوسوفو <span>🇽🇰</span>',
     heroTitle:'',
     heroSub:'تأجير سيارات فاخر من <strong>مطار تيرانا (TIA)</strong> و<strong>مطار بريشتينا (PRN)</strong>. لا رسوم خفية، لا بطاقة ائتمان، <strong>الوديعة ترجع نقدا فور تسليم المفاتيح.</strong>',
     trust1h:'بدون رسوم خفية', trust1s:'ما تراه هو ما تدفعه',
     trust2h:'دعم على مدار الساعة', trust2s:'متاحون دائما على واتساب',
     trust3h:'الضيافة الألبانية', trust3s:'اهتمام حقيقي في كل تأجير',
-    trust4h:'استرداد الوديعة فورا', trust4s:'في الحال — بدون انتظار',
+    trust4h:'استرداد الوديعة فورا', trust4s:'في الحال وبدون انتظار',
     depTitle:'الوديعة ترجع فور تسليم المفاتيح',
-    depBody:'نؤمن بـ<strong>الشفافية الكاملة</strong>. ترجع وديعتك <strong>نقدا وفورا</strong> عند إعادة السيارة — لا بعد أسبوعين، لا بعد مراجعة بنكية. في المطار مباشرة، <strong>الأموال في يدك.</strong>',
+    depBody:'وديعتك ترجع لك <strong>نقدا</strong> وقت ما ترجع السيارة، <strong>وانت بالمطار</strong>. ما تنتظر اسابيع لين البنك يرجعها.',
     chip1:'✓ لا تحتاج بطاقة ائتمان', chip2:'✓ وديعة نقدية فقط', chip3:'✓ استرداد فوري عند التسليم', chip4:'✓ سيارات مضمونة',
     fleetEye:'أسطولنا', fleetTitle:'اختر سيارتك المثالية',
     tabAll:'الكل', tabEco:'اقتصادية', tabSuv:'SUV', tabLux:'فاخرة', tabVan:'فان',
+    loadFail:'ما قدرنا نحمل السيارات الحين. راسلنا على واتساب ونرسل لك المتوفر.',
     loading:'جاري تحميل السيارات…', emptyCat:'ما في سيارات بهذي الفئة حاليا.',
     seats:(n)=>`${n} مقاعد`, tx:{ Automatic:'اوتوماتيك', Manual:'عادي' },
     cat:{ economy:'اقتصادية', suv:'SUV', luxury:'فاخرة', van:'فان' },
     perDay:'في اليوم', depositLabel:'الوديعة', bookNow:'احجز', waSend:'إرسال الطلب عبر واتساب', noCard:'✓ بدون بطاقة · وديعة نقدية',
     locEye:'نقاط الاستلام', locTitle:'دولتان، خدمة واحدة',
     tiaName:'مطار تيرانا الدولي', tiaIata:'TIA · نينا تيريزا',
-    tiaDesc:'نخدم جميع الوافدين إلى البوابة الدولية الرئيسية لألبانيا. استقبال وترحيب في صالة الوصول — سنكون هناك متى هبطت طائرتك.',
+    tiaDesc:'نخدم جميع الوافدين إلى البوابة الدولية الرئيسية لألبانيا. استقبال وترحيب في صالة الوصول، سنكون هناك متى هبطت طائرتك.',
     prnName:'مطار بريشتينا الدولي', prnIata:'PRN · آدم ياشاري',
-    prnDesc:'نخدم عاصمة كوسوفو والمنطقة الأوسع. أسطول كامل متاح في مطار بريشتينا — مرحبا بالضيوف من الخليج وألبانيا والعالم.',
-    locOpen:'🕐 مفتوح 24/7 — متاح دائما',
+    prnDesc:'نخدم عاصمة كوسوفو والمنطقة الأوسع. أسطول كامل متاح في مطار بريشتينا، مرحبا بالضيوف من الخليج وألبانيا والعالم.',
+    locOpen:'🕐 مفتوح 24/7، متاح دائما',
     mTitle:'احجز سيارتك', labelLoc:'📍 المطار', airportTia:'🇦🇱 مطار تيرانا', airportPrn:'🇽🇰 مطار بريشتينا', alertLoc:'اختر مطار الاستلام',
     sumDur:'المدة', sumRate:'السعر', sumTotal:'الاجمالي', mNote:'💳 بدون بطاقة ائتمان · وديعة نقدية · ترجع فورا عند تسليم المفاتيح',
     alertDates:'تاريخ الارجاع لازم يكون بعد تاريخ الاستلام.',
@@ -1209,7 +1219,6 @@ function setLang(code) {
      hardcoded CARS array above so the site keeps working.
      ═══════════════════════════════════════════════════════════ -->
 <script type="module">
-  import { firebaseConfig, isFirebaseConfigured } from './firebase-config.js';
 
   // Force Cloudinary delivery to a browser-friendly format (HEIC -> JPG/WebP).
   function toDeliveryUrl(url){
@@ -1226,53 +1235,8 @@ function setLang(code) {
   const appCars = typeof window.loadAppCars === 'function' ? await window.loadAppCars(toDeliveryUrl) : null;
   if (appCars && typeof window.__udriveApplyCars === 'function') {
     window.__udriveApplyCars(appCars);
-  } else if (isFirebaseConfigured()) {
-    try {
-      const { initializeApp } = await import('https://www.gstatic.com/firebasejs/10.13.2/firebase-app.js');
-      const { getFirestore, collection, getDocs, query, orderBy } =
-        await import('https://www.gstatic.com/firebasejs/10.13.2/firebase-firestore.js');
-
-      const app = initializeApp(firebaseConfig);
-      const db  = getFirestore(app);
-
-      const snap = await getDocs(query(collection(db, 'cars'), orderBy('order', 'asc')));
-      const cars = [];
-      snap.forEach(doc => {
-        const d = doc.data();
-        if (d.hidden === true) return;
-        const car = {
-          id:       doc.id,
-          name:     d.name || '',
-          year:     d.year || '',
-          variant:  d.variant || '',
-          cat:      d.cat || 'economy',
-          tx:       d.tx || 'Automatic',
-          fuel:     d.fuel || 'Diesel',
-          seats:    d.seats || 5,
-          ppd:      Number(d.ppd) || 0,
-          dep:      300, // fleet-wide flat deposit
-
-          imgs:     Array.isArray(d.imgs) ? d.imgs.map(toDeliveryUrl) : [],
-          features: Array.isArray(d.features) ? d.features : [],
-          desc:     d.desc || '',
-        };
-        // If the admin doc has no description yet, inherit the one from
-        // cars-data.js (matched by name + year + variant) so the per-car
-        // page still shows a description until you write one in admin.
-        cars.push(window.fillFromHardcoded ? window.fillFromHardcoded(car) : car);
-      });
-
-      if (cars.length && typeof window.__udriveApplyCars === 'function') {
-        window.__udriveApplyCars(cars);
-      } else if (typeof window.__udriveFleetReady === 'function') {
-        window.__udriveFleetReady();
-      }
-    } catch (err) {
-      console.warn('[UDrive] Firebase fetch failed — using built-in fleet data.', err);
-      if (typeof window.__udriveFleetReady === 'function') window.__udriveFleetReady();
-    }
   } else if (typeof window.__udriveFleetReady === 'function') {
-    window.__udriveFleetReady();
+    window.__udriveFleetReady();   // feed unreachable: the page says so, no old car list
   }
 </script>
 

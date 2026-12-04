@@ -32,6 +32,7 @@ async function fetchAppCars() {
       ppd: Number(r.car.ppd) || 0, hidden: false,
       order: typeof r.car.order === 'number' ? r.car.order : 1e9 + i,
       imgs: r.car.imgs, desc: r.car.desc || '',
+      main: r.car.main !== false,          // false = link only, kept out of the sitemap
     })).sort((a, b) => a.order - b.order);
   } catch { return null; }
 }
@@ -139,8 +140,8 @@ function esc(s) {
 }
 
 function stubHtml(car, slug) {
-  const title = `${car.name} — UDrive Car Rental`;
-  const ogTitle = `${car.name} — UDrive`;
+  const title = `${car.name} | UDrive Car Rental`;
+  const ogTitle = `${car.name} | UDrive`;
   // Just the price under the title; no line at all when the car has none.
   const desc = car.desc
     ? car.desc.slice(0, 200)
@@ -213,6 +214,15 @@ for (const car of cars) {
   if (!slug || !tail || alias === slug || wanted.has(`${alias}.html`)) continue;
   wanted.add(`${alias}.html`);
   await writeFile(join(OUT_DIR, `${alias}.html`), stubHtml(car, slug));
+}
+
+// Sitemap for search engines: the home page and each car on the main list.
+// Link-only cars stay out (they are shared by hand, not listed). No dates in
+// it, so the hourly run only commits when the list of cars really changes.
+{
+  const urls = [`${SITE}/`, ...cars.filter(c => c.main !== false).map(c => `${SITE}/car.html?car=${carSlug(c, cars)}`)];
+  await writeFile(join(ROOT, 'sitemap.xml'),
+    `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `  <url><loc>${esc(u)}</loc></url>`).join('\n')}\n</urlset>\n`);
 }
 
 // Clean up stubs for cars that no longer exist / got hidden

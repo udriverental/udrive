@@ -202,6 +202,13 @@
   });
   document.addEventListener('change', e => { if (e.target && IDS.includes(e.target.id)) save(); });
 
-  window.Trip = { mount, render, restore, check, setLoc };
+  // Rental days: every started 24 hours counts as a day. Counted on the clock
+  // times as written, so the night the clocks go back doesn't add a day.
+  function days(pd, pt, rd, rt) {
+    const ms = Date.parse(`${rd}T${rt || '00:00'}Z`) - Date.parse(`${pd}T${pt || '00:00'}Z`);
+    return ms > 0 ? Math.ceil(ms / 86400000) : 0;
+  }
+
+  window.Trip = { mount, render, restore, check, setLoc, days };
   mount();   // index.html: the pop-up is already in the page. car.html calls mount() after it draws its form.
 })();

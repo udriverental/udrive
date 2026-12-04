@@ -12,6 +12,13 @@
 //  (WebListing.listing) builds `car`; Store._extractPublicAvailability
 //  publishes it. Keep the field names in step by hand.
 // ─────────────────────────────────────────────────────────────
+// Photos: the original file stays untouched on the photo host (full quality,
+// reachable by taking the "f_auto,q_auto,…" part out of the address). Pages ask
+// for a copy no wider than they show, so a card never downloads a 3 MB photo.
+window.imgSize = function (url, w) {
+  if (!url || typeof url !== 'string' || !url.includes('res.cloudinary.com')) return url;
+  return url.replace(/\/upload\/f_auto,q_auto(?:,[^/]*)?\//, '/upload/f_auto,q_auto,c_limit,w_' + w + '/');
+};
 window.APP_FEED = 'https://fleet-manager2-0.vercel.app/api/public-availability?account=udrive';
 window.loadAppCars = async function (toDeliveryUrl) {
   const fix = typeof toDeliveryUrl === 'function' ? toDeliveryUrl : (u => u);

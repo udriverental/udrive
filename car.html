@@ -26,8 +26,8 @@
   <link rel="icon" type="image/png" href="brand_assets/udrive-icon.png" />
   <link rel="apple-touch-icon" href="brand_assets/udrive-icon.png" />
   <script src="cars-data.js"></script>
-<script src="app-cars.js?v=1"></script>
-<script src="trip.js?v=2"></script>
+<script src="app-cars.js?v=2"></script>
+<script src="trip.js?v=3"></script>
 <script src="visit.js?v=1" defer></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -88,6 +88,16 @@
     .nav-back:hover { background: var(--card); transform: translateY(-1px); }
 
     .nav-right { display: flex; align-items: center; gap: 10px; }
+    .nav-back { white-space: nowrap; }
+    /* Phones: logo, three languages and the back link on one line, nothing touching. */
+    @media(max-width:480px){
+      .nav { padding: 12px 14px; gap: 10px; }
+      .nav-logo { height: 30px; }
+      .nav-right { gap: 8px; }
+      .lang-sw { gap: 3px; }
+      .lang-btn { padding: 5px 7px; font-size: 11px; }
+      .nav-back { padding: 7px 11px; font-size: 12px; }
+    }
     .lang-sw { display: flex; gap: 4px; align-items: center; }
     .lang-btn {
       padding: 5px 9px; border-radius: 100px;
@@ -482,7 +492,9 @@
       waPlease:'Please confirm availability. Thank you!',
     },
     sq: {
-      navBack:'← Të gjitha makinat',
+      navBack:'← Makinat',
+      tx:{ Automatic:'Automatik', Manual:'Manual' },
+      fuel:{ Petrol:'Benzinë', Diesel:'Naftë', Hybrid:'Hibrid', 'Petrol+LPG':'Benzinë + gaz', 'Petrol/LPG':'Benzinë + gaz' },
       catEconomy:'Ekonomike', catSuv:'SUV', catLuxury:'Luksoze', catVan:'Van & MPV',
       perDay:'në ditë',
       depositLine:(dep)=>`Depozitë: <b>€${dep}</b> (cash, kthim i menjëhershëm)`,
@@ -526,9 +538,11 @@
     },
     ar: {
       navBack:'→ كل السيارات',
+      tx:{ Automatic:'اوتوماتيك', Manual:'عادي' },
+      fuel:{ Petrol:'بنزين', Diesel:'ديزل', Hybrid:'هايبرد', 'Petrol+LPG':'بنزين وغاز', 'Petrol/LPG':'بنزين وغاز' },
       catEconomy:'اقتصادية', catSuv:'SUV', catLuxury:'فاخرة', catVan:'فان',
       perDay:'في اليوم',
-      depositLine:(dep)=>`الوديعة: <b>€${dep}</b> (نقداً، تُرجع فوراً)`,
+      depositLine:(dep)=>`الوديعة: <b>€${dep}</b> (نقدا، ترجع فورا)`,
       specTx:'ناقل الحركة', specFuel:'الوقود', specSeats:'المقاعد', specYear:'السنة',
       featuresTitle:'المميزات',
       bookTitle:'احجز هذه السيارة',
@@ -537,11 +551,11 @@
       airportPrn:'🇽🇰 مطار بريشتينا',
       alertLoc:'اختر مطار الاستلام',
       sumDur:'المدة', sumRate:'السعر', sumTotal:'الإجمالي',
-      sumDays:(d)=>`${d} يوم`,
+      sumDays:(d)=>d===1?'يوم واحد':d===2?'يومين':d<=10?`${d} ايام`:`${d} يوم`,
       sumRateVal:(p)=>`€${p}/يوم`,
-      sumDepLine:(dep)=>`💵 وديعة الأمان: <b>€${dep}</b> — تُرجع نقداً فوراً عند تسليم المفاتيح. بدون تأخير.`,
+      sumDepLine:(dep)=>`💵 وديعة الأمان: <b>€${dep}</b> — ترجع نقدا فورا عند تسليم المفاتيح. بدون تأخير.`,
       waBtn:'إرسال الطلب عبر واتساب',
-      bookingNote:'💳 بدون بطاقة ائتمان · وديعة نقدية · تُرجع فوراً عند التسليم',
+      bookingNote:'💳 بدون بطاقة ائتمان · وديعة نقدية · ترجع فورا عند التسليم',
       copyBtn:'🔗 انسخ رابط هذه السيارة',
       copyToast:'تم نسخ الرابط!', copyToastFail:'تعذر النسخ.',
       alertDates:'يجب أن يكون تاريخ الإرجاع بعد تاريخ الاستلام.',
@@ -549,23 +563,23 @@
       notFoundBody:'الرابط الذي فتحته لا يطابق أي سيارة في أسطولنا. ربما تمت إزالتها أو أن الرابط غير صحيح.',
       notFoundCta:'← شاهد كل السيارات',
       notFoundWa:'← راسلنا على واتساب',
-      notFoundWaMsg:'مرحباً UDrive! رابط السيارة الذي أرسلتموه لا يعمل:',
+      notFoundWaMsg:'مرحبا UDrive! رابط السيارة الذي أرسلتموه لا يعمل:',
       titleSuffix:' — UDrive لتأجير السيارات',
-      metaDesc:(name,ppd)=>`استأجر ${name} من UDrive — €${ppd}/يوم، الوديعة تُرجع نقداً عند تسليم المفاتيح.`,
+      metaDesc:(name,ppd)=>`استأجر ${name} من UDrive — €${ppd}/يوم، الوديعة ترجع نقدا عند تسليم المفاتيح.`,
       photoAlt:(name,n)=>`${name} صورة ${n}`,
       ariaPrev:'الصورة السابقة', ariaNext:'الصورة التالية',
-      loading:'جارٍ التحميل…',
-      waHello:'مرحباً UDrive! 🚗',
+      loading:'جاري التحميل…',
+      waHello:'مرحبا UDrive! 🚗',
       waHeader:'*طلب حجز*',
       waCar:(n,y)=>`🚙 السيارة: *${n} ${y}*`,
       waPickup:(loc)=>`📍 الاستلام: *${loc}*`,
       waFrom:(d,t)=>`📅 من: *${d} في ${t}*`,
       waTo:(d,t)=>`📅 إلى: *${d} في ${t}*`,
-      waDur:(d)=>`⏱️ المدة: *${d} يوم*`,
+      waDur:(d)=>`⏱️ المدة: *${d===1?'يوم واحد':d===2?'يومين':d<=10?d+' ايام':d+' يوم'}*`,
       waRate:(p)=>`💰 السعر: €${p}/يوم`,
       waTotal:(t)=>`💳 الإجمالي: *€${t}*`,
-      waDep:(dep)=>`🏦 الوديعة: *€${dep}* _(تُرجع نقداً عند تسليم المفاتيح)_`,
-      waPlease:'يرجى تأكيد التوفر. شكراً!',
+      waDep:(dep)=>`🏦 الوديعة: *€${dep}* _(ترجع نقدا عند تسليم المفاتيح)_`,
+      waPlease:'ممكن تأكدون لي التوفر؟ شكرا!',
     },
   };
 
@@ -621,6 +635,8 @@
   // Single render pass — runs on initial load with hardcoded CARS,
   // and again after Firebase data arrives (see __udriveApplyCars below).
   /* The car's description in the language being read (nothing if not written). */
+  /* A copy of the photo no wider than it is shown; the original stays as uploaded. */
+  function sized(url, w) { return window.imgSize ? window.imgSize(url, w) : url; }
   function descText(car) { return (lang === 'ar' ? car.descAr : lang === 'sq' ? car.descSq : car.desc) || ''; }
 
   function render() {
@@ -644,7 +660,7 @@
         <p>${t.notFoundBody}</p>
         ${focus
           // A shared link must never lead to the rest of the fleet — send them to us instead.
-          ? `<a href="https://wa.me/355693755827?text=${encodeURIComponent(t.notFoundWaMsg + ' ' + location.href)}" target="_blank" rel="noopener">${t.notFoundWa}</a>`
+          ? `<a href="https://wa.me/355693999646?text=${encodeURIComponent(t.notFoundWaMsg + ' ' + location.href)}" target="_blank" rel="noopener">${t.notFoundWa}</a>`
           : `<a href="index.html">${t.notFoundCta}</a>`}
       </div>`;
   } else {
@@ -662,7 +678,7 @@
             <div class="gal-bg" id="gal-bg"></div>
             ${car.imgs.map((src, i) => `
               <img class="gal-img${i===0?' on':''}" data-idx="${i}"
-                src="${src}" alt="${t.photoAlt(car.name, i+1)}"
+                src="${sized(src, 1600)}" alt="${t.photoAlt(car.name, i+1)}"
                 onload="markTall(this)"
                 ${i===0?'':'loading="lazy"'} />
             `).join('')}
@@ -677,7 +693,7 @@
             <div class="thumbs" id="thumbs">
               ${car.imgs.map((src, i) => `
                 <div class="thumb${i===0?' on':''}" data-idx="${i}" onclick="goGal(${i})">
-                  <img src="${src}" alt="" loading="lazy" />
+                  <img src="${sized(src, 320)}" alt="" loading="lazy" />
                 </div>
               `).join('')}
             </div>` : ''}
@@ -696,8 +712,8 @@
           </div>
 
           <div class="specs">
-            <div class="spec"><span class="spec-lbl">${t.specTx}</span><span class="spec-val">⚙️ ${car.tx}</span></div>
-            <div class="spec"><span class="spec-lbl">${t.specFuel}</span><span class="spec-val">${FUEL_ICON[car.fuel]||'⛽'} ${car.fuel}</span></div>
+            <div class="spec"><span class="spec-lbl">${t.specTx}</span><span class="spec-val">⚙️ ${(t.tx && t.tx[car.tx]) || car.tx}</span></div>
+            <div class="spec"><span class="spec-lbl">${t.specFuel}</span><span class="spec-val">${FUEL_ICON[car.fuel]||'⛽'} ${(t.fuel && t.fuel[car.fuel]) || car.fuel}</span></div>
             <div class="spec"><span class="spec-lbl">${t.specSeats}</span><span class="spec-val">👤 ${car.seats}</span></div>
           </div>
 
@@ -813,7 +829,7 @@
     });
     if (car.imgs.length <= 1) return;
     // Prefetch next image
-    const pre = new Image(); pre.src = car.imgs[1 % car.imgs.length];
+    const pre = new Image(); pre.src = sized(car.imgs[1 % car.imgs.length], 1600);
     // Touch swipe
     const wrap = document.getElementById('gal-main');
     let startX = 0;
@@ -868,7 +884,7 @@
     const t = T[lang] || T.en;
     const n = car.imgs.length;
     const img = lb.querySelector('.lb-img');
-    img.src = car.imgs[galIdx];
+    img.src = sized(car.imgs[galIdx], 2000);
     img.alt = t.photoAlt(car.name, galIdx + 1);
     lb.querySelector('.gal-prev').setAttribute('aria-label', t.ariaPrev);
     lb.querySelector('.gal-next').setAttribute('aria-label', t.ariaNext);
@@ -923,12 +939,9 @@
     const box = document.getElementById('summary');
     if (!pd || !rd) { box.style.display = 'none'; return; }
 
-    const pickup = new Date(`${pd}T${pt||'00:00'}`);
-    const ret    = new Date(`${rd}T${rt||'00:00'}`);
-    const ms = ret - pickup;
-    if (ms <= 0) { box.style.display = 'none'; return; }
+    const days = Trip.days(pd, pt, rd, rt);
+    if (!days) { box.style.display = 'none'; return; }
 
-    const days  = Math.ceil(ms / 86400000);
     const total = days * car.ppd;
     const t = T[lang] || T.en;
     document.getElementById('s-days').textContent  = t.sumDays(days);
@@ -951,7 +964,7 @@
     const ret    = new Date(`${rd}T${rt}`);
     if (ret <= pickup) { alert(t.alertDates); return; }
 
-    const days = Math.ceil((ret - pickup) / 86400000);
+    const days = Trip.days(pd, pt, rd, rt);
     const total = days * car.ppd;
     const localeMap = { en:'en-GB', sq:'sq-AL', ar:'ar' };
     const locale = localeMap[lang] || 'en-GB';
@@ -975,7 +988,7 @@
       '',
       t.waPlease,
     ];
-    window.open(`https://wa.me/355693755827?text=${encodeURIComponent(lines.join('\n'))}`, '_blank');
+    window.open(`https://wa.me/355693999646?text=${encodeURIComponent(lines.join('\n'))}`, '_blank');
   }
 
   // ── Copy link ──

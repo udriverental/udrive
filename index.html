@@ -1059,7 +1059,7 @@ const T = {
     prnName:'Pristina International Airport', prnIata:'PRN · Adem Jashari',
     prnDesc:"Serving Kosovo's capital and the wider region. Full fleet available at Pristina Airport — Gulf, Albanian, and international guests welcome.",
     locOpen:'🕐 Open 24 / 7 — Always Available',
-    mTitle:'Book Your Car', labelLoc:'📍 Pickup Location', airportTia:'🇦🇱 Tirana Airport', airportPrn:'🇽🇰 Pristina Airport', alertLoc:'Choose your pickup airport',
+    mTitle:'Book Your Car', labelLoc:'📍 Airport', airportTia:'🇦🇱 Tirana Airport', airportPrn:'🇽🇰 Pristina Airport', alertLoc:'Choose your pickup airport',
     sumDur:'Duration', sumRate:'Rate', sumTotal:'Total', mNote:'💳 No credit card · Cash deposit · Returned instantly on key handover',
     alertDates:'Return date must be after pickup date.',
     sumDays:(d)=>`${d} day${d!==1?'s':''}`, sumRateVal:(p)=>`${p}€/day`,
@@ -1094,7 +1094,7 @@ const T = {
     prnName:'Aeroporti Ndërkombëtar i Prishtinës', prnIata:'PRN · Adem Jashari',
     prnDesc:'Duke shërbyer kryeqytetin e Kosovës dhe rajonin e gjerë. Flotëza e plotë disponueshme në Aeroportin e Prishtinës — mysafirë nga Gjiri, shqiptarë dhe ndërkombëtarë të mirëpritur.',
     locOpen:'🕐 Hapur 24/7 — Gjithmonë i Disponueshëm',
-    mTitle:'Rezervoni Makinën', labelLoc:'📍 Pika e Marrjes', airportTia:'🇦🇱 Aeroporti i Tiranës', airportPrn:'🇽🇰 Aeroporti i Prishtinës', alertLoc:'Zgjidhni aeroportin e marrjes',
+    mTitle:'Rezervoni Makinën', labelLoc:'📍 Aeroporti', airportTia:'🇦🇱 Aeroporti i Tiranës', airportPrn:'🇽🇰 Aeroporti i Prishtinës', alertLoc:'Zgjidhni aeroportin e marrjes',
     sumDur:'Kohëzgjatja', sumRate:'Tarifa', sumTotal:'Totali', mNote:'💳 Pa kartë krediti · Depozitë cash · Kthim i menjëhershëm',
     alertDates:'Data e kthimit duhet të jetë pas datës së marrjes.',
     sumDays:(d)=>`${d} ditë`, sumRateVal:(p)=>`${p}€/ditë`,
@@ -1129,7 +1129,7 @@ const T = {
     prnName:'مطار بريشتينا الدولي', prnIata:'PRN · آدم ياشاري',
     prnDesc:'نخدم عاصمة كوسوفو والمنطقة الأوسع. أسطول كامل متاح في مطار بريشتينا — مرحبا بالضيوف من الخليج وألبانيا والعالم.',
     locOpen:'🕐 مفتوح 24/7 — متاح دائما',
-    mTitle:'احجز سيارتك', labelLoc:'📍 مكان الاستلام', airportTia:'🇦🇱 مطار تيرانا', airportPrn:'🇽🇰 مطار بريشتينا', alertLoc:'اختر مطار الاستلام',
+    mTitle:'احجز سيارتك', labelLoc:'📍 المطار', airportTia:'🇦🇱 مطار تيرانا', airportPrn:'🇽🇰 مطار بريشتينا', alertLoc:'اختر مطار الاستلام',
     sumDur:'المدة', sumRate:'السعر', sumTotal:'الاجمالي', mNote:'💳 بدون بطاقة ائتمان · وديعة نقدية · ترجع فورا عند تسليم المفاتيح',
     alertDates:'تاريخ الارجاع لازم يكون بعد تاريخ الاستلام.',
     sumDays:(d)=>d===1?'يوم واحد':d===2?'يومين':d<=10?`${d} ايام`:`${d} يوم`, sumRateVal:(p)=>`${p}€ في اليوم`,
@@ -1286,7 +1286,7 @@ function setLang(code) {
 
     <div class="modal-grid">
       <div class="mg-full">
-<span class="f-label" id="m-loc-label" data-i18n="labelLoc">📍 Pickup Location</span>
+<span class="f-label" id="m-loc-label" data-i18n="labelLoc">📍 Airport</span>
         <div class="loc-pick" id="m-loc-pick" role="radiogroup" aria-labelledby="m-loc-label">
           <button type="button" class="loc-btn" role="radio" aria-checked="false" data-loc="Tirana International Airport (TIA)" data-i18n="airportTia">🇦🇱 Tirana Airport</button>
           <button type="button" class="loc-btn" role="radio" aria-checked="false" data-loc="Pristina Airport (PRN)" data-i18n="airportPrn">🇽🇰 Pristina Airport</button>

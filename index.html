@@ -670,8 +670,9 @@
       .tabs { flex-wrap: wrap; min-width: 0; justify-content: flex-start; }
       .tab { padding-left: 13px; padding-right: 13px; }
     }
-    /* Phones: the green button in the top bar is always on screen, and the floating one sat on top of Reserve. */
-    @media(max-width:767px){ .wa-fab { display: none; } }
+    /* Until the screen is wider than the car list plus the button, the floating one sat on top of
+       Reserve (phones and tablets). The green button in the top bar is always on screen instead. */
+    @media(max-width:1299px){ .wa-fab { display: none; } }
     /* Solid so the category stays readable on any photo. */
     .cat-economy, .cat-suv, .cat-luxury, .cat-van { background: rgba(7,7,15,0.78); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
   </style>
@@ -1142,13 +1143,13 @@ const T = {
     mTitle:'احجز سيارتك', labelLoc:'📍 المطار', airportTia:'🇦🇱 مطار تيرانا', airportPrn:'🇽🇰 مطار بريشتينا', alertLoc:'اختر مطار الاستلام',
     sumDur:'المدة', sumRate:'السعر', sumTotal:'الاجمالي', mNote:'💳 بدون بطاقة ائتمان · وديعة نقدية · ترجع فورا عند تسليم المفاتيح',
     alertDates:'تاريخ الارجاع لازم يكون بعد تاريخ الاستلام.',
-    sumDays:(d)=>d===1?'يوم واحد':d===2?'يومين':d<=10?`${d} ايام`:`${d} يوم`, sumRateVal:(p)=>`${p}€ في اليوم`,
-    sumDepLine:(dep)=>`💵 وديعة الامان: <b>${dep}€</b>، ترجع نقدا فور تسليم المفاتيح بدون تأخير.`,
+    sumDays:(d)=>d===1?'يوم واحد':d===2?'يومين':d<=10?`${d} ايام`:`${d} يوم`, sumRateVal:(p)=>`\u200E${p}€ في اليوم`,
+    sumDepLine:(dep)=>`💵 وديعة الامان: <b>\u200E${dep}€</b>، ترجع نقدا فور تسليم المفاتيح بدون تأخير.`,
     waHello:'مرحبا UDrive! 🚗', waHeader:'*طلب حجز*',
     waCar:(n)=>`🚙 السيارة: *${n}*`, waPickup:(loc)=>`📍 الاستلام: *${loc}*`,
     waFrom:(d,t)=>`📅 من: *${d} الساعة ${t}*`, waTo:(d,t)=>`📅 الى: *${d} الساعة ${t}*`,
-    waDur:(d)=>`⏱️ المدة: *${d===1?'يوم واحد':d===2?'يومين':d<=10?d+' ايام':d+' يوم'}*`, waRate:(p)=>`💰 السعر: ${p}€ في اليوم`,
-    waTotal:(t)=>`💳 الاجمالي: *${t}€*`, waDep:(dep)=>`🏦 الوديعة: *${dep}€* _(ترجع نقدا عند تسليم المفاتيح)_`,
+    waDur:(d)=>`⏱️ المدة: *${d===1?'يوم واحد':d===2?'يومين':d<=10?d+' ايام':d+' يوم'}*`, waRate:(p)=>`💰 السعر: \u200E${p}€ في اليوم`,
+    waTotal:(t)=>`💳 الاجمالي: *\u200E${t}€*`, waDep:(dep)=>`🏦 الوديعة: *\u200E${dep}€* _(ترجع نقدا عند تسليم المفاتيح)_`,
     waPlease:'ممكن تأكدون لي التوفر؟ شكرا!',
   },
 };

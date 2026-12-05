@@ -303,6 +303,18 @@
       letter-spacing: -0.02em; line-height: 1.15;
     }
     .sec-head { text-align: center; margin-bottom: 38px; }
+    /* The deposit promise, above the cars: a tap goes down to the full policy. */
+    .promise {
+      display: inline-flex; align-items: center; gap: 8px; margin-top: 16px;
+      padding: 8px 15px; border-radius: 100px; text-decoration: none;
+      font-size: 13px; font-weight: 600; line-height: 1.35; text-align: start;
+      color: #4ade80; background: rgba(34,197,94,0.08); border: 1px solid rgba(34,197,94,0.22);
+      transition: transform 0.18s cubic-bezier(.2,.8,.2,1);
+    }
+    .promise:hover { background: rgba(34,197,94,0.14); border-color: rgba(34,197,94,0.36); }
+    .promise:focus-visible { outline: 2px solid #4ade80; outline-offset: 3px; }
+    .promise:active { transform: scale(0.97); }
+    #deposit { scroll-margin-top: 96px; }
 
     /* Filter tabs */
     .tabs-row { display: flex; align-items: center; gap: 10px; margin-bottom: 30px; }
@@ -708,6 +720,7 @@
     <p class="phone-tagline" data-i18n="navTagline">🇦🇱 Albania &amp; Kosovo · Airport pickup · No credit card 🇽🇰</p>
     <span class="sec-eye" data-i18n="fleetEye">Our Fleet</span>
     <h1 class="sec-title" data-i18n="fleetTitle">Choose Your Perfect Ride</h1>
+    <a class="promise" href="#deposit"><span aria-hidden="true">💵</span><span data-i18n="promise">Deposit back in cash when you return the car</span></a>
   </div>
 
   <div class="tabs-row">
@@ -776,7 +789,7 @@
 </div>
 
 <!-- ── DEPOSIT POLICY ── -->
-<div class="deposit-wrap fade-up">
+<div class="deposit-wrap fade-up" id="deposit">
   <div class="deposit-box">
     <div class="deposit-emoji">🔑</div>
     <div>
@@ -1052,7 +1065,7 @@ const T = {
     trust2h:'24/7 Support', trust2s:'Always on WhatsApp',
     trust3h:'Albanian Hospitality', trust3s:'Genuine care, every rental',
     trust4h:'Instant Cash Deposit Return', trust4s:'On the spot, no waiting',
-    depTitle:'Deposit returned the moment you hand back the keys',
+    depTitle:'Deposit returned the moment you hand back the keys', promise:'Deposit back in cash when you return the car',
     depBody:"Your deposit comes back <strong>in cash</strong> when you return the car, <strong>right there at the airport</strong>. You don't wait weeks for a bank to release it.",
     chip1:'✓ No credit card required', chip2:'✓ Cash deposit only', chip3:'✓ Instant return on key handover', chip4:'✓ Problem-free cars guaranteed',
     fleetEye:'Our Fleet', fleetTitle:'Choose Your Perfect Ride',
@@ -1088,7 +1101,7 @@ const T = {
     trust2h:'Mbështetje 24/7', trust2s:'Gjithmonë në WhatsApp',
     trust3h:'Mikpritja Shqiptare', trust3s:'Kujdes i vërtetë, çdo herë',
     trust4h:'Kthim i Menjëhershëm', trust4s:'Menjëherë, pa pritje',
-    depTitle:'Depozita kthehet sapo dorëzoni çelësat',
+    depTitle:'Depozita kthehet sapo dorëzoni çelësat', promise:'Depozita kthehet cash sapo ktheni makinën',
     depBody:'Depozita ju kthehet <strong>në cash</strong> kur ktheni makinën, <strong>aty në aeroport</strong>. Nuk prisni javë të tëra që ta lirojë banka.',
     chip1:'✓ Nuk kërkohet kartë krediti', chip2:'✓ Vetëm depozitë cash', chip3:'✓ Kthim i menjëhershëm', chip4:'✓ Makina të garantuara',
     fleetEye:'Flotëza Jonë', fleetTitle:'Zgjidhni Makinën e Duhur',
@@ -1124,7 +1137,7 @@ const T = {
     trust2h:'دعم على مدار الساعة', trust2s:'متاحون دائما على واتساب',
     trust3h:'الضيافة الألبانية', trust3s:'اهتمام حقيقي في كل تأجير',
     trust4h:'استرداد الوديعة فورا', trust4s:'في الحال وبدون انتظار',
-    depTitle:'الوديعة ترجع فور تسليم المفاتيح',
+    depTitle:'الوديعة ترجع فور تسليم المفاتيح', promise:'الوديعة ترجع لك نقدا فور تسليم السيارة',
     depBody:'وديعتك ترجع لك <strong>نقدا</strong> وقت ما ترجع السيارة، <strong>وانت بالمطار</strong>. ما تنتظر اسابيع لين البنك يرجعها.',
     chip1:'✓ لا تحتاج بطاقة ائتمان', chip2:'✓ وديعة نقدية فقط', chip3:'✓ استرداد فوري عند التسليم', chip4:'✓ سيارات مضمونة',
     fleetEye:'أسطولنا', fleetTitle:'اختر سيارتك المثالية',

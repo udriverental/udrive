@@ -971,7 +971,11 @@ function setLang(code) {
 (function restoreLang() {
   let saved = null;
   try { saved = localStorage.getItem('udriveLang'); } catch {}
-  if (saved && saved !== 'en' && T[saved]) setLang(saved);
+  /* A link ending in ?lang=ar (or sq, en) opens in that language and keeps it
+     for the next pages: for reels and posts made in one language. */
+  const want = new URLSearchParams(location.search).get('lang');
+  if (want && T[want]) saved = want;
+  if (saved && T[saved] && (saved !== 'en' || want)) setLang(saved);
 })();
 
 // ─── FIRST RENDER (deferred for Firebase, same pattern as index.html) ───

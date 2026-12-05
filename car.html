@@ -588,6 +588,11 @@
     const saved = localStorage.getItem('udriveLang');
     if (saved && T[saved]) lang = saved;
   } catch {}
+  /* A link with ?lang=ar (or sq, en) opens in that language and keeps it. */
+  {
+    const want = new URLSearchParams(location.search).get('lang');
+    if (want && T[want]) { lang = want; try { localStorage.setItem('udriveLang', want); } catch {} }
+  }
   // Apply lang/dir + localized loading message and back-link before first render.
   document.documentElement.lang = lang;
   document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';

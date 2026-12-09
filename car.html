@@ -152,6 +152,17 @@
     /* A tall photo shows whole, over a blurred copy of itself, instead of
        being cropped to the 4:3 frame. */
     .gal-img.tall { object-fit: contain; }
+    /* Phones: the photo runs edge to edge, and when the car's first photo is
+       a portrait one the frame turns portrait (3:4, the shape of a phone photo) so it fills the screen
+       width instead of sitting small between blurred bars. In that frame a
+       landscape photo is shown whole (.wide) rather than cropped. */
+    @media (max-width: 699px) {
+      .page { padding-top: 16px; gap: 22px; }
+      .gal-main { margin: 0 -20px; width: auto; border-radius: 0; border-left: 0; border-right: 0; }
+      .gal-main.portrait { aspect-ratio: 3 / 4; }
+      .gal-main.portrait .gal-img.wide { object-fit: contain; }
+      .thumbs { margin-top: 10px; }
+    }
     .gal-bg {
       position: absolute; inset: -24px;
       background-size: cover; background-position: center;
@@ -230,6 +241,9 @@
       padding: 4px 11px; border-radius: 100px;
       font-size: 10.5px; font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase;
     }
+    /* Type tag sits beside the name, not on its own line above it. */
+    .title-row { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; }
+    .title-row .cat-badge { align-self: center; }
     .cat-economy { background: rgba(34,197,94,0.14); border:1px solid rgba(34,197,94,0.24); color:#4ade80; }
     .cat-suv     { background: rgba(59,130,246,0.14); border:1px solid rgba(59,130,246,0.24); color:#60a5fa; }
     .cat-luxury  { background: rgba(212,168,67,0.14); border:1px solid rgba(212,168,67,0.24); color:#d4a843; }
@@ -706,8 +720,10 @@
         </div>
 
         <div class="details">
-          <span class="cat-badge cat-${car.cat}">${CAT_LABEL[car.cat] || car.cat}</span>
-          <h1 class="car-title">${car.name}</h1>
+          <div class="title-row">
+            <h1 class="car-title">${car.name}</h1>
+            <span class="cat-badge cat-${car.cat}">${CAT_LABEL[car.cat] || car.cat}</span>
+          </div>
           ${descText(car) ? `<p class="car-desc car-desc-mobile">${descText(car)}</p>` : ''}
 
           <div class="price-row">
@@ -813,13 +829,17 @@
   // Portrait photos get .tall (shown whole, see .gal-bg) once their size is known.
   function markTall(img) {
     img.classList.toggle('tall', img.naturalHeight > img.naturalWidth);
+    img.classList.toggle('wide', img.naturalWidth > img.naturalHeight);
+    if (img.dataset.idx === '0') img.closest('.gal-main')?.classList.toggle('portrait', img.naturalHeight > img.naturalWidth);
     if (Number(img.dataset.idx) === galIdx) syncBg();
   }
   function syncBg() {
     const bg = document.getElementById('gal-bg');
     const img = document.querySelector(`.gal-img[data-idx="${galIdx}"]`);
     if (!bg || !img) return;
-    const tall = img.classList.contains('tall');
+    const main = document.getElementById('gal-main');
+    const portraitPhone = main && main.classList.contains('portrait') && matchMedia('(max-width: 699px)').matches;
+    const tall = img.classList.contains('tall') || (portraitPhone && img.classList.contains('wide'));
     if (tall) bg.style.backgroundImage = `url("${img.currentSrc || img.src}")`;
     bg.classList.toggle('on', tall);
   }

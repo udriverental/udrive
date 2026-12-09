@@ -108,5 +108,26 @@ window.findCarBySlugOrId = function(slugOrId) {
               || list.find(c => tailOf(c) === m[2] && window.carSlug(c) === m[1]);
     if (twin) return twin;
   }
-  return null;
+
+  // 6. The label (colour) changed since the link went out, or wasn't on the
+  //    site then: find the car by its name ("vw-touran", "vw-touran-x1y2",
+  //    "volvo-xc90-grey"). After the name may come nothing, a colour or the
+  //    end of the car's id; anything else ("vw-golf-gti") is another car, and
+  //    a link that still fits several same-name cars opens none of them.
+  //    Same rule as the app's site-template/site-core.js.
+  const OLD_LABELS = ['white', 'black', 'silver', 'grey', 'gray', 'blue', 'navy', 'red', 'green', 'beige', 'brown', 'orange', 'yellow',
+    'gold', 'zi', 'bardhe', 'gri', 'argjend', 'blu', 'kuq', 'jeshil', 'kafe', 'portokalli', 'verdhe'];
+  const slugify = s => String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+  const tailOf = c => String(c.id).toLowerCase().replace(/[^a-z0-9]/g, '').slice(-4);
+  let named = [], bestLen = 0;
+  for (const c of list) {
+    const n = slugify(c.name || '');
+    if (!n || (target !== n && !target.startsWith(n + '-'))) continue;
+    const rest = target.slice(n.length + 1);
+    if (rest && rest === tailOf(c)) return c;
+    if (rest && !OLD_LABELS.includes(rest)) continue;
+    if (n.length > bestLen) { named = [c]; bestLen = n.length; }
+    else if (n.length === bestLen) named.push(c);
+  }
+  return named.length === 1 ? named[0] : null;
 };

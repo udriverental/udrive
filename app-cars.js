@@ -94,7 +94,7 @@ window.loadAppCars = async function (toDeliveryUrl) {
   // The logo's HTML for a car name ('' when the make isn't known).
   window.makeBadge = function (name) {
     var id = window.makeIdOf(name);
-    return id ? '<span class="make-badge' + (LIFT[id] ? ' make-badge--lift' : SILVER[id] ? ' make-badge--silver' : '') + '" aria-hidden="true"><img src="brand-logos/' + id + '.png" alt="" onerror="this.parentNode.remove()"></span>' : '';
+    return id ? '<span class="make-badge' + (LIFT[id] ? ' make-badge--lift' : SILVER[id] ? ' make-badge--silver' : '') + '" aria-hidden="true"><img src="brand-logos/' + id + '.png?v=2" alt="" onerror="this.parentNode.remove()"></span>' : '';
   };
 
   // No tile: the bare mark sits on the photo with a soft shadow under it, and a

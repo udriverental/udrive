@@ -63,12 +63,12 @@ window.loadAppCars = async function (toDeliveryUrl) {
 };
 
 // ─────────────────────────────────────────────────────────────
-//  MAKER LOGO ON THE PHOTOS — the same small white chip with the brand's
-//  mark that the fleet-manager app puts on its car photos. The make is read
+//  MAKER LOGO ON THE PHOTOS — the brand's mark on each car photo, as the
+//  fleet-manager app does (here bigger, with no tile behind it). The make is read
 //  off the start of the car's name ("VW Golf", "Range Rover Evoque"); a name
 //  that doesn't start with a known make simply gets no logo.
 //  The logos in brand-logos/ are copies of fleet-manager assets/logos/
-//  (shrunk to 112px), and this list follows its Catalog.MAKES.
+//  (empty edges trimmed, at most 240×120), and this list follows its Catalog.MAKES.
 // ─────────────────────────────────────────────────────────────
 (function () {
   var MAKES = [["vw",["volkswagen","vw"]],["mercedes",["mercedes-benz","mercedes benz","mercedes","mercedesbenz"]],["bmw",["bmw"]],["audi",["audi"]],["toyota",["toyota"]],["ford",["ford"]],["renault",["renault"]],["peugeot",["peugeot"]],["skoda",["škoda","skoda"]],["opel",["opel","vauxhall"]],["hyundai",["hyundai"]],["kia",["kia"]],["citroen",["citroën","citroen"]],["fiat",["fiat"]],["nissan",["nissan"]],["dacia",["dacia"]],["seat",["seat"]],["volvo",["volvo"]],["rangerover",["range rover","rangerover"]],["landrover",["land rover","landrover"]],["jeep",["jeep"]],["mazda",["mazda"]],["mitsubishi",["mitsubishi"]],["honda",["honda"]],["suzuki",["suzuki"]],["mini",["mini"]],["alfa",["alfa romeo","alfa","alfaromeo"]],["porsche",["porsche"]],["tesla",["tesla"]],["chevrolet",["chevrolet"]],["smart",["smart"]],["lexus",["lexus"]],["abarth",["abarth"]],["acura",["acura"]],["alpine",["alpine"]],["astonmartin",["aston martin","aston"]],["bentley",["bentley"]],["byd",["byd"]],["cadillac",["cadillac"]],["changan",["changan"]],["chery",["chery"]],["chrysler",["chrysler"]],["cupra",["cupra"]],["daewoo",["daewoo"]],["dodge",["dodge"]],["ds",["ds"]],["ferrari",["ferrari"]],["geely",["geely"]],["gac",["gac","trumpchi"]],["genesis",["genesis"]],["gmc",["gmc"]],["haval",["haval","gwm"]],["hummer",["hummer"]],["infiniti",["infiniti"]],["isuzu",["isuzu"]],["iveco",["iveco"]],["jaguar",["jaguar","jag"]],["jetour",["jetour"]],["lada",["lada"]],["lamborghini",["lamborghini"]],["lancia",["lancia"]],["leapmotor",["leapmotor"]],["lincoln",["lincoln"]],["lotus",["lotus"]],["lynkco",["lynk & co","lynk"]],["maserati",["maserati"]],["mclaren",["mclaren"]],["mg",["mg"]],["polestar",["polestar"]],["ram",["ram"]],["rollsroyce",["rolls-royce","rolls royce","rolls"]],["rover",["rover"]],["saab",["saab"]],["ssangyong",["ssangyong","kgm"]],["subaru",["subaru"]],["xpeng",["xpeng"]],["zastava",["zastava"]]];
@@ -85,26 +85,40 @@ window.loadAppCars = async function (toDeliveryUrl) {
     }
     return '';
   };
-  // The chip's HTML for a car name ('' when the make isn't known).
+  // Measured from the logo files themselves (average lightness of the mark):
+  // black or dark-navy marks would vanish on a dark photo, so they show in
+  // white (lightness flipped, colour kept); grey and silver marks are
+  // brightened. Coloured marks (BMW, Kia, Ford…) stay exactly as they are.
+  var LIFT = {audi:1,cupra:1,gac:1,hummer:1,jaguar:1,jetour:1,leapmotor:1,lincoln:1,lynkco:1,maserati:1,mclaren:1,nissan:1,polestar:1,saab:1,toyota:1,xpeng:1,vw:1,changan:1,ssangyong:1};
+  var SILVER = {astonmartin:1,chrysler:1,dacia:1,ds:1,iveco:1,lexus:1,mercedes:1,opel:1,renault:1,rollsroyce:1,volvo:1,bentley:1,cadillac:1,infiniti:1,mazda:1,mini:1,peugeot:1,ram:1};
+  // The logo's HTML for a car name ('' when the make isn't known).
   window.makeBadge = function (name) {
     var id = window.makeIdOf(name);
-    return id ? '<span class="make-badge" aria-hidden="true"><img src="brand-logos/' + id + '.png" alt="" onerror="this.parentNode.remove()"></span>' : '';
+    return id ? '<span class="make-badge' + (LIFT[id] ? ' make-badge--lift' : SILVER[id] ? ' make-badge--silver' : '') + '" aria-hidden="true"><img src="brand-logos/' + id + '.png" alt="" onerror="this.parentNode.remove()"></span>' : '';
   };
 
+  // No tile: the bare mark sits on the photo with a soft shadow under it, and a
+  // faint dark glow behind so it still reads on snow or a white wall. The box
+  // is wider than tall so round marks (VW) and long ones (Audi) look alike in size.
+  var SHADOW = 'drop-shadow(0 1px 1.5px rgba(0,0,0,.5)) drop-shadow(0 3px 10px rgba(0,0,0,.45))';
   var css = document.createElement('style');
   css.textContent =
-    '.make-badge{--mb:30px;position:absolute;left:11px;bottom:11px;z-index:2;pointer-events:none;' +
-    'width:var(--mb);height:var(--mb);padding:4px;box-sizing:border-box;border-radius:8px;background:#fff;' +
-    'box-shadow:0 1px 2px rgba(7,7,15,.35),0 4px 12px rgba(7,7,15,.25);display:flex;align-items:center;justify-content:center}' +
-    '.make-badge img{width:100%;height:100%;object-fit:contain;display:block}' +
-    'html[lang="ar"] .make-badge{left:auto;right:11px}' +
-    '.gal-main .make-badge{--mb:40px;left:14px;bottom:14px;padding:5px;border-radius:10px}' +
-    'html[lang="ar"] .gal-main .make-badge{left:auto;right:14px}' +
-    '@media (max-width:600px){.make-badge{--mb:26px;left:8px;bottom:8px;padding:3.5px;border-radius:7px}' +
-    'html[lang="ar"] .make-badge{left:auto;right:8px}' +
-    '.gal-main .make-badge{--mb:34px;left:12px;bottom:12px;padding:4.5px;border-radius:9px}' +
-    'html[lang="ar"] .gal-main .make-badge{left:auto;right:12px}' +
-    '.cars-grid.cols-2 .make-badge{--mb:22px;left:6px;bottom:6px;padding:3px;border-radius:6px}' +
-    'html[lang="ar"] .cars-grid.cols-2 .make-badge{left:auto;right:6px}}';
+    '.make-badge{--mb:30px;position:absolute;left:13px;bottom:12px;z-index:2;pointer-events:none;' +
+    'width:calc(var(--mb) * 2.3);height:var(--mb)}' +
+    '.make-badge::before{content:"";position:absolute;left:-60%;right:-25%;top:-70%;bottom:-70%;z-index:-1;' +
+    'background:radial-gradient(closest-side,rgba(7,7,15,.42),rgba(7,7,15,0));}' +
+    '.make-badge img{width:100%;height:100%;object-fit:contain;object-position:left bottom;display:block;filter:' + SHADOW + '}' +
+    '.make-badge--lift img{filter:invert(1) hue-rotate(180deg) ' + SHADOW + '}' +
+    '.make-badge--silver img{filter:brightness(1.4) ' + SHADOW + '}' +
+    'html[lang="ar"] .make-badge{left:auto;right:13px}html[lang="ar"] .make-badge img{object-position:right bottom}' +
+    'html[lang="ar"] .make-badge::before{left:-25%;right:-60%}' +
+    '.gal-main .make-badge{--mb:46px;left:20px;bottom:18px}' +
+    'html[lang="ar"] .gal-main .make-badge{left:auto;right:20px}' +
+    '@media (max-width:600px){.make-badge{--mb:26px;left:10px;bottom:10px}' +
+    'html[lang="ar"] .make-badge{left:auto;right:10px}' +
+    '.gal-main .make-badge{--mb:38px;left:16px;bottom:14px}' +
+    'html[lang="ar"] .gal-main .make-badge{left:auto;right:16px}' +
+    '.cars-grid.cols-2 .make-badge{--mb:20px;left:8px;bottom:8px}' +
+    'html[lang="ar"] .cars-grid.cols-2 .make-badge{left:auto;right:8px}}';
   document.head.appendChild(css);
 })();

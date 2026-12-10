@@ -153,13 +153,14 @@
        being cropped to the 4:3 frame. */
     .gal-img.tall { object-fit: contain; }
     /* Phones: the photo runs edge to edge, and when the car's first photo is
-       a portrait one the frame turns portrait (3:4, the shape of a phone photo) so it fills the screen
+       a portrait one the frame turns portrait (5:6, a little shorter than a phone photo so the price
+       still shows on the first screen) so it fills the screen
        width instead of sitting small between blurred bars. In that frame a
        landscape photo is shown whole (.wide) rather than cropped. */
     @media (max-width: 699px) {
       .page { padding-top: 16px; gap: 22px; }
       .gal-main { margin: 0 -20px; width: auto; border-radius: 0; border-left: 0; border-right: 0; }
-      .gal-main.portrait { aspect-ratio: 3 / 4; }
+      .gal-main.portrait { aspect-ratio: 5 / 6; }
       .gal-main.portrait .gal-img.wide { object-fit: contain; }
       .thumbs { margin-top: 10px; }
     }

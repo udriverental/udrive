@@ -87,6 +87,11 @@
     }
     .nav-back:hover { background: var(--card); transform: translateY(-1px); }
 
+    /* Phones: the bar scrolls away with the page and is solid, so it never
+       sits over the photos with the photo showing through it. */
+    @media (max-width: 699px) {
+      .nav { position: relative; background: var(--bg); backdrop-filter: none; -webkit-backdrop-filter: none; }
+    }
     .nav-right { display: flex; align-items: center; gap: 10px; }
     .nav-back { white-space: nowrap; }
     /* Phones: logo, three languages and the back link on one line, nothing touching. */

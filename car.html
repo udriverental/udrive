@@ -26,7 +26,7 @@
   <link rel="icon" type="image/png" href="brand_assets/udrive-icon.png" />
   <link rel="apple-touch-icon" href="brand_assets/udrive-icon.png" />
   <script src="cars-data.js"></script>
-<script src="app-cars.js?v=2"></script>
+<script src="app-cars.js?v=3"></script>
 <script src="trip.js?v=3"></script>
 <script src="visit.js?v=1" defer></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -708,6 +708,7 @@
                 ${i===0?'':'loading="lazy"'} />
             `).join('')}
             <div class="gal-shade"></div>
+            ${window.makeBadge ? window.makeBadge(car.name) : ''}
             ${car.imgs.length > 1 ? `
               <button class="gal-btn gal-prev" onclick="slideGal(-1)" aria-label="${t.ariaPrev}">&#8249;</button>
               <button class="gal-btn gal-next" onclick="slideGal(1)" aria-label="${t.ariaNext}">&#8250;</button>

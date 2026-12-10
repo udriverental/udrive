@@ -30,7 +30,7 @@
   <link rel="icon" type="image/png" href="brand_assets/udrive-icon.png" />
   <link rel="apple-touch-icon" href="brand_assets/udrive-icon.png" />
   <script src="cars-data.js"></script>
-<script src="app-cars.js?v=2"></script>
+<script src="app-cars.js?v=3"></script>
 <script src="visit.js?v=1" defer></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -741,6 +741,7 @@ function render() {
         <img class="car-img" src="${c.imgs[0]}" alt="${c.name}" loading="lazy"
           onerror="this.src='https://placehold.co/400x300/111120/3a3a58?text=${encodeURIComponent(c.name)}'" />
         <div class="car-img-shade"></div>
+        ${window.makeBadge ? window.makeBadge(c.name) : ''}
         <span class="cat-badge cat-${c.cat}">${CAT_LABEL[c.cat] || c.cat}</span>
         ${status === 'free' ? `<span class="avail-chip">${t.availChip}</span>` : ''}
       </div>

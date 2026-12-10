@@ -5,8 +5,16 @@ name: Build share pages
 
 on:
   schedule:
-    - cron: '0 * * * *'     # every hour
-  workflow_dispatch:         # manual run button in the Actions tab
+    - cron: '0 * * * *'     # every hour (GitHub really runs it every 5-14 hours)
+  workflow_dispatch:         # manual run button; also started by the Fleeta app
+                             # when a car's photo, name, text or price changes
+                             # (fleeta repo: api/_preview-rebuild.js)
+
+# Several saves in a row: one run at a time, and only the newest waiting run is
+# kept. It reads the app's feed when it starts, so it always has the latest cars.
+concurrency:
+  group: build-share-pages
+  cancel-in-progress: false
 
 permissions:
   contents: write
@@ -33,5 +41,6 @@ jobs:
             echo "No changes."
           else
             git commit -m "Auto-update car share pages"
+            git pull --rebase
             git push
           fi

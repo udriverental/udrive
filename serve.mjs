@@ -1,6 +1,6 @@
 import { createServer } from 'http';
 import { readFile, stat } from 'fs/promises';
-import { extname, join } from 'path';
+import { extname, join, sep } from 'path';
 import { fileURLToPath } from 'url';
 import { dirname } from 'path';
 
@@ -29,6 +29,12 @@ const server = createServer(async (req, res) => {
     let url = req.url.split('?')[0];
     let filePath = join(__dirname, decodeURIComponent(url === '/' ? '/index.html' : url));
 
+    /* Nothing outside this folder, and no hidden files (.git). */
+    if (!filePath.startsWith(__dirname + sep) || /[\\/]\./.test(filePath.slice(__dirname.length))) {
+      res.writeHead(403);
+      return res.end('Forbidden');
+    }
+
     await stat(filePath);
     const ext = extname(filePath).toLowerCase();
     const data = await readFile(filePath);
@@ -46,4 +52,5 @@ const server = createServer(async (req, res) => {
 /* PORT override: the fleet-manager repo ships its own serve.mjs on 3000 too, so
    the two can't run side by side without this. PORT=3100 node serve.mjs */
 const port = Number(process.env.PORT) || 3000;
-server.listen(port, () => console.log(`UDrive server → http://localhost:${port}`));
+/* This Mac only, never other devices on the same Wi-Fi. */
+server.listen(port, '127.0.0.1', () => console.log(`UDrive server → http://localhost:${port}`));

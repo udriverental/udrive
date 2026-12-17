@@ -32,6 +32,7 @@ async function fetchAppCars() {
       ppd: Number(r.car.ppd) || 0, hidden: false,
       order: typeof r.car.order === 'number' ? r.car.order : 1e9 + i,
       imgs: r.car.imgs, desc: r.car.desc || '',
+      tx: r.car.tx || '', fuel: r.car.fuel || '', seats: Number(r.car.seats) || 0,
       main: r.car.main !== false,          // false = link only, kept out of the sitemap
     })).sort((a, b) => a.order - b.order);
   } catch { return null; }
@@ -156,6 +157,19 @@ function stubHtml(car, slug) {
   const target = `/car.html?car=${encodeURIComponent(slug)}`;
   // Shared client links land in focus mode (hides fleet nav). Canonical/OG stay clean.
   const redirectTarget = `${target}&focus=1`;
+  // The page body is for readers that don't run scripts (AI tools pasting a
+  // link, search engines): this one car's full photos and details. People
+  // are sent on by the script above before the body shows. There is no
+  // meta refresh on purpose: robots follow it to car.html, which is empty
+  // until its script runs. Only this car, so the locked link stays locked.
+  const facts = [
+    car.ppd ? `From ${car.ppd}€/day` : '',
+    car.tx, car.fuel, car.seats ? `${car.seats} seats` : '',
+  ].filter(Boolean);
+  const photos = car.imgs
+    .map(u => toDeliveryUrl(u)).filter(u => typeof u === 'string' && u)
+    .map((u, i) => `<img src="${esc(u)}" alt="${esc(car.name)} photo ${i + 1}" loading="lazy">`)
+    .join('\n');
 
   return `<!doctype html>
 <html lang="en">
@@ -174,10 +188,14 @@ function stubHtml(car, slug) {
 <meta name="twitter:title" content="${esc(ogTitle)}">${descTag('name', 'twitter:description')}
 <meta name="twitter:image" content="${esc(img)}">
 
-<meta http-equiv="refresh" content="0; url=${redirectTarget}">
+<style>body{font-family:sans-serif;max-width:720px;margin:0 auto;padding:16px}img{display:block;width:100%;height:auto;margin:0 0 12px}</style>
 <script>location.replace(${JSON.stringify(redirectTarget)});</script>
 </head>
-<body><p>Redirecting to <a href="${redirectTarget}">${esc(ogTitle)}</a>…</p></body>
+<body>
+<h1>${esc(car.name)}</h1>${car.desc ? `\n<p>${esc(car.desc)}</p>` : ''}${facts.length ? `\n<p>${esc(facts.join(' · '))}</p>` : ''}
+${photos}
+<p><a href="${redirectTarget}">View this car</a></p>
+</body>
 </html>
 `;
 }

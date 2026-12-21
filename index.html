@@ -1243,7 +1243,7 @@ function setLang(code) {
     if (!/\/upload\/(f_auto|.*[,/]f_auto)/.test(out)) {
       out = out.replace('/upload/', '/upload/f_auto,q_auto/');
     }
-    return window.imgSize ? window.imgSize(out, 800) : out;   // card-sized copy; the original is untouched
+    return window.imgSize ? window.imgSize(out, 1200, true) : out;   // sharp on a phone with one car a row; the original is untouched
   }
 
   // One car list: the cars come from the fleet-manager app (app-cars.js).

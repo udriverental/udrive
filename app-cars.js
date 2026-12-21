@@ -17,7 +17,7 @@
 // for a copy no wider than they show, so a card never downloads a 3 MB photo.
 // `best` asks for the finest quality instead of the ordinary one. Each new
 // width or quality is one more stored copy of every photo, so the whole site
-// keeps to these: 320 (small strip), 800 (cards), PHOTO_BIG, PHOTO_FULL.
+// keeps to these: 320 (small strip), 1200 (cards), PHOTO_BIG, PHOTO_FULL.
 window.imgSize = function (url, w, best) {
   if (!url || typeof url !== 'string' || !url.includes('res.cloudinary.com')) return url;
   return url.replace(/\/upload\/f_auto,q_auto(?:[:,][^/]*)?\//, '/upload/f_auto,q_auto' + (best ? ':best' : '') + ',c_limit,w_' + w + '/');

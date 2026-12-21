@@ -476,6 +476,7 @@
     }
     .car-price-block { display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; }
     .car-price-unit { font-family: 'DM Sans',sans-serif; font-size: 11px; color: var(--muted); }
+    .car-price-ask { font-family: 'DM Sans',sans-serif; font-size: 14px; font-weight: 600; color: var(--or); }
     .car-price-row { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
     .car-deposit-inline { font-size: 11px; color: var(--muted); white-space: nowrap; }
     .car-deposit-inline b { color: var(--txt); font-weight: 500; }
@@ -882,8 +883,10 @@ function renderCars(cat) {
         </div>
         <div class="car-bottom">
           <div class="car-price-block">
-            <span class="car-price-num">${c.ppd}€</span>
-            <span class="car-price-unit">${(T[lang]||T.en).perDay}</span>
+            ${c.ppd > 0
+              ? `<span class="car-price-num">${c.ppd}€</span>
+            <span class="car-price-unit">${(T[lang]||T.en).perDay}</span>`
+              : `<span class="car-price-ask">${NO_PRICE[lang]||NO_PRICE.en}</span>`}
           </div>
           <button class="book-btn" type="button"
             onclick="event.preventDefault(); event.stopPropagation(); openModal('${c.id}')">${(T[lang]||T.en).bookNow}</button>
@@ -1057,6 +1060,9 @@ document.querySelectorAll('.fade-up').forEach(el => revealObs.observe(el));
 
 // ─── TRANSLATIONS ───
 let lang = 'en';
+/* A car with no price set says "ask for the price", never 0€. */
+const NO_PRICE = { en:'Ask for the price', sq:'Pyet për çmimin', ar:'اسأل عن السعر' };
+const WA_NO_PRICE = { en:'💰 Price: please send me the price', sq:'💰 Ju lutem më dërgoni çmimin', ar:'💰 السعر: ممكن ترسلون لي السعر؟' };
 const T = {
   en: {
     navWa:'WhatsApp Us', navTagline:'🇦🇱 Albania &amp; Kosovo · Airport pickup · No credit card 🇽🇰', heroPill:'<span>🇦🇱</span> Albania &amp; Kosovo Car Rental <span>🇽🇰</span>',
@@ -1304,7 +1310,7 @@ let activeCar = null;
 function openModal(id) {
   activeCar = (window.CARS || []).find(c => String(c.id) === String(id));
   if (!activeCar) return;
-  document.getElementById('modal-sub').textContent = `${activeCar.name} · ${(T[lang]||T.en).sumRateVal(activeCar.ppd)}`;
+  document.getElementById('modal-sub').textContent = `${activeCar.name} · ${activeCar.ppd > 0 ? (T[lang]||T.en).sumRateVal(activeCar.ppd) : (NO_PRICE[lang]||NO_PRICE.en)}`;
   // Default dates if blank
   const mPd = document.getElementById('m-pd');
   const mRd = document.getElementById('m-rd');
@@ -1332,9 +1338,13 @@ function calcSummary() {
   if (!days) { box.style.display = 'none'; return; }
   const total = days * activeCar.ppd;
   const t = T[lang] || T.en;
+  const priced = activeCar.ppd > 0;
   document.getElementById('s-days').textContent  = t.sumDays(days);
-  document.getElementById('s-rate').textContent  = t.sumRateVal(activeCar.ppd);
+  document.getElementById('s-rate').textContent  = priced ? t.sumRateVal(activeCar.ppd) : (NO_PRICE[lang]||NO_PRICE.en);
   document.getElementById('s-total').textContent = `${total}€`;
+  // No price: the total row would only say 0€, so it goes.
+  const totalRow = document.getElementById('s-total').parentElement;
+  totalRow.style.display = totalRow.previousElementSibling.style.display = priced ? '' : 'none';
   document.getElementById('s-dep').innerHTML     = t.sumDepLine(activeCar.dep);
   box.style.display = 'block';
 }
@@ -1373,8 +1383,7 @@ function sendWA() {
     t.waFrom(fmtDate(pickup), fmtTime(pickup)),
     t.waTo(fmtDate(ret), fmtTime(ret)),
     t.waDur(days),
-    t.waRate(activeCar.ppd),
-    t.waTotal(total),
+    ...(activeCar.ppd > 0 ? [t.waRate(activeCar.ppd), t.waTotal(total)] : [WA_NO_PRICE[lang]||WA_NO_PRICE.en]),
     t.waDep(activeCar.dep),
     '',
     `🔗 ${link}`,

@@ -337,6 +337,7 @@
       font-family: 'DM Sans', sans-serif;
       font-size: 1.55rem; font-weight: 700; line-height: 1; color: var(--or);
     }
+    .car-price-ask { font-family: 'DM Sans',sans-serif; font-size: 14px; font-weight: 600; color: var(--or); }
     .car-total-sub { font-family: 'DM Sans',sans-serif; font-size: 11px; color: var(--muted); }
     .wa-reserve-btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 7px;
@@ -541,6 +542,8 @@ let FEED_FAILED = false;
 
 // ─── TRANSLATIONS ───
 let lang = 'en';
+/* A car with no price set says "ask for the price", never 0€. */
+const NO_PRICE = { en:'Ask for the price', sq:'Pyet për çmimin', ar:'اسأل عن السعر' };
 const T = {
   en: {
     navWa:'WhatsApp Us', navBack:'All cars',
@@ -753,8 +756,10 @@ function render() {
         </div>
         <div class="car-bottom">
           <div class="car-price-block">
-            <span class="car-total-num">${total != null ? total + '€' : c.ppd + t.perDay}</span>
-            <span class="car-total-sub">${total != null ? `${c.ppd}${t.perDay} · ${t.totalFor(days)}` : ''}</span>
+            ${c.ppd > 0
+              ? `<span class="car-total-num">${total != null ? total + '€' : c.ppd + t.perDay}</span>`
+              : `<span class="car-price-ask">${NO_PRICE[lang] || NO_PRICE.en}</span>`}
+            <span class="car-total-sub">${total != null && c.ppd > 0 ? `${c.ppd}${t.perDay} · ${t.totalFor(days)}` : ''}</span>
           </div>
           <button class="wa-reserve-btn" type="button"
             onclick="event.preventDefault(); event.stopPropagation(); reserve('${String(c.id).replace(/'/g, '')}')">
@@ -847,8 +852,7 @@ function reserve(id) {
     `📅 From: *${fmtDate(pickup)} at ${fmtTime(pickup)}*`,
     `📅 To:   *${fmtDate(ret)} at ${fmtTime(ret)}*`,
     `⏱️ Duration: *${days} day${days !== 1 ? 's' : ''}*`,
-    `💰 Rate: ${c.ppd}€/day`,
-    `💳 Total Rental: *${total}€*`,
+    ...(c.ppd > 0 ? [`💰 Rate: ${c.ppd}€/day`, `💳 Total Rental: *${total}€*`] : ['💰 Price: please send me the price']),
     `🏦 Deposit: *${c.dep}€* _(returned in cash on key handover)_`,
     `🔗 ${link}`,
     '',

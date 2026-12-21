@@ -294,6 +294,7 @@
       font-size: 2.6rem; font-weight: 700; line-height: 1; color: var(--or);
     }
     .price-unit { color: var(--muted); font-size: 14px; }
+    .price-ask { color: var(--or); font-size: 1.15rem; font-weight: 600; }
     .price-dep {
       margin-left: auto; font-size: 13px; color: var(--muted);
     }
@@ -466,6 +467,9 @@
 <script>
 
   // ── Translations ──
+  /* A car with no price set says "ask for the price", never 0€. */
+  const NO_PRICE = { en:'Ask for the price', sq:'Pyet për çmimin', ar:'اسأل عن السعر' };
+  const WA_NO_PRICE = { en:'💰 Price: please send me the price', sq:'💰 Ju lutem më dërgoni çmimin', ar:'💰 السعر: ممكن ترسلون لي السعر؟' };
   const T = {
     en: {
       navBack:'← All cars',
@@ -691,7 +695,7 @@
   } else {
     document.title = `${car.name}${t.titleSuffix}`;
     const meta = document.querySelector('meta[name="description"]');
-    if (meta) meta.setAttribute('content', t.metaDesc(car.name, car.ppd));
+    if (meta) meta.setAttribute('content', car.ppd > 0 ? t.metaDesc(car.name, car.ppd) : `${car.name} · UDrive · ${NO_PRICE[lang] || NO_PRICE.en}`);
 
     const CAT_LABEL = { economy:t.catEconomy, suv:t.catSuv, luxury:t.catLuxury, van:t.catVan };
     const FUEL_ICON = { Petrol:'⛽', Diesel:'🛢', Hybrid:'🌿', 'Petrol+LPG':'⛽', 'Petrol/LPG':'⛽' };
@@ -734,8 +738,10 @@
           ${descText(car) ? `<p class="car-desc car-desc-mobile">${descText(car)}</p>` : ''}
 
           <div class="price-row">
-            <span class="price-num">${car.ppd}€</span>
-            <span class="price-unit">${t.perDay}</span>
+            ${car.ppd > 0
+              ? `<span class="price-num">${car.ppd}€</span>
+            <span class="price-unit">${t.perDay}</span>`
+              : `<span class="price-ask">${NO_PRICE[lang] || NO_PRICE.en}</span>`}
             <span class="price-dep">${t.depositLine(car.dep)}</span>
           </div>
 
@@ -755,7 +761,7 @@
 
           ${focus ? '' : `<div class="booking">
             <h2 class="booking-title">${t.bookTitle}</h2>
-            <div class="booking-sub">${car.name} · ${car.ppd}€ ${t.perDay}</div>
+            <div class="booking-sub">${car.name} · ${car.ppd > 0 ? `${car.ppd}€ ${t.perDay}` : (NO_PRICE[lang] || NO_PRICE.en)}</div>
 
             <div class="form-grid">
               <div class="mg-full">
@@ -976,9 +982,13 @@
 
     const total = days * car.ppd;
     const t = T[lang] || T.en;
+    const priced = car.ppd > 0;
     document.getElementById('s-days').textContent  = t.sumDays(days);
-    document.getElementById('s-rate').textContent  = t.sumRateVal(car.ppd);
+    document.getElementById('s-rate').textContent  = priced ? t.sumRateVal(car.ppd) : (NO_PRICE[lang] || NO_PRICE.en);
     document.getElementById('s-total').textContent = `${total}€`;
+    // No price: the total row would only say 0€, so it goes.
+    const totalRow = document.getElementById('s-total').parentElement;
+    totalRow.style.display = totalRow.previousElementSibling.style.display = priced ? '' : 'none';
     document.getElementById('s-dep').innerHTML     = t.sumDepLine(car.dep);
     box.style.display = 'block';
   }
@@ -1012,8 +1022,7 @@
       t.waFrom(fmtDate(pickup), fmtTime(pickup)),
       t.waTo(fmtDate(ret), fmtTime(ret)),
       t.waDur(days),
-      t.waRate(car.ppd),
-      t.waTotal(total),
+      ...(car.ppd > 0 ? [t.waRate(car.ppd), t.waTotal(total)] : [WA_NO_PRICE[lang] || WA_NO_PRICE.en]),
       t.waDep(car.dep),
       '',
       `🔗 ${location.href}`,

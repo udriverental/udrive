@@ -31,7 +31,7 @@
   <link rel="apple-touch-icon" href="brand_assets/udrive-icon.png" />
   <!-- styling library removed: nothing on this page used it -->
   <script src="cars-data.js"></script>
-<script src="app-cars.js?v=5"></script>
+<script src="app-cars.js?v=6"></script>
 <script src="visit.js?v=1" defer></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -491,7 +491,10 @@
     .card-note { text-align: center; font-size: 10.5px; color: var(--dim); margin-top: 7px; }
 
     /* Empty state */
-    .empty-state { text-align:center; padding:60px 20px; color:var(--muted); font-size:15px; }
+    .empty-state { text-align:center; padding:60px 20px; color:var(--muted); font-size:15px; grid-column: 1/-1; }
+    .empty-state .load-btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 14px; }
+    .empty-state .load-btns .book-btn { display: inline-flex; align-items: center; min-height: 44px; width: auto; padding: 8px 20px; font-size: 14px; text-decoration: none; }
+    .empty-state .load-btns .to-wa, .empty-state .load-btns .to-wa:hover { background: var(--wa); }
 
     /* ════════════════════════════
        LOCATIONS
@@ -842,6 +845,9 @@ const CAT_LABEL = { economy:'Economy', suv:'SUV', luxury:'Luxury', van:'Van & MP
 const FUEL_ICON  = { Petrol:'⛽', Diesel:'🛢', Hybrid:'🌿', 'Petrol+LPG':'⛽', 'Petrol/LPG':'⛽' };
 
 let activeCat = 'all';
+/* Where the car list is: 'loading', 'here', or 'failed' (watchAppCars). The
+   error shows only after a real failure, never while the cars are on their way. */
+let listState = 'loading';
 
 // ─── RENDER ───
 function renderCars(cat) {
@@ -852,9 +858,10 @@ function renderCars(cat) {
   const list = activeCat === 'all' ? listed : listed.filter(c => c.cat === activeCat);
 
   if (!list.length) {
-    grid.innerHTML = listed.length
-      ? `<div class="empty-state">${(T[lang]||T.en).emptyCat}</div>`
-      : `<div class="empty-state">${(T[lang]||T.en).loadFail}<br><a class="book-btn" style="display:inline-block;margin-top:14px;text-decoration:none" href="https://wa.me/355693999646" target="_blank" rel="noopener">WhatsApp</a></div>`;
+    const t = T[lang] || T.en;
+    grid.innerHTML = listState === 'loading' ? `<div class="empty-state" role="status">${t.loading}</div>`
+      : listed.length ? `<div class="empty-state">${t.emptyCat}</div>`
+      : `<div class="empty-state" role="alert">${t.loadFail}<div class="load-btns"><button type="button" class="book-btn" onclick="retryCars()">${t.tryAgain}</button><a class="book-btn to-wa" href="https://wa.me/355693999646" target="_blank" rel="noopener">WhatsApp</a></div></div>`;
     return;
   }
 
@@ -1078,7 +1085,7 @@ const T = {
     fleetEye:'Our Fleet', fleetTitle:'Choose Your Perfect Ride',
     tabAll:'All Cars', tabEco:'Economy', tabSuv:'SUV', tabLux:'Luxury', tabVan:'Van &amp; MPV',
     loadFail:"We couldn't load the cars just now. Message us on WhatsApp and we'll send you what's free.",
-    loading:'Loading cars…', emptyCat:'No cars in this category right now.',
+    loading:'Loading cars…', tryAgain:'Try again', emptyCat:'No cars in this category right now.',
     seats:(n)=>`${n} seats`, tx:{ Automatic:'Automatic', Manual:'Manual' },
     cat:{ economy:'Economy', suv:'SUV', luxury:'Luxury', van:'Van &amp; MPV' },
     perDay:'per day', depositLabel:'Deposit', bookNow:'Reserve', waSend:'Send Request on WhatsApp', noCard:'✓ No credit card · Cash deposit only',
@@ -1114,7 +1121,7 @@ const T = {
     fleetEye:'Flotëza Jonë', fleetTitle:'Zgjidhni Makinën e Duhur',
     tabAll:'Të Gjitha', tabEco:'Ekonomike', tabSuv:'SUV', tabLux:'Luksoze', tabVan:'Van &amp; MPV',
     loadFail:'Makinat nuk u ngarkuan tani. Na shkruani në WhatsApp dhe ju dërgojmë çfarë kemi të lirë.',
-    loading:'Po ngarkohen makinat…', emptyCat:'Nuk ka makina në këtë kategori tani.',
+    loading:'Po ngarkohen makinat…', tryAgain:'Provo përsëri', emptyCat:'Nuk ka makina në këtë kategori tani.',
     seats:(n)=>`${n} vende`, tx:{ Automatic:'Automatik', Manual:'Manual' },
     cat:{ economy:'Ekonomike', suv:'SUV', luxury:'Luksoze', van:'Van &amp; MPV' },
     perDay:'në ditë', depositLabel:'Depozitë', bookNow:'Rezervo', waSend:'Dërgo Kërkesën në WhatsApp', noCard:'✓ Pa kartë · Vetëm cash',
@@ -1150,7 +1157,7 @@ const T = {
     fleetEye:'سياراتنا', fleetTitle:'اختر سيارتك',
     tabAll:'الكل', tabEco:'اقتصادية', tabSuv:'SUV', tabLux:'فاخرة', tabVan:'فان',
     loadFail:'ما قدرنا نحمل السيارات الحين. راسلنا على واتساب ونرسل لك المتوفر.',
-    loading:'جاري تحميل السيارات…', emptyCat:'ما في سيارات بهذي الفئة حاليا.',
+    loading:'لحظة، جاري تحميل السيارات', tryAgain:'جرب مرة ثانية', emptyCat:'ما في سيارات بهذي الفئة حاليا.',
     seats:(n)=>`${n} مقاعد`, tx:{ Automatic:'اوتوماتيك', Manual:'عادي' },
     cat:{ economy:'اقتصادية', suv:'SUV', luxury:'فاخرة', van:'فان' },
     perDay:'في اليوم', depositLabel:'الوديعة', bookNow:'احجز', waSend:'أرسل الطلب على واتساب', noCard:'✓ بدون بطاقة · وديعة نقدية',
@@ -1175,34 +1182,23 @@ const T = {
 };
 
 // ─── INIT ───
-// Defer the first render until Firebase has had a chance to respond, so we
-// don't flash stale hardcoded data and then snap to the live admin data.
-// Firebase typically responds in <500ms; we wait up to 2s and then fall back
-// to the hardcoded fleet so the page never stays blank.
-let __firstRendered = false;
-function __firstRender() {
-  if (__firstRendered) return;
-  __firstRendered = true;
-  renderCars('all');
-}
-setTimeout(__firstRender, 2000);
-
-// Expose hook for the Firebase loader (added below as a module).
-// First call also triggers the deferred initial render.
+// The list came (first time only: watchAppCars hands it over once).
 window.__udriveApplyCars = function(arr) {
-  if (Array.isArray(arr) && arr.length) {
-    CARS = arr;
-    window.CARS = arr; // keep window.CARS in sync so openModal lookups find the live ids
-  }
-  if (!__firstRendered) {
-    __firstRender();
-  } else {
-    renderCars(activeCat);
-  }
+  CARS = arr;
+  window.CARS = arr; // keep window.CARS in sync so openModal lookups find the live ids
+  listState = 'here';
+  renderCars(activeCat);
 };
-// Also let the Firebase module signal "no data / failed" so we render fast
-// instead of waiting for the safety timeout.
-window.__udriveFleetReady = __firstRender;
+window.__udriveCarsFailed = function() {
+  listState = 'failed';
+  renderCars(activeCat);
+};
+// "Try again". __udriveRetryCars comes from the loader further down.
+function retryCars() {
+  listState = 'loading';
+  renderCars(activeCat);
+  window.__udriveRetryCars();
+}
 
 function setLang(code) {
   if (!T[code]) code = 'en';
@@ -1237,12 +1233,7 @@ function setLang(code) {
 })();
 </script>
 
-<!-- ═══════════════════════════════════════════════════════════
-     FIREBASE LIVE-DATA LOADER
-     Reads cars from Firestore once Firebase is configured.
-     If config is missing/invalid, falls back silently to the
-     hardcoded CARS array above so the site keeps working.
-     ═══════════════════════════════════════════════════════════ -->
+<!-- ═══ LOADS THE CAR LIST ═══ -->
 <script type="module">
 
   // Force Cloudinary delivery to a browser-friendly format (HEIC -> JPG/WebP).
@@ -1256,13 +1247,7 @@ function setLang(code) {
   }
 
   // One car list: the cars come from the fleet-manager app (app-cars.js).
-  // Until the app publishes listings, fall back to the old website database.
-  const appCars = typeof window.loadAppCars === 'function' ? await window.loadAppCars(toDeliveryUrl) : null;
-  if (appCars && typeof window.__udriveApplyCars === 'function') {
-    window.__udriveApplyCars(appCars);
-  } else if (typeof window.__udriveFleetReady === 'function') {
-    window.__udriveFleetReady();   // feed unreachable: the page says so, no old car list
-  }
+  window.__udriveRetryCars = window.watchAppCars(toDeliveryUrl, window.__udriveApplyCars, window.__udriveCarsFailed);
 </script>
 
 <!-- ── BOOKING MODAL ── -->
@@ -1302,7 +1287,7 @@ function setLang(code) {
   </div>
 </div>
 
-<script src="trip.js?v=3"></script>
+<script src="trip.js?v=4"></script>
 <script>
 // ── BOOKING MODAL LOGIC ──
 let activeCar = null;
@@ -1367,9 +1352,7 @@ function sendWA() {
   if (ret <= pickup) { alert(t.alertDates); return; }
   const days = Trip.days(pd, pt, rd, rt);
   const total = days * activeCar.ppd;
-  const locale = ({ en:'en-GB', sq:'sq-AL', ar:'ar' })[lang] || 'en-GB';
-  const fmtDate = d => d.toLocaleDateString(locale,{day:'2-digit',month:'short',year:'numeric'});
-  const fmtTime = d => d.toLocaleTimeString(locale,{hour:'2-digit',minute:'2-digit'});
+  const { fmtDate, fmtTime } = Trip;
   // Short /c/<slug> link: those pages carry the car's photo for chat previews.
   const slug = window.carSlug ? window.carSlug(activeCar, CARS) : '';
   const link = slug ? `${location.origin}/c/${slug}` : new URL(`car.html?car=${activeCar.id}`, location.href).href;

@@ -15,21 +15,28 @@
 // Photos: the original file stays untouched on the photo host (full quality,
 // reachable by taking the "f_auto,q_auto,…" part out of the address). Pages ask
 // for a copy no wider than they show, so a card never downloads a 3 MB photo.
-window.imgSize = function (url, w) {
+// `best` asks for the finest quality instead of the ordinary one. Each new
+// width or quality is one more stored copy of every photo, so the whole site
+// keeps to these: 320 (small strip), 800 (cards), PHOTO_BIG, PHOTO_FULL.
+window.imgSize = function (url, w, best) {
   if (!url || typeof url !== 'string' || !url.includes('res.cloudinary.com')) return url;
-  return url.replace(/\/upload\/f_auto,q_auto(?:,[^/]*)?\//, '/upload/f_auto,q_auto,c_limit,w_' + w + '/');
+  return url.replace(/\/upload\/f_auto,q_auto(?:[:,][^/]*)?\//, '/upload/f_auto,q_auto' + (best ? ':best' : '') + ',c_limit,w_' + w + '/');
 };
+window.PHOTO_BIG = 1600;    // the big photo on a car's page (always `best`)
+window.PHOTO_FULL = 2400;   // full screen (always `best`); c_limit never enlarges
 window.APP_FEED = 'https://fleet-manager2-0.vercel.app/api/public-availability?account=udrive';
+window.APP_FEED_DATA = null;   // the last download as it came (book.html reads the busy dates from it)
 window.loadAppCars = async function (toDeliveryUrl) {
   const fix = typeof toDeliveryUrl === 'function' ? toDeliveryUrl : (u => u);
   const ctl = typeof AbortController === 'function' ? new AbortController() : null;
-  const timer = ctl ? setTimeout(() => ctl.abort(), 6000) : null;
+  const timer = ctl ? setTimeout(() => ctl.abort(), 60000) : null;   // a slow list still counts: watchAppCars decides when to offer Try again
   try {
     const res = await fetch(window.APP_FEED, ctl ? { signal: ctl.signal } : undefined);
     if (!res.ok) return null;
     const feed = await res.json();
     const rows = (feed && Array.isArray(feed.cars) ? feed.cars : []).filter(r => r && r.car && r.car.name);
     if (!rows.length) return null;
+    window.APP_FEED_DATA = feed;
     const cars = rows.map((r, i) => {
       const c = r.car;
       return {
@@ -60,6 +67,37 @@ window.loadAppCars = async function (toDeliveryUrl) {
   } finally {
     if (timer) clearTimeout(timer);
   }
+};
+
+/* Brings the car list to a page and says honestly how it went:
+     onCars(cars)  the list is here, however late it came
+     onFail()      it could not be loaded (three quick tries), or the line has
+                   been silent for 15 seconds. That download is left running: if
+                   it still answers, onCars follows.
+   Gives back retry(), for the page's "Try again" button. Back online after a
+   failure retries by itself. */
+window.watchAppCars = function (toDeliveryUrl, onCars, onFail) {
+  let done = false, failed = false, run = 0;
+  const pause = ms => new Promise(r => setTimeout(r, ms));
+  const start = async () => {
+    const mine = ++run;
+    failed = false;
+    const fail = () => { if (!done && !failed && mine === run) { failed = true; onFail(); } };
+    const silent = setTimeout(fail, 15000);
+    for (const wait of [1000, 3000, 0]) {
+      const cars = await window.loadAppCars(toDeliveryUrl);
+      if (done) break;
+      if (cars) { done = true; onCars(cars); break; }
+      if (!wait || failed || mine !== run) break;
+      await pause(wait);
+      if (done || mine !== run) break;
+    }
+    clearTimeout(silent);
+    fail();
+  };
+  window.addEventListener('online', () => { if (failed && !done) start(); });
+  start();
+  return start;
 };
 
 // ─────────────────────────────────────────────────────────────

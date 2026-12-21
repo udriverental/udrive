@@ -26,9 +26,12 @@
   <link rel="icon" type="image/png" href="brand_assets/udrive-icon.png" />
   <link rel="apple-touch-icon" href="brand_assets/udrive-icon.png" />
   <script src="cars-data.js"></script>
-<script src="app-cars.js?v=5"></script>
-<script src="trip.js?v=3"></script>
+<script src="app-cars.js?v=6"></script>
+<script src="trip.js?v=4"></script>
 <script src="visit.js?v=1" defer></script>
+  <!-- The list and the photos start sooner when these two lines are open already. -->
+  <link rel="preconnect" href="https://fleet-manager2-0.vercel.app" crossorigin />
+  <link rel="preconnect" href="https://res.cloudinary.com" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet" />
@@ -121,7 +124,8 @@
     html[lang="ar"] .price-dep { margin-left: 0; margin-right: auto; }
     html[lang="ar"] .gal-prev { left: auto; right: 12px; }
     html[lang="ar"] .gal-next { right: auto; left: 12px; }
-    html[lang="ar"] .gal-counter { right: auto; left: 12px; }
+    /* The one on the photo only: in full screen it sits in the middle. */
+    html[lang="ar"] .gal-main .gal-counter { right: auto; left: 12px; }
 
     /* ── PAGE ── */
     .page {
@@ -219,6 +223,7 @@
       padding: 4px 10px; border-radius: 100px;
       font-size: 12px; font-weight: 500;
       border: 1px solid rgba(255,255,255,0.12);
+      direction: ltr; unicode-bidi: isolate;   /* "1 / 4" in Arabic too, not "4 / 1" */
     }
 
     .thumbs {
@@ -428,14 +433,21 @@
     }
     .notfound h1 { font-size: 2.4rem; margin-bottom: 12px; }
     .notfound p { color: var(--muted); margin-bottom: 22px; max-width: 420px; }
-    .notfound a {
+    .notfound a, .notfound button {
       display: inline-block; padding: 11px 22px;
+      border: 0; cursor: pointer; font-family: inherit; line-height: inherit;
       background: var(--or); color: #fff; border-radius: 100px;
       text-decoration: none; font-weight: 600; font-size: 14px;
       box-shadow: 0 8px 22px rgba(249,115,22,0.32);
       transition: transform .18s ease, background .18s ease;
     }
-    .notfound a:hover { background: var(--or-d); transform: translateY(-1px); }
+    .notfound a:hover, .notfound button:hover { background: var(--or-d); transform: translateY(-1px); }
+    .notfound a:active, .notfound button:active { transform: none; }
+    .notfound a:focus-visible, .notfound button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+    .notfound-btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+    .notfound .nf-wa { background: var(--wa); box-shadow: 0 8px 22px rgba(37,211,102,0.32); }
+    .notfound .nf-wa:hover { background: #1ea851; }
+    .notfound.loading h1 { margin-bottom: 0; }
   </style>
 <link rel="stylesheet" href="trip.css?v=3" />
 </head>
@@ -459,9 +471,7 @@
 </nav>
 
 <main id="main">
-  <div id="loading-msg" style="min-height:60vh;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:14px;">
-    Loading…
-  </div>
+  <div class="notfound loading" role="status"><h1 id="loading-msg">Loading the car…</h1></div>
 </main>
 
 <script>
@@ -501,7 +511,10 @@
       metaDesc:(name,ppd)=>`Rent the ${name} from UDrive, ${ppd}€/day, deposit returned in cash on key handover.`,
       photoAlt:(name,n)=>`${name} photo ${n}`,
       ariaPrev:'Previous photo', ariaNext:'Next photo',
-      loading:'Loading…',
+      loading:'Loading the car…',
+      loadFailTitle:"We couldn't load this car", loadFailBody:'The connection may be weak where you are.',
+      tryAgain:'Try again', loadFailWa:'Message us on WhatsApp',
+      loadFailWaMsg:"Hi UDrive! I couldn't open this car on your website:",
       // WhatsApp message template
       waHello:'Hello UDrive! 🚗',
       waHeader:'*Booking Request*',
@@ -547,7 +560,10 @@
       metaDesc:(name,ppd)=>`Merrni me qira ${name} nga UDrive, ${ppd}€/ditë, depozita kthehet në cash sapo dorëzoni çelësat.`,
       photoAlt:(name,n)=>`${name} foto ${n}`,
       ariaPrev:'Foto e mëparshme', ariaNext:'Foto tjetër',
-      loading:'Duke u ngarkuar…',
+      loading:'Po ngarkohet makina…',
+      loadFailTitle:'Makina nuk u ngarkua', loadFailBody:'Ndoshta lidhja është e dobët aty ku jeni.',
+      tryAgain:'Provo përsëri', loadFailWa:'Na shkruani në WhatsApp',
+      loadFailWaMsg:'Përshëndetje UDrive! Nuk e hapa dot këtë makinë në faqen tuaj:',
       waHello:'Përshëndetje UDrive! 🚗',
       waHeader:'*Kërkesë Rezervimi*',
       waCar:(n,y)=>`🚙 Makina: *${n} ${y}*`,
@@ -592,7 +608,10 @@
       metaDesc:(name,ppd)=>`استأجر ${name} من UDrive، \u200E${ppd}€/يوم، الوديعة ترجع نقدا عند تسليم المفاتيح.`,
       photoAlt:(name,n)=>`${name} صورة ${n}`,
       ariaPrev:'الصورة السابقة', ariaNext:'الصورة التالية',
-      loading:'جاري التحميل…',
+      loading:'لحظة، جاري تحميل السيارة',
+      loadFailTitle:'ما قدرنا نحمل السيارة', loadFailBody:'ممكن الاتصال ضعيف عندك.',
+      tryAgain:'جرب مرة ثانية', loadFailWa:'راسلنا على واتساب',
+      loadFailWaMsg:'مرحبا UDrive، ما فتحت معي هذي السيارة في موقعكم:',
       waHello:'مرحبا UDrive! 🚗',
       waHeader:'*طلب حجز*',
       waCar:(n,y)=>`🚙 السيارة: *${n} ${y}*`,
@@ -660,19 +679,14 @@
   const main = document.getElementById('main');
   let car = window.findCarBySlugOrId ? window.findCarBySlugOrId(slugOrId) : null;
   let galIdx = 0;
+  /* Where the car list is: 'loading', 'here', or 'failed' (watchAppCars). Only
+     once it is here can the page say that a car doesn't exist. */
+  let listState = 'loading';
 
-  // Single render pass — runs on initial load with hardcoded CARS,
-  // and again after Firebase data arrives (see __udriveApplyCars below).
   /* The car's description in the language being read (nothing if not written). */
   /* A copy of the photo no wider than it is shown; the original stays as uploaded. */
-  function sized(url, w) { return window.imgSize ? window.imgSize(url, w) : url; }
+  function sized(url, w, best) { return window.imgSize ? window.imgSize(url, w, best) : url; }
   function descText(car) { return (lang === 'ar' ? car.descAr : lang === 'sq' ? car.descSq : car.desc) || ''; }
-
-  function render() {
-    car = window.findCarBySlugOrId ? window.findCarBySlugOrId(slugOrId) : car;
-    galIdx = 0;
-    renderInner();
-  }
 
   function renderInner() {
   const t = T[lang] || T.en;
@@ -682,7 +696,20 @@
   const back = document.getElementById('nav-back-link');
   if (back) back.textContent = t.navBack;
 
-  if (!car) {
+  if (!car && listState === 'loading') {
+    main.innerHTML = `<div class="notfound loading" role="status"><h1 id="loading-msg">${t.loading}</h1></div>`;
+  } else if (!car && listState === 'failed') {
+    main.innerHTML = `
+      <div class="notfound" role="alert">
+        <h1>${t.loadFailTitle}</h1>
+        <p>${t.loadFailBody}</p>
+        <div class="notfound-btns">
+          <button type="button" onclick="retryCars()">${t.tryAgain}</button>
+          ${focus ? '' /* a shared link shows no contact button: the client is already in our chat */
+            : `<a class="nf-wa" href="https://wa.me/355693999646?text=${encodeURIComponent(t.loadFailWaMsg + ' ' + location.href)}" target="_blank" rel="noopener">${t.loadFailWa}</a>`}
+        </div>
+      </div>`;
+  } else if (!car) {
     main.innerHTML = `
       <div class="notfound">
         <h1>${t.notFoundTitle}</h1>
@@ -706,24 +733,23 @@
           <div class="gal-main" id="gal-main">
             <div class="gal-bg" id="gal-bg"></div>
             ${car.imgs.map((src, i) => `
-              <img class="gal-img${i===0?' on':''}" data-idx="${i}"
-                src="${sized(src, 1600)}" alt="${t.photoAlt(car.name, i+1)}"
-                onload="markTall(this)"
-                ${i===0?'':'loading="lazy"'} />
+              <img class="gal-img${i===galIdx?' on':''}" data-idx="${i}"
+                ${i===galIdx?'fetchpriority="high" ':'data-'}src="${sized(src, window.PHOTO_BIG, true)}" alt="${t.photoAlt(car.name, i+1)}"
+                onload="photoIn(this)" onerror="photoLost(this)" />
             `).join('')}
             <div class="gal-shade"></div>
             ${window.makeBadge ? window.makeBadge(car.name) : ''}
             ${car.imgs.length > 1 ? `
               <button class="gal-btn gal-prev" onclick="slideGal(-1)" aria-label="${t.ariaPrev}">&#8249;</button>
               <button class="gal-btn gal-next" onclick="slideGal(1)" aria-label="${t.ariaNext}">&#8250;</button>
-              <div class="gal-counter"><span id="gal-cur">1</span> / ${car.imgs.length}</div>
+              <div class="gal-counter"><span id="gal-cur">${galIdx + 1}</span> / ${car.imgs.length}</div>
             ` : ''}
           </div>
           ${car.imgs.length > 1 ? `
             <div class="thumbs" id="thumbs">
               ${car.imgs.map((src, i) => `
-                <div class="thumb${i===0?' on':''}" data-idx="${i}" onclick="goGal(${i})">
-                  <img src="${sized(src, 320)}" alt="" loading="lazy" />
+                <div class="thumb${i===galIdx?' on':''}" data-idx="${i}" onclick="goGal(${i})">
+                  <img data-src="${sized(src, 320)}" alt="" loading="lazy" />
                 </div>
               `).join('')}
             </div>` : ''}
@@ -803,52 +829,92 @@
   }
   } // end renderInner
 
-  // Defer the first render until Firebase has had a chance to respond, so
-  // we don't show stale hardcoded data and then snap to the live admin
-  // version. Safety timeout: 2s — after which we render whatever we have.
-  let __firstRendered = false;
-  function __firstRender() {
-    if (__firstRendered) return;
-    __firstRendered = true;
-    render();
-  }
-  setTimeout(__firstRender, 2000);
-
-  // Hook for the Firebase loader. Triggers the first render the first time.
+  // The list came (first time only: watchAppCars hands it over once).
   window.__udriveApplyCars = function(arr) {
-    if (Array.isArray(arr) && arr.length) window.CARS = arr;
-    if (!__firstRendered) __firstRender(); else render();
+    window.CARS = arr;
+    listState = 'here';
+    car = window.findCarBySlugOrId(slugOrId);
+    renderInner();
   };
-  // Signal from the Firebase loader when it has nothing to apply
-  // (no docs, or fetch failed). Lets us render without waiting 2s.
-  window.__udriveFleetReady = __firstRender;
+  window.__udriveCarsFailed = function() {
+    listState = 'failed';
+    renderInner();
+  };
+  // "Try again". __udriveRetryCars comes from the loader at the end of the page.
+  function retryCars() {
+    listState = 'loading';
+    renderInner();
+    window.__udriveRetryCars();
+  }
 
   // ── Gallery ──
+  // Only the photo on screen downloads at once. The next ones follow when it is
+  // in, and the rest wait in data-src until someone comes near them.
+  const SAVE_DATA = !!(navigator.connection && navigator.connection.saveData);   // the phone's "use less data" switch: nothing ahead of time
+  let galDir = 1;        // which way the visitor is going through the photos
+  function galImg(i) { return document.querySelector(`.gal-img[data-idx="${i}"]`); }
+  function photoReady(el) { return !!el && !el.dataset.src && el.complete && el.naturalWidth > 0; }
+  function loadGal(i) {
+    const n = car.imgs.length, el = galImg(((i % n) + n) % n);
+    if (!el || !el.dataset.src) return;
+    const url = el.dataset.src;
+    delete el.dataset.src;
+    el.src = url;
+  }
+  /* The photo on screen stays until the chosen one is here, so a swipe on slow
+     internet never lands on an empty frame. */
+  function showGal() {
+    const el = galImg(galIdx);
+    if (!photoReady(el)) return;
+    document.querySelectorAll('.gal-img').forEach(x => x.classList.toggle('on', x === el));
+    syncBg();
+    if (lb && lb.classList.contains('on')) fillViewer();
+    loadStrip();
+    if (!SAVE_DATA) loadGal(galIdx + galDir);
+  }
+  // The strip of small photos, after the big one so it never holds it up.
+  function loadStrip() {
+    document.querySelectorAll('.thumb img[data-src]').forEach(x => { x.src = x.dataset.src; delete x.dataset.src; });
+  }
+  // A photo arrived. Portrait ones get .tall (shown whole, see .gal-bg).
+  function photoIn(img) {
+    if (!img.isConnected) return;   // the page was redrawn meanwhile (language switch)
+    const i = Number(img.dataset.idx), tall = img.naturalHeight > img.naturalWidth;
+    img.dataset.tries = 0;
+    img.classList.toggle('tall', tall);
+    img.classList.toggle('wide', img.naturalWidth > img.naturalHeight);
+    if (i === 0) img.closest('.gal-main')?.classList.toggle('portrait', tall);
+    if (i === galIdx) showGal();
+    // Someone is swiping: one more in the same direction, so a quick second swipe finds it there.
+    else if (galMoved && !SAVE_DATA && i === (galIdx + galDir + car.imgs.length) % car.imgs.length) loadGal(i + galDir);
+  }
+  // Lost on the way: it goes back to waiting, and the one being looked at is tried again.
+  function photoLost(img) {
+    const i = Number(img.dataset.idx), tries = Number(img.dataset.tries || 0) + 1;
+    img.dataset.tries = tries;
+    img.dataset.src = img.src;
+    loadStrip();
+    if (tries <= 3) setTimeout(() => { if (img.isConnected && i === galIdx) loadGal(i); }, 1500 * tries);
+  }
+  window.addEventListener('online', () => { if (car) loadGal(galIdx); });
+  let galMoved = false;
   function setGal(i) {
     if (!car) return;
     const n = car.imgs.length;
     galIdx = ((i % n) + n) % n;
-    document.querySelectorAll('.gal-img').forEach(el => {
-      el.classList.toggle('on', Number(el.dataset.idx) === galIdx);
-    });
+    galMoved = true;
+    loadGal(galIdx);
+    showGal();
     document.querySelectorAll('.thumb').forEach(el => {
       el.classList.toggle('on', Number(el.dataset.idx) === galIdx);
     });
     const cur = document.getElementById('gal-cur');
     if (cur) cur.textContent = String(galIdx + 1);
-    syncBg();
     if (lb && lb.classList.contains('on')) fillViewer();
-  }
-  // Portrait photos get .tall (shown whole, see .gal-bg) once their size is known.
-  function markTall(img) {
-    img.classList.toggle('tall', img.naturalHeight > img.naturalWidth);
-    img.classList.toggle('wide', img.naturalWidth > img.naturalHeight);
-    if (img.dataset.idx === '0') img.closest('.gal-main')?.classList.toggle('portrait', img.naturalHeight > img.naturalWidth);
-    if (Number(img.dataset.idx) === galIdx) syncBg();
   }
   function syncBg() {
     const bg = document.getElementById('gal-bg');
-    const img = document.querySelector(`.gal-img[data-idx="${galIdx}"]`);
+    const img = document.querySelector('.gal-img.on');
     if (!bg || !img) return;
     const main = document.getElementById('gal-main');
     const portraitPhone = main && main.classList.contains('portrait') && matchMedia('(max-width: 699px)').matches;
@@ -856,8 +922,8 @@
     if (tall) bg.style.backgroundImage = `url("${img.currentSrc || img.src}")`;
     bg.classList.toggle('on', tall);
   }
-  function slideGal(dir) { setGal(galIdx + dir); }
-  function goGal(i) { setGal(i); }
+  function slideGal(dir) { galDir = dir; setGal(galIdx + dir); }
+  function goGal(i) { galDir = 1; setGal(i); }
 
   function initGallery() {
     if (!car) return;
@@ -866,8 +932,9 @@
       if (!e.target.closest('.gal-btn')) openViewer();
     });
     if (car.imgs.length <= 1) return;
-    // Prefetch next image
-    const pre = new Image(); pre.src = sized(car.imgs[1 % car.imgs.length], 1600);
+    // The first photo decides the frame's shape. After a language switch on a
+    // later photo it is asked for again (from the browser's own copy).
+    loadGal(0);
     // Touch swipe
     const wrap = document.getElementById('gal-main');
     let startX = 0;
@@ -920,10 +987,19 @@
   }
   function fillViewer() {
     const t = T[lang] || T.en;
-    const n = car.imgs.length;
+    const n = car.imgs.length, at = galIdx;
     const img = lb.querySelector('.lb-img');
-    img.src = sized(car.imgs[galIdx], 2000);
-    img.alt = t.photoAlt(car.name, galIdx + 1);
+    /* The page's own copy shows at once, and the finest one takes its place the
+       moment it is in. Until either is here the photo before it stays. */
+    const page = galImg(at), full = sized(car.imgs[at], window.PHOTO_FULL, true);
+    if (img.dataset.full !== full && photoReady(page)) {
+      img.dataset.full = full;
+      img.src = page.src;
+      img.alt = t.photoAlt(car.name, at + 1);
+      const fine = new Image();
+      fine.onload = () => { if (img.dataset.full === full) img.src = full; };
+      fine.src = full;
+    }
     lb.querySelector('.gal-prev').setAttribute('aria-label', t.ariaPrev);
     lb.querySelector('.gal-next').setAttribute('aria-label', t.ariaNext);
     lb.querySelector('.lb-counter').textContent = `${galIdx + 1} / ${n}`;
@@ -931,7 +1007,8 @@
   }
   function openViewer() {
     if (!car || !car.imgs.length) return;
-    viewerEl();
+    const img = viewerEl().querySelector('.lb-img'), on = document.querySelector('.gal-img.on');
+    if (photoReady(on)) { img.src = on.src; delete img.dataset.full; }   // start from what the page shows, not from the last visit here
     fillViewer();
     lb.classList.add('on');
     document.body.style.overflow = 'hidden';
@@ -1008,10 +1085,7 @@
 
     const days = Trip.days(pd, pt, rd, rt);
     const total = days * car.ppd;
-    const localeMap = { en:'en-GB', sq:'sq-AL', ar:'ar' };
-    const locale = localeMap[lang] || 'en-GB';
-    const fmtDate = d => d.toLocaleDateString(locale,{day:'2-digit',month:'short',year:'numeric'});
-    const fmtTime = d => d.toLocaleTimeString(locale,{hour:'2-digit',minute:'2-digit'});
+    const { fmtDate, fmtTime } = Trip;
     const lines = [
       t.waHello,
       '',
@@ -1072,13 +1146,7 @@
   }
 </script>
 
-<!-- ═══════════════════════════════════════════════════════════
-     FIREBASE LIVE-DATA LOADER
-     Same loader as index.html so admin edits (added/removed
-     photos, price changes, etc.) reach the per-car page too.
-     If Firebase is not configured, falls back silently to the
-     hardcoded fleet from cars-data.js.
-     ═══════════════════════════════════════════════════════════ -->
+<!-- ═══ LOADS THE CAR LIST ═══ -->
 <script type="module">
 
   function toDeliveryUrl(url){
@@ -1091,13 +1159,7 @@
   }
 
   // One car list: the cars come from the fleet-manager app (app-cars.js).
-  // Until the app publishes listings, fall back to the old website database.
-  const appCars = typeof window.loadAppCars === 'function' ? await window.loadAppCars(toDeliveryUrl) : null;
-  if (appCars && typeof window.__udriveApplyCars === 'function') {
-    window.__udriveApplyCars(appCars);
-  } else if (typeof window.__udriveFleetReady === 'function') {
-    window.__udriveFleetReady();   // feed unreachable: the page says so, no old car list
-  }
+  window.__udriveRetryCars = window.watchAppCars(toDeliveryUrl, window.__udriveApplyCars, window.__udriveCarsFailed);
 </script>
 
 </body>

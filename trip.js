@@ -1,4 +1,5 @@
 // Trip form shared by index.html (pop-up) and car.html. Styles are in trip.css.
+// book.html uses only the saved trip and the date words from here.
 //  - two airport buttons
 //  - Pickup / Return blocks with the date written in words
 //  - one calendar: tap the pickup day, then the return day
@@ -19,7 +20,29 @@
           done: 'تم', timePd: 'وقت الاستلام', timeRd: 'وقت الارجاع', prev: 'الشهر السابق', next: 'الشهر التالي' },
   };
   // Arabic: western digits and the ordinary calendar, whatever the phone's region.
-  const LOCALE = { en: 'en-GB', sq: 'sq-AL', ar: 'ar-u-nu-latn-ca-gregory' };
+  const LOCALE = { en: 'en-GB', ar: 'ar-u-nu-latn-ca-gregory' };
+  // Albanian is written by hand: Chrome has no Albanian dates and shows English ones.
+  const SQ_MONTHS = ['janar', 'shkurt', 'mars', 'prill', 'maj', 'qershor', 'korrik', 'gusht', 'shtator', 'tetor', 'nëntor', 'dhjetor'];
+  const SQ_MONTHS_SHORT = ['jan', 'shk', 'mar', 'pri', 'maj', 'qer', 'korr', 'gush', 'sht', 'tet', 'nën', 'dhj'];
+  const SQ_DAYS = ['E diel', 'E hënë', 'E martë', 'E mërkurë', 'E enjte', 'E premte', 'E shtunë'];
+  const SQ_DAYS_NARROW = ['D', 'H', 'M', 'M', 'E', 'P', 'Sh'];
+  // The pieces of a date the form shows, in the page's language.
+  const words = {
+    dayMonth: d => lang() === 'sq' ? `${d.getDate()} ${SQ_MONTHS_SHORT[d.getMonth()]}` : d.toLocaleDateString(LOCALE[lang()], { day: 'numeric', month: 'short' }),
+    weekday: d => lang() === 'sq' ? SQ_DAYS[d.getDay()] : d.toLocaleDateString(LOCALE[lang()], { weekday: 'long' }),
+    weekdayNarrow: d => lang() === 'sq' ? SQ_DAYS_NARROW[d.getDay()] : d.toLocaleDateString(LOCALE[lang()], { weekday: 'narrow' }),
+    monthYear: d => lang() === 'sq' ? `${SQ_MONTHS[d.getMonth()].replace(/^./, c => c.toUpperCase())} ${d.getFullYear()}` : d.toLocaleDateString(LOCALE[lang()], { month: 'long', year: 'numeric' }),
+  };
+  // Date and time in a WhatsApp message, the same from all three pages.
+  // short = without the year.
+  function fmtDate(d, short) {
+    if (lang() === 'sq') return `${d.getDate()} ${SQ_MONTHS[d.getMonth()]}${short ? '' : ' ' + d.getFullYear()}`;
+    return d.toLocaleDateString(LOCALE[lang()], { day: '2-digit', month: 'short', ...(short ? {} : { year: 'numeric' }) });
+  }
+  function fmtTime(d) {
+    if (lang() === 'sq') return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+    return d.toLocaleTimeString(LOCALE[lang()], { hour: '2-digit', minute: '2-digit' });
+  }
 
   const el = id => document.getElementById(id);
   const lang = () => { const l = (document.documentElement.lang || 'en').slice(0, 2); return STR[l] ? l : 'en'; };
@@ -34,7 +57,22 @@
   function save() {
     const t = {};
     IDS.forEach(id => { if (el(id)) t[id] = el(id).value; });
+    remember(t);
+  }
+  // The saved trip, for this form and for book.html, whose boxes have other ids:
+  // { 'm-loc', 'm-pd', 'm-pt', 'm-rd', 'm-rt' }.
+  function remember(t) {
     try { localStorage.setItem(KEY, JSON.stringify(t)); } catch {}
+  }
+  // What was saved, or null. Dates that have passed, or a return that isn't
+  // after the pickup, are left out; the airport stays.
+  function saved() {
+    let t = null;
+    try { t = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch {}
+    if (!t || typeof t !== 'object') return null;
+    const at = (d, h) => `${t[d]}T${t[h] || '00:00'}`;
+    const ok = t['m-pd'] && t['m-rd'] && t['m-pd'] >= today() && at('m-rd', 'm-rt') > at('m-pd', 'm-pt');
+    return ok ? t : { 'm-loc': t['m-loc'] || '' };
   }
 
   // The airport value lives in a hidden input; the two buttons show and set it.
@@ -78,7 +116,7 @@
   // Redraw every text from the current values and language.
   function render() {
     if (!el('trip-dates') || !el('m-pd')) return;
-    const s = STR[lang()], loc = LOCALE[lang()];
+    const s = STR[lang()];
     ['pd', 'rd'].forEach(d => {
       const legEl = document.querySelector(`.trip-leg[data-leg="${d}"]`);
       const btn = el(`m-${d}-btn`), v = el(`m-${d}`).value;
@@ -87,7 +125,7 @@
       if (v) {
         const date = fromIso(v);
         // Day and month large, weekday and year on a small line under it: short enough never to wrap.
-        btn.innerHTML = `${date.toLocaleDateString(loc, { day: 'numeric', month: 'short' })}<small>${date.toLocaleDateString(loc, { weekday: 'long' })} ${date.getFullYear()}</small>`;
+        btn.innerHTML = `${words.dayMonth(date)}<small>${words.weekday(date)} ${date.getFullYear()}</small>`;
         legEl.classList.remove('f-missing');
       } else {
         btn.textContent = s.choose;
@@ -104,7 +142,7 @@
     const cal = el('trip-cal');
     cal.hidden = !open;
     if (!open) { cal.innerHTML = ''; return; }
-    const s = STR[lang()], loc = LOCALE[lang()];
+    const s = STR[lang()];
     const first = new Date(view.y, view.m, 1);
     const days = new Date(view.y, view.m + 1, 0).getDate();
     const lead = (first.getDay() + 6) % 7;                       // weeks start on Monday
@@ -112,7 +150,7 @@
     const pd = el('m-pd').value, rd = el('m-rd').value;
     // 1 Jan 2024 was a Monday
     let cells = Array.from({ length: 7 }, (_, i) =>
-      `<span class="cal-wd">${new Date(2024, 0, 1 + i).toLocaleDateString(loc, { weekday: 'narrow' })}</span>`).join('');
+      `<span class="cal-wd">${words.weekdayNarrow(new Date(2024, 0, 1 + i))}</span>`).join('');
     cells += '<span></span>'.repeat(lead);
     for (let d = 1; d <= days; d++) {
       const v = iso(new Date(view.y, view.m, d));
@@ -127,7 +165,7 @@
       <div class="cal-hint">${stage === 'pd' ? s.hintPd : s.hintRd}</div>
       <div class="cal-head">
         <button type="button" class="cal-nav" data-nav="-1" aria-label="${s.prev}"${atStart ? ' disabled' : ''}>‹</button>
-        <span class="cal-title">${first.toLocaleDateString(loc, { month: 'long', year: 'numeric' })}</span>
+        <span class="cal-title">${words.monthYear(first)}</span>
         <button type="button" class="cal-nav" data-nav="1" aria-label="${s.next}">›</button>
       </div>
       <div class="cal-grid">${cells}</div>
@@ -154,15 +192,12 @@
     render();
   }
 
-  // Fill the form from the saved trip. Dates that have passed are dropped.
+  // Fill the form from the saved trip.
   function restore() {
-    let t = null;
-    try { t = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch {}
-    if (t && typeof t === 'object') {
+    const t = saved();
+    if (t) {
       if (t['m-loc']) setLoc(t['m-loc']);
-      if (t['m-pd'] && t['m-rd'] && t['m-pd'] >= today() && t['m-rd'] > t['m-pd']) {
-        ['m-pd', 'm-pt', 'm-rd', 'm-rt'].forEach(id => { if (el(id) && t[id]) el(id).value = t[id]; });
-      }
+      ['m-pd', 'm-pt', 'm-rd', 'm-rt'].forEach(id => { if (el(id) && t[id]) el(id).value = t[id]; });
     }
     render();
   }
@@ -200,6 +235,12 @@
     }
     open = false; render();                                       // Done
   });
+  // Back from another page where the trip was changed, with this page kept by the browser as it was.
+  window.addEventListener('pageshow', e => {
+    if (!e.persisted || !el('m-pd')) return;
+    restore();
+    el('m-rd').dispatchEvent(new Event('change', { bubbles: true }));   // the page's summary follows
+  });
   document.addEventListener('change', e => { if (e.target && IDS.includes(e.target.id)) save(); });
 
   // Rental days: every started 24 hours counts as a day. Counted on the clock
@@ -209,6 +250,6 @@
     return ms > 0 ? Math.ceil(ms / 86400000) : 0;
   }
 
-  window.Trip = { mount, render, restore, check, setLoc, days };
-  mount();   // index.html: the pop-up is already in the page. car.html calls mount() after it draws its form.
+  window.Trip = { mount, render, restore, check, setLoc, days, fmtDate, fmtTime, saved, remember };
+  mount();   // index.html: the pop-up is already in the page. car.html calls mount() after it draws its form. book.html has its own boxes.
 })();

@@ -30,7 +30,8 @@
   <link rel="icon" type="image/png" href="brand_assets/udrive-icon.png" />
   <link rel="apple-touch-icon" href="brand_assets/udrive-icon.png" />
   <script src="cars-data.js"></script>
-<script src="app-cars.js?v=5"></script>
+<script src="app-cars.js?v=6"></script>
+<script src="trip.js?v=4"></script>
 <script src="visit.js?v=1" defer></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -246,16 +247,6 @@
       font-size: 11px; color: var(--dim);
     }
 
-    /* ── BANNER (feed unreachable) ── */
-    .feed-banner {
-      max-width: 720px; margin: 16px auto 0; padding: 0 20px;
-    }
-    .feed-banner-inner {
-      font-size: 12.5px; color: var(--gold-l); line-height: 1.6;
-      background: rgba(212,168,67,0.07); border: 1px solid rgba(212,168,67,0.2);
-      border-radius: 11px; padding: 11px 14px; text-align: center;
-    }
-
     /* ── CARS GRID ── */
     .fleet-wrap { max-width: 1140px; margin: 40px auto 60px; padding: 0 20px; }
     .cars-grid { display: grid; gap: 18px; grid-template-columns: 1fr; }
@@ -356,6 +347,16 @@
 
     .empty-state { text-align:center; padding:60px 20px; color:var(--muted); font-size:15px; grid-column: 1/-1; line-height: 1.8; }
 
+    .try-again {
+      margin-top: 14px; padding: 10px 18px; min-height: 44px;
+      background: var(--or); color: #fff; border: none; border-radius: 9px;
+      font-family: inherit; font-size: 13px; font-weight: 600; cursor: pointer;
+      transition: background .18s, transform .14s;
+    }
+    .try-again:hover { background: var(--or-d); transform: translateY(-1px); }
+    .try-again:active { transform: none; }
+    .try-again:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+
     /* ── ASK CARD ── */
     .ask-card {
       max-width: 720px; margin: 8px auto 0;
@@ -452,8 +453,8 @@
         <label class="f-label" for="b-loc" data-i18n-opt="locLabel">📍 Pickup Location</label>
         <select class="f-input" id="b-loc">
           <option value="" data-i18n-opt="locSelect">Select airport…</option>
-          <option value="Tirana International Airport (TIA)">🇦🇱 Tirana Airport (TIA)</option>
-          <option value="Pristina Airport (PRN)">🇽🇰 Pristina Airport (PRN)</option>
+          <option value="Tirana International Airport (TIA)" data-i18n-opt="airportTia">🇦🇱 Tirana Airport (TIA)</option>
+          <option value="Pristina Airport (PRN)" data-i18n-opt="airportPrn">🇽🇰 Pristina Airport (PRN)</option>
         </select>
       </div>
       <div>
@@ -479,10 +480,6 @@
     </div>
     <div class="updated-line" id="updated-line" style="display:none"></div>
   </div>
-</div>
-
-<div class="feed-banner" id="feed-banner" style="display:none">
-  <div class="feed-banner-inner" data-i18n="feedDown">⚠️ We couldn't check live availability right now, so the cars below may or may not be free. Message us on WhatsApp and we'll confirm straight away.</div>
 </div>
 
 <!-- ── AVAILABLE CARS ── -->
@@ -524,26 +521,26 @@
 // ═══════════════════════════════════
 // LIVE AVAILABILITY — book.html
 //
-// Car list: same live Firestore fleet as index.html (cars-data.js fallback).
-// Availability: anonymous busy-ranges feed published by the fleet manager at
-// FEED_URL (rid = car id + busy [{b,e}] ranges, 'YYYY-MM-DDTHH:mm' strings).
+// One download (app-cars.js, as on index.html) brings both the cars and the
+// anonymous busy ranges published by the fleet manager
+// (rid = car id + busy [{b,e}] ranges, 'YYYY-MM-DDTHH:mm' strings).
 // A car is hidden only when the feed CONFIRMS it's taken for the chosen range;
 // cars the fleet manager hasn't linked yet stay visible without the
 // "Available" badge, and WhatsApp remains the confirmation step.
 // ═══════════════════════════════════
 let CARS = (window.CARS || []).slice();
 
-const FEED_URL = 'https://fleet-manager2-0.vercel.app/api/public-availability?account=udrive';
 const WA_PHONE = '355693999646';
-const CAT_LABEL = { economy:'Economy', suv:'SUV', luxury:'Luxury', van:'Van & MPV' };
 
 let FEED = null;         // { updatedAt, cars:[{rid, busy:[{b,e}]}] }
-let FEED_FAILED = false;
+/* Where the car list is: 'loading', 'here', or 'failed' (watchAppCars). */
+let listState = 'loading';
 
 // ─── TRANSLATIONS ───
 let lang = 'en';
 /* A car with no price set says "ask for the price", never 0€. */
 const NO_PRICE = { en:'Ask for the price', sq:'Pyet për çmimin', ar:'اسأل عن السعر' };
+const WA_NO_PRICE = { en:'💰 Price: please send me the price', sq:'💰 Ju lutem më dërgoni çmimin', ar:'💰 السعر: ممكن ترسلون لي السعر؟' };
 const T = {
   en: {
     navWa:'WhatsApp Us', navBack:'All cars',
@@ -554,7 +551,9 @@ const T = {
     locLabel:'📍 Pickup Location', locSelect:'Select airport…',
     pdLabel:'📅 Pickup Date', ptLabel:'⏰ Pickup Time', rdLabel:'📅 Return Date', rtLabel:'⏰ Return Time',
     loading:'Checking availability…',
-    feedDown:"⚠️ We couldn't check live availability right now, so the cars below may or may not be free. Message us on WhatsApp and we'll confirm straight away.",
+    loadFail:"We couldn't load the cars just now. Message us on WhatsApp and we'll send you what's free.", tryAgain:'Try again',
+    airportTia:'🇦🇱 Tirana Airport (TIA)', airportPrn:'🇽🇰 Pristina Airport (PRN)',
+    cat:{ economy:'Economy', suv:'SUV', luxury:'Luxury', van:'Van &amp; MPV' }, tx:{ Automatic:'Automatic', Manual:'Manual' },
     invalidRange:'Return must be after pickup. Adjust your dates to see availability.',
     daysLine:(n)=>`<b>${n} day${n!==1?'s':''}</b> rental`,
     countLine:(n)=>`${n} car${n!==1?'s':''} available`,
@@ -569,6 +568,15 @@ const T = {
     fillDates:'Please choose pickup and return dates first.',
     fillLoc:'Please select a pickup airport first.',
     depNote:(d)=>`💵 ${d}€ cash deposit, returned instantly on key handover`,
+    /* The WhatsApp message, word for word as on index.html. */
+    waHello:'Hello UDrive! 🚗', waHeader:'*Booking Request*',
+    waCar:(n)=>`🚙 Car: *${n}*`, waPickup:(loc)=>`📍 Pickup: *${loc}*`,
+    waFrom:(d,t)=>`📅 From: *${d} at ${t}*`, waTo:(d,t)=>`📅 To:   *${d} at ${t}*`,
+    waDur:(d)=>`⏱️ Duration: *${d} day${d!==1?'s':''}*`, waRate:(p)=>`💰 Rate: ${p}€/day`,
+    waTotal:(t)=>`💳 Total Rental: *${t}€*`, waDep:(dep)=>`🏦 Deposit: *${dep}€* _(returned in cash on key handover)_`,
+    waPlease:'Please confirm availability. Thank you!',
+    waAsk:"Hello UDrive! I'd like to inquire about renting a car.",
+    waAskDates:(a,b)=>`Hello UDrive! 🚗 I'm looking for a car from *${a}* to *${b}*. What do you have available?`,
   },
   sq: {
     navWa:'Na Kontaktoni', navBack:'Të gjitha makinat',
@@ -579,7 +587,9 @@ const T = {
     locLabel:'📍 Vendi i Marrjes', locSelect:'Zgjidhni aeroportin…',
     pdLabel:'📅 Data e Marrjes', ptLabel:'⏰ Ora e Marrjes', rdLabel:'📅 Data e Kthimit', rtLabel:'⏰ Ora e Kthimit',
     loading:'Duke kontrolluar disponueshmërinë…',
-    feedDown:'⚠️ Nuk arritëm të kontrollojmë disponueshmërinë live, makinat më poshtë mund të jenë ose jo të lira. Na shkruani në WhatsApp dhe konfirmojmë menjëherë.',
+    loadFail:'Makinat nuk u ngarkuan tani. Na shkruani në WhatsApp dhe ju dërgojmë çfarë kemi të lirë.', tryAgain:'Provo përsëri',
+    airportTia:'🇦🇱 Aeroporti i Tiranës (TIA)', airportPrn:'🇽🇰 Aeroporti i Prishtinës (PRN)',
+    cat:{ economy:'Ekonomike', suv:'SUV', luxury:'Luksoze', van:'Van &amp; MPV' }, tx:{ Automatic:'Automatik', Manual:'Manual' },
     invalidRange:'Kthimi duhet të jetë pas marrjes, rregulloni datat për të parë disponueshmërinë.',
     daysLine:(n)=>`Qira <b>${n} ditë</b>`,
     countLine:(n)=>`${n} makina të lira`,
@@ -594,6 +604,14 @@ const T = {
     fillDates:'Ju lutem zgjidhni fillimisht datat e marrjes dhe kthimit.',
     fillLoc:'Ju lutem zgjidhni fillimisht aeroportin e marrjes.',
     depNote:(d)=>`💵 Depozitë cash ${d}€, kthehet menjëherë me dorëzimin e çelësave`,
+    waHello:'Përshëndetje UDrive! 🚗', waHeader:'*Kërkesë Rezervimi*',
+    waCar:(n)=>`🚙 Makina: *${n}*`, waPickup:(loc)=>`📍 Marrja: *${loc}*`,
+    waFrom:(d,t)=>`📅 Nga: *${d} në ${t}*`, waTo:(d,t)=>`📅 Deri: *${d} në ${t}*`,
+    waDur:(d)=>`⏱️ Kohëzgjatja: *${d} ditë*`, waRate:(p)=>`💰 Tarifa: ${p}€/ditë`,
+    waTotal:(t)=>`💳 Totali: *${t}€*`, waDep:(dep)=>`🏦 Depozita: *${dep}€* _(kthim në cash sapo dorëzoni çelësat)_`,
+    waPlease:'Ju lutem konfirmoni disponueshmërinë. Faleminderit!',
+    waAsk:'Përshëndetje UDrive! Dëshiroj të marr një makinë me qira.',
+    waAskDates:(a,b)=>`Përshëndetje UDrive! 🚗 Kërkoj një makinë nga *${a}* deri *${b}*. Çfarë keni të lirë?`,
   },
   ar: {
     navWa:'واتساب', navBack:'كل السيارات',
@@ -603,8 +621,10 @@ const T = {
     pickSub:'هذي السيارات اللي اخترناها لك. تأكد من وقت الاستلام والإرجاع واحجز على واتساب بضغطة واحدة.',
     locLabel:'📍 مكان الاستلام', locSelect:'اختر المطار…',
     pdLabel:'📅 تاريخ الاستلام', ptLabel:'⏰ وقت الاستلام', rdLabel:'📅 تاريخ الإرجاع', rtLabel:'⏰ وقت الإرجاع',
-    loading:'جاري التحقق من التوفر…',
-    feedDown:'⚠️ ما قدرنا نتأكد من التوفر الحين، فممكن بعض السيارات اللي تحت محجوزة. راسلنا على واتساب ونأكد لك على طول.',
+    loading:'لحظة، نتأكد من السيارات المتاحة',
+    loadFail:'ما قدرنا نحمل السيارات الحين. راسلنا على واتساب ونرسل لك المتوفر.', tryAgain:'جرب مرة ثانية',
+    airportTia:'🇦🇱 مطار تيرانا (TIA)', airportPrn:'🇽🇰 مطار بريشتينا (PRN)',
+    cat:{ economy:'اقتصادية', suv:'SUV', luxury:'فاخرة', van:'فان' }, tx:{ Automatic:'اوتوماتيك', Manual:'عادي' },
     invalidRange:'يجب أن يكون الإرجاع بعد الاستلام، عدل التواريخ لعرض التوفر.',
     daysLine:(n)=>`تأجير <b>${n===1?'يوم واحد':n===2?'يومين':n<=10?n+' أيام':n+' يوم'}</b>`,
     countLine:(n)=>`${n} ${n===1?'سيارة متاحة':'سيارات متاحة'}`,
@@ -619,6 +639,14 @@ const T = {
     fillDates:'اختر تاريخ الاستلام والارجاع اول.',
     fillLoc:'اختر مطار الاستلام اول.',
     depNote:(d)=>`💵 وديعة نقدية \u200E${d}€، ترجع فورا عند تسليم المفاتيح`,
+    waHello:'مرحبا UDrive! 🚗', waHeader:'*طلب حجز*',
+    waCar:(n)=>`🚙 السيارة: *${n}*`, waPickup:(loc)=>`📍 الاستلام: *${loc}*`,
+    waFrom:(d,t)=>`📅 من: *${d} الساعة ${t}*`, waTo:(d,t)=>`📅 الى: *${d} الساعة ${t}*`,
+    waDur:(d)=>`⏱️ المدة: *${d===1?'يوم واحد':d===2?'يومين':d<=10?d+' ايام':d+' يوم'}*`, waRate:(p)=>`💰 السعر: \u200E${p}€ في اليوم`,
+    waTotal:(t)=>`💳 الاجمالي: *\u200E${t}€*`, waDep:(dep)=>`🏦 الوديعة: *\u200E${dep}€* _(ترجع نقدا عند تسليم المفاتيح)_`,
+    waPlease:'ممكن تأكدون لي التوفر؟ شكرا!',
+    waAsk:'مرحبا UDrive، حاب أسأل عن تأجير سيارة.',
+    waAskDates:(a,b)=>`مرحبا UDrive! 🚗 أدور سيارة من *${a}* الى *${b}*. ايش المتوفر عندكم؟`,
   },
 };
 const tt = () => T[lang] || T.en;
@@ -667,7 +695,7 @@ function ridToCarId(rid) {
 // 'free' = feed confirms available · 'busy' = feed confirms taken (hidden)
 // 'unknown' = car not linked in the fleet manager (shown, no badge)
 function carStatus(carId) {
-  if (!FEED || FEED_FAILED || !rangeValid()) return 'unknown';
+  if (!FEED || !rangeValid()) return 'unknown';
   const p = pickupStr(), r = returnStr();
   const entries = FEED.cars.filter(fc => ridToCarId(fc.rid) === String(carId));
   if (!entries.length) return 'unknown';
@@ -717,7 +745,7 @@ function render() {
     const days = rentalDays();
     strip.innerHTML = t.daysLine(days);
     const freeCount = list.filter(x => x.status === 'free').length;
-    if (FEED && !FEED_FAILED && freeCount) {
+    if (FEED && freeCount) {
       document.getElementById('trip-count-txt').textContent = t.countLine(freeCount);
       countEl.style.display = 'inline-flex';
     } else {
@@ -726,7 +754,10 @@ function render() {
   }
 
   if (!CARS.length) {
-    grid.innerHTML = `<div class="empty-state">${t.loading}</div>`;
+    /* The WhatsApp button sits in the box right under this one. */
+    grid.innerHTML = listState === 'failed'
+      ? `<div class="empty-state" role="alert">${t.loadFail}<br><button type="button" class="try-again" onclick="retryCars()">${t.tryAgain}</button></div>`
+      : `<div class="empty-state" role="status">${t.loading}</div>`;
     return;
   }
   if (!list.length) {
@@ -745,14 +776,14 @@ function render() {
           onerror="this.src='https://placehold.co/400x300/111120/3a3a58?text=${encodeURIComponent(c.name)}'" />
         <div class="car-img-shade"></div>
         ${window.makeBadge ? window.makeBadge(c.name) : ''}
-        <span class="cat-badge cat-${c.cat}">${CAT_LABEL[c.cat] || c.cat}</span>
+        <span class="cat-badge cat-${c.cat}">${t.cat[c.cat] || c.cat}</span>
         ${status === 'free' ? `<span class="avail-chip">${t.availChip}</span>` : ''}
       </div>
       <div class="car-body">
         <div class="car-name">${c.name}</div>
         <div class="car-specs">
           <span class="spec-chip">👤 ${c.seats} ${t.seats}</span>
-          <span class="spec-chip">⚙️ ${c.tx}</span>
+          <span class="spec-chip">⚙️ ${t.tx[c.tx] || c.tx}</span>
         </div>
         <div class="car-bottom">
           <div class="car-price-block">
@@ -778,7 +809,7 @@ function render() {
 // ─── UPDATED LINE ───
 function renderUpdated() {
   const el = document.getElementById('updated-line');
-  if (!FEED || FEED_FAILED || !FEED.updatedAt) { el.style.display = 'none'; return; }
+  if (!FEED || !FEED.updatedAt) { el.style.display = 'none'; return; }
   const mins = Math.max(0, Math.round((Date.now() - new Date(FEED.updatedAt)) / 60000));
   el.textContent = tt().updated(mins);
   el.style.display = 'block';
@@ -840,23 +871,23 @@ function reserve(id) {
   const total = days * c.ppd;
   const slug = window.carSlug ? window.carSlug(c, CARS) : c.id;
   const link = `https://rihladrive.com/car.html?car=${encodeURIComponent(slug)}&focus=1`;
-  const fmtDate = d => d.toLocaleDateString('en-GB', { day:'2-digit', month:'short', year:'numeric' });
-  const fmtTime = d => d.toLocaleTimeString('en-GB', { hour:'2-digit', minute:'2-digit' });
+  const { fmtDate, fmtTime } = Trip;
   const lines = [
-    'Hello UDrive! 🚗',
+    t.waHello,
     '',
-    '*Booking Request*',
+    t.waHeader,
     '',
-    `🚙 Car: *${c.name} ${c.year}*`,
-    `📍 Pickup: *${loc}*`,
-    `📅 From: *${fmtDate(pickup)} at ${fmtTime(pickup)}*`,
-    `📅 To:   *${fmtDate(ret)} at ${fmtTime(ret)}*`,
-    `⏱️ Duration: *${days} day${days !== 1 ? 's' : ''}*`,
-    ...(c.ppd > 0 ? [`💰 Rate: ${c.ppd}€/day`, `💳 Total Rental: *${total}€*`] : ['💰 Price: please send me the price']),
-    `🏦 Deposit: *${c.dep}€* _(returned in cash on key handover)_`,
+    t.waCar([c.name, c.year].filter(Boolean).join(' ')),
+    t.waPickup(loc),
+    t.waFrom(fmtDate(pickup), fmtTime(pickup)),
+    t.waTo(fmtDate(ret), fmtTime(ret)),
+    t.waDur(days),
+    ...(c.ppd > 0 ? [t.waRate(c.ppd), t.waTotal(total)] : [WA_NO_PRICE[lang] || WA_NO_PRICE.en]),
+    t.waDep(c.dep),
+    '',
     `🔗 ${link}`,
     '',
-    'Please confirm availability. Thank you!',
+    t.waPlease,
   ];
   /* Record before the handoff, so the lead survives the client changing their
      mind in WhatsApp. Both calls are fire-and-forget and can't block the tap. */
@@ -869,38 +900,49 @@ function reserve(id) {
   window.open(`https://wa.me/${WA_PHONE}?text=${encodeURIComponent(lines.join('\n'))}`, '_blank');
 }
 
-// Keep the generic WhatsApp buttons carrying the chosen dates too.
+// Keep the generic WhatsApp buttons carrying the chosen dates too, in the page's language.
 function syncAskLinks() {
-  let text = "Hello UDrive! I'd like to inquire about renting a car.";
+  const t = tt();
+  let text = t.waAsk;
   if (rangeValid()) {
-    const p = new Date(pickupStr()), r = new Date(returnStr());
-    const fmt = d => d.toLocaleDateString('en-GB', { day:'2-digit', month:'short' }) + ' ' +
-                     d.toLocaleTimeString('en-GB', { hour:'2-digit', minute:'2-digit' });
-    text = `Hello UDrive! 🚗 I'm looking for a car from *${fmt(p)}* to *${fmt(r)}*. What do you have available?`;
+    const when = d => Trip.fmtDate(d, true) + ' ' + Trip.fmtTime(d);
+    text = t.waAskDates(when(new Date(pickupStr())), when(new Date(returnStr())));
   }
   const href = `https://wa.me/${WA_PHONE}?text=${encodeURIComponent(text)}`;
+  document.querySelector('.nav-wa').href = `https://wa.me/${WA_PHONE}?text=${encodeURIComponent(t.waAsk)}`;
   document.getElementById('ask-wa').href = href;
   document.getElementById('wa-fab').href = href;
 }
 
-// ─── FEED FETCH ───
-fetch(FEED_URL, { cache: 'no-store' })
-  .then(r => (r.ok ? r.json() : Promise.reject(new Error('feed ' + r.status))))
-  .then(j => {
-    if (j && Array.isArray(j.cars)) FEED = j;
-    else FEED_FAILED = true;
-  })
-  .catch(() => { FEED_FAILED = true; })
-  .finally(() => {
-    document.getElementById('feed-banner').style.display = FEED_FAILED ? 'block' : 'none';
-    renderUpdated();
-    render();
-  });
+/* ─── THE SAME TRIP ON EVERY PAGE ───
+   What is chosen here is kept where the home page and a car's page keep it
+   (trip.js), so a car opened from this list has these dates and airport. */
+function rememberTrip() {
+  if (!rangeValid()) return;
+  Trip.remember({ 'm-loc': val('b-loc'), 'm-pd': val('b-pd'), 'm-pt': val('b-pt') || '00:00', 'm-rd': val('b-rd'), 'm-rt': val('b-rt') || '00:00' });
+}
+// An address that carries dates follows a change, so a reload or the back button keeps it.
+function syncAddress() {
+  const q = new URLSearchParams(location.search);
+  if (!rangeValid() || !(q.get('from') || q.get('to'))) return;
+  q.set('from', pickupStr()); q.set('to', returnStr());
+  const code = (val('b-loc').match(/\((TIA|PRN)\)/) || [])[1];
+  if (code) q.set('loc', code.toLowerCase()); else q.delete('loc');
+  history.replaceState(history.state, '', location.pathname + '?' + q.toString().replace(/%3A/g, ':').replace(/%2C/g, ',') + location.hash);
+}
+// Opening a car takes the dates along even when nothing was changed here.
+['click', 'auxclick', 'contextmenu'].forEach(ev => document.getElementById('cars-grid').addEventListener(ev, rememberTrip));
+// Back from a car whose dates were changed there, with this page kept by the browser as it was.
+window.addEventListener('pageshow', e => {
+  if (!e.persisted) return;
+  fillTrip(); render(); syncAskLinks(); syncAddress();
+});
 
 // ─── INPUTS ───
 ['b-pd', 'b-pt', 'b-rd', 'b-rt'].forEach(id =>
-  document.getElementById(id).addEventListener('change', () => { render(); syncAskLinks(); })
+  document.getElementById(id).addEventListener('change', () => { render(); syncAskLinks(); rememberTrip(); syncAddress(); })
 );
+document.getElementById('b-loc').addEventListener('change', () => { rememberTrip(); syncAddress(); });
 
 // Defaults: tomorrow 10:00 → +3 days 10:00
 function setDates() {
@@ -915,7 +957,15 @@ function setDates() {
   document.getElementById('b-pt').value = '10:00';
   document.getElementById('b-rt').value = '10:00';
 }
-setDates();
+/* The visitor's own trip, chosen earlier on any page, instead of the defaults. */
+function startTrip() { setDates(); fillTrip(); }
+function fillTrip() {
+  const t = Trip.saved();
+  if (!t) return;
+  if (t['m-loc']) { const sel = document.getElementById('b-loc'); sel.value = t['m-loc']; if (sel.selectedIndex < 0) sel.value = ''; }
+  if (t['m-pd']) [['b-pd', 'm-pd'], ['b-pt', 'm-pt'], ['b-rd', 'm-rd'], ['b-rt', 'm-rt']].forEach(([id, k]) => { if (t[k]) document.getElementById(id).value = t[k]; });
+}
+startTrip();
 
 /* ─── PREFILLED LINKS ───
    ?from=2026-07-20T10:00&to=2026-07-25T10:00&loc=tia
@@ -925,9 +975,9 @@ setDates();
    The format IS this page's internal one ('YYYY-MM-DDTHH:mm'); a bare date works
    too because that's what a person types. Kept in sync by hand with
    OfferMaker.bookUrl() in the fleet manager.
-   Runs after setDates() so it overrides the defaults, and before __firstRender
-   so the first paint already shows the client's dates. Anything unusable is
-   ignored in favour of the defaults — this page's job is to convert, never to
+   Runs after startTrip() so the address wins over the defaults and over a trip
+   chosen earlier, and before the cars arrive so the first paint already shows
+   the client's dates. Anything unusable is ignored — this page's job is to convert, never to
    scold someone about a URL they didn't type. */
 (function applyUrlDates() {
   const q = new URLSearchParams(location.search);
@@ -942,7 +992,7 @@ setDates();
   };
   put('b-pd', 'b-pt', q.get('from'));
   put('b-rd', 'b-rt', q.get('to'));
-  if (!rangeValid()) setDates();                // inverted or nonsense → start over
+  if (!rangeValid()) startTrip();               // inverted or nonsense → start over
   const loc = (q.get('loc') || '').toLowerCase();
   if (loc === 'tia' || loc === 'prn') {
     /* Worth prefilling: the airport is the one field that blocks Reserve. */
@@ -951,6 +1001,7 @@ setDates();
     const opt = [...sel.options].find(o => o.value.includes(tag));
     if (opt) sel.value = opt.value;
   }
+  if (q.get('from') || q.get('to')) rememberTrip();
 })();
 
 // ─── I18N ───
@@ -972,6 +1023,7 @@ function setLang(code) {
   document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('on', b.dataset.lang === code));
   renderUpdated();
   render();
+  syncAskLinks();
 }
 (function restoreLang() {
   let saved = null;
@@ -983,36 +1035,39 @@ function setLang(code) {
   if (saved && T[saved] && (saved !== 'en' || want)) setLang(saved);
 })();
 
-// ─── FIRST RENDER (deferred for Firebase, same pattern as index.html) ───
-let __firstRendered = false;
-function __firstRender() {
-  if (__firstRendered) return;
-  __firstRendered = true;
+render();
+syncAskLinks();
+
+// The list came (first time only: watchAppCars hands it over once).
+window.__udriveApplyCars = function (arr) {
+  CARS = arr;
+  window.CARS = arr;
+  FEED = window.APP_FEED_DATA;
+  listState = 'here';
+  renderUpdated();
   render();
-  syncAskLinks();
   /* The "someone searched" counter fires from HERE, once, rather than on load:
      at this point the fleet and the feed have landed, so the free-car count is
      the real one the visitor saw. A count of 0 is the most valuable signal in
      the whole feature — demand we turned away. Never beacon on date `change`,
      that would be a firehose. */
-  const freeNow = FEED && !FEED_FAILED && rangeValid()
+  const freeNow = FEED && rangeValid()
     ? CARS.filter(c => (PICKED || !c.linkOnly) && carStatus(c.id) === 'free').length : 0;
   beacon({ kind: 'open', from: val('b-pd'), nights: clampNights(rentalDays()), free: freeNow });
-}
-setTimeout(__firstRender, 2000);
-
-window.__udriveApplyCars = function (arr) {
-  if (Array.isArray(arr) && arr.length) {
-    CARS = arr;
-    window.CARS = arr;
-  }
-  if (!__firstRendered) __firstRender();
-  else render();
 };
-window.__udriveFleetReady = __firstRender;
+window.__udriveCarsFailed = function () {
+  listState = 'failed';
+  render();
+};
+// "Try again". __udriveRetryCars comes from the loader at the end of the page.
+function retryCars() {
+  listState = 'loading';
+  render();
+  window.__udriveRetryCars();
+}
 </script>
 
-<!-- ═══ FIREBASE LIVE-DATA LOADER (same as index.html) ═══ -->
+<!-- ═══ LOADS THE CAR LIST ═══ -->
 <script type="module">
 
   function toDeliveryUrl(url){
@@ -1025,13 +1080,7 @@ window.__udriveFleetReady = __firstRender;
   }
 
   // One car list: the cars come from the fleet-manager app (app-cars.js).
-  // Until the app publishes listings, fall back to the old website database.
-  const appCars = typeof window.loadAppCars === 'function' ? await window.loadAppCars(toDeliveryUrl) : null;
-  if (appCars && typeof window.__udriveApplyCars === 'function') {
-    window.__udriveApplyCars(appCars);
-  } else if (typeof window.__udriveFleetReady === 'function') {
-    window.__udriveFleetReady();   // feed unreachable: the page says so, no old car list
-  }
+  window.__udriveRetryCars = window.watchAppCars(toDeliveryUrl, window.__udriveApplyCars, window.__udriveCarsFailed);
 </script>
 
 </body>

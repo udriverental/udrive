@@ -33,6 +33,7 @@
 <script src="app-cars.js?v=9"></script>
 <script>Site.start();</script>
 <script src="motion.js?v=1"></script>
+<script src="photo-hold.js?v=1"></script>
 <script>
 /* Someone comes from the list: the first thing they see is the page with the car
    on it, so the photo they tapped has somewhere to grow (Opening, motion.js). */
@@ -184,26 +185,6 @@ try { if (sessionStorage.getItem('udriveOpen')) { const l = document.createEleme
       .thumbs { margin-top: 10px; }
     }
 
-    /* ── FULL-SCREEN PHOTO VIEWER ── */
-    .lb {
-      position: fixed; inset: 0; z-index: 8000;
-      background: rgba(7,7,15,0.96);
-      display: flex; align-items: center; justify-content: center;
-      opacity: 0; pointer-events: none; transition: opacity .2s ease;
-    }
-    .lb.on { opacity: 1; pointer-events: auto; }
-    .lb-img {
-      width: 100%; height: 100%; object-fit: contain; display: block;
-      user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
-    }
-    .lb .gal-btn:focus-visible { outline: 2px solid var(--or); outline-offset: 2px; }
-    .lb .gal-btn:active { transform: translateY(-50%) scale(0.95); }
-    /* .lb-scoped so they win over the .gal-btn / .gal-counter rules further down. */
-    .lb .lb-close { top: 16px; right: 16px; transform: none; }
-    .lb .lb-close:hover { transform: scale(1.05); }
-    .lb .lb-close:active { transform: scale(0.95); }
-    .lb .lb-counter { right: auto; left: 50%; bottom: 20px; transform: translateX(-50%); }
-    .lb.single .gal-prev, .lb.single .gal-next, .lb.single .lb-counter { display: none; }
     .gal-shade {
       position: absolute; inset: 0; pointer-events: none;
       background: linear-gradient(to top, rgba(7,7,15,0.55), transparent 35%);
@@ -455,6 +436,7 @@ try { if (sessionStorage.getItem('udriveOpen')) { const l = document.createEleme
 <link rel="stylesheet" href="trip.css?v=5" />
 <link rel="stylesheet" href="trip-road.css?v=1" />
 <link rel="stylesheet" href="motion.css?v=1" />
+<link rel="stylesheet" href="photo-hold.css?v=1" />
 <link rel="stylesheet" href="good-to-know.css?v=1" />
 <link rel="stylesheet" href="conds.css?v=1" />
 </head>
@@ -899,7 +881,7 @@ try { if (sessionStorage.getItem('udriveOpen')) { const l = document.createEleme
     if (i === galIdx) fine.fetchPriority = 'high';
     fine.onload = async () => {
       try { await fine.decode(); } catch { /* it still shows */ }
-      if (!el.isConnected) return;   // the page was redrawn meanwhile (language switch)
+      if (!el.isConnected || !el.dataset.big) return;   // the page was redrawn meanwhile (language switch), or full screen brought a finer one
       delete el.dataset.big; delete el.dataset.coming;
       el.src = url;
       if (i !== galIdx) return;
@@ -944,8 +926,8 @@ try { if (sessionStorage.getItem('udriveOpen')) { const l = document.createEleme
     const cur = document.getElementById('gal-cur');
     if (cur) cur.textContent = String(i + 1);
   }
-  const viewing = () => !!lb && lb.classList.contains('on');
-  function slideGal(dir) { const row = viewing() ? lb.querySelector('.ph-row') : galRow(); if (row) { if (!viewing()) loadSmall(wrapIdx(galIdx + dir)); Photos.step(row, dir); } }
+  const viewing = () => !!window.PhotoHold && PhotoHold.on;
+  function slideGal(dir) { if (viewing()) return PhotoHold.step(dir); const row = galRow(); if (row) { loadSmall(wrapIdx(galIdx + dir)); Photos.step(row, dir); } }
   function goGal(i) { loadSmall(i); loadBig(i); Photos.go(galRow(), i); }
 
   function initGallery() {
@@ -955,6 +937,7 @@ try { if (sessionStorage.getItem('udriveOpen')) { const l = document.createEleme
     box.addEventListener('click', e => { if (!e.target.closest('.gal-btn')) openViewer(); });
     row.addEventListener('ph:turn', e => turned(e.detail));
     row.addEventListener('touchstart', () => { loadSmall(wrapIdx(galIdx + 1)); loadSmall(wrapIdx(galIdx - 1)); }, { passive: true });
+    if (window.PhotoHold) PhotoHold.pinch(box, viewer);
     row.phAt = galIdx;
     Opening.leaving(car.id, galIdx);
     if (galIdx) Photos.go(row, galIdx, false);
@@ -965,75 +948,44 @@ try { if (sessionStorage.getItem('udriveOpen')) { const l = document.createEleme
   // Bound once — initGallery runs on every render.
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape' && viewing()) closeViewer();
+    if (viewing() && !e.metaKey && !e.ctrlKey && /^[+=-]$/.test(e.key)) { e.preventDefault(); PhotoHold.zoom(e.key === '-' ? 1 / 1.5 : 1.5); }
     if (!car || car.imgs.length <= 1) return;
     const next = lang === 'ar' ? 'ArrowLeft' : 'ArrowRight', back = lang === 'ar' ? 'ArrowRight' : 'ArrowLeft';
     if (e.key === next || e.key === back) { if (/^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName)) return; e.preventDefault(); slideGal(e.key === next ? 1 : -1); }
   });
 
-  // ── Full-screen viewer ──
-  // Its own row of the same photos. Each starts from the copy the page already
-  // has and the finest one takes its place. On closing, the page behind goes to
-  // the photo that was looked at. Opening pushes a history entry so a phone's
-  // back button closes it instead of leaving.
-  let lb = null;
-  function viewerEl() {
-    if (lb) return lb;
-    lb = document.createElement('div');
-    lb.className = 'lb';
-    lb.setAttribute('role', 'dialog');
-    lb.setAttribute('aria-modal', 'true');
-    lb.innerHTML = `
-      <div class="ph-row" tabindex="-1"></div>
-      <button class="gal-btn lb-close" aria-label="Close">&#10005;</button>
-      <button class="gal-btn gal-prev" aria-label="">&#8249;</button>
-      <button class="gal-btn gal-next" aria-label="">&#8250;</button>
-      <div class="gal-counter lb-counter"></div>`;
-    lb.querySelector('.lb-close').addEventListener('click', () => closeViewer());
-    lb.querySelector('.gal-prev').addEventListener('click', () => slideGal(-1));
-    lb.querySelector('.gal-next').addEventListener('click', () => slideGal(1));
-    const row = lb.querySelector('.ph-row');
-    // A tap beside the photo closes it, as before.
-    row.addEventListener('click', e => {
-      const img = e.target.closest('.ph')?.querySelector('img');
-      if (!img || !img.naturalWidth) return;
-      const r = img.getBoundingClientRect(), k = Math.min(r.width / img.naturalWidth, r.height / img.naturalHeight), w = img.naturalWidth * k, h = img.naturalHeight * k;
-      if (Math.abs(e.clientX - r.left - r.width / 2) > w / 2 || Math.abs(e.clientY - r.top - r.height / 2) > h / 2) closeViewer();
-    });
-    row.addEventListener('ph:turn', e => fine(e.detail));
-    document.body.appendChild(lb);
-    return lb;
+  // ── Full screen: the photo in your hand (photo-hold.js) ──
+  // Opening adds a step to the history, so a phone's back button closes it
+  // instead of leaving. That step is taken back once the photo is in its place.
+  const CLOSE = { en: 'Close', sq: 'Mbyll', ar: 'اغلاق' }, PHOTOS = { en: 'Photos', sq: 'Foto', ar: 'الصور' };
+  let stepBack = false;
+  if (history.state && history.state.lb) history.replaceState(null, '');   // loaded again while a photo was open
+  function viewer() {
+    const t = T[lang] || T.en, name = car.name, imgs = car.imgs;
+    return {
+      n: imgs.length, i: galIdx, rtl: lang === 'ar', less: SAVE_DATA,
+      words: { photos: PHOTOS[lang] || PHOTOS.en, close: CLOSE[lang] || CLOSE.en, prev: t.ariaPrev, next: t.ariaNext }, alt: i => t.photoAlt(name, i + 1),
+      img: galImg,
+      now: i => { const p = galImg(i); return (p && (p.currentSrc || p.getAttribute('src'))) || sized(imgs[i], 320); },
+      full: i => sized(imgs[i], window.PHOTO_FULL, true),
+      /* The page goes to the photo they are looking at and keeps the finest copy of it. */
+      turn(i, src) {
+        const p = galImg(i);
+        if (!p) return;
+        if (src && p.src !== src) { delete p.dataset.small; delete p.dataset.big; p.src = src; }
+        loadSmall(i);
+        if (i !== galIdx) Photos.go(galRow(), i, false);
+      },
+      opened() { if (!(history.state && history.state.lb)) history.pushState({ lb: 1 }, ''); },
+      closed() { if (history.state && history.state.lb) { stepBack = true; history.back(); } },
+    };
   }
-  /* Photo i in full screen: the page's own copy at once, then the finest. */
-  function fine(i) {
-    const n = car.imgs.length, row = lb.querySelector('.ph-row');
-    for (const k of [i, wrapIdx(i + 1), wrapIdx(i - 1)]) { const img = Photos.img(row, k), page = galImg(k); if (!img.getAttribute('src')) img.src = page.currentSrc || page.src || sized(car.imgs[k], 320); }
-    const img = Photos.img(row, i), full = sized(car.imgs[i], window.PHOTO_FULL, true);
-    if (img.dataset.full !== full) { img.dataset.full = full; const big = new Image(); big.onload = () => { if (img.isConnected && img.dataset.full === full) img.src = full; }; big.src = full; }
-    lb.querySelector('.lb-counter').textContent = `${i + 1} / ${n}`;
-  }
-  function openViewer() {
-    if (!car || !car.imgs.length) return;
-    const t = T[lang] || T.en, row = viewerEl().querySelector('.ph-row');
-    row.innerHTML = car.imgs.map((_, i) => `<div class="ph"><img class="lb-img" alt="${t.photoAlt(car.name, i + 1)}" draggable="false" /></div>`).join('');
-    lb.querySelector('.gal-prev').setAttribute('aria-label', t.ariaPrev);
-    lb.querySelector('.gal-next').setAttribute('aria-label', t.ariaNext);
-    lb.classList.toggle('single', car.imgs.length <= 1);
-    row.phAt = galIdx;
-    fine(galIdx);
-    Photos.go(row, galIdx, false);
-    lb.classList.add('on');
-    document.body.style.overflow = 'hidden';
-    history.pushState({ lb: 1 }, '');
-  }
-  function closeViewer(fromBack) {
-    if (!viewing()) return;
-    const at = Photos.at(lb.querySelector('.ph-row'));
-    lb.classList.remove('on');
-    document.body.style.overflow = '';
-    if (at !== galIdx) { loadSmall(at); Photos.go(galRow(), at, false); }
-    if (!fromBack && history.state && history.state.lb) history.back();
-  }
-  window.addEventListener('popstate', () => closeViewer(true));
+  function openViewer() { if (car && car.imgs.length && window.PhotoHold && !PhotoHold.on) PhotoHold.open(viewer()); }
+  function closeViewer(now) { if (viewing()) PhotoHold.close([0, 0], now); }
+  window.addEventListener('popstate', e => {
+    if (stepBack) { stepBack = false; if (viewing()) history.pushState({ lb: 1 }, ''); return; }   // our own step; opened again in the meantime
+    closeViewer(e.hasUAVisualTransition);   // an iPhone's back swipe already showed its own movement
+  });
 
   // ── Back to the list ──
   // The way they came: the phone brings the list back as it was, at the same

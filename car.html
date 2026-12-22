@@ -633,7 +633,17 @@ try { if (sessionStorage.getItem('udriveOpen')) { const l = document.createEleme
   /* A link with ?lang=ar (or sq, en) opens in that language and keeps it. */
   {
     const want = new URLSearchParams(location.search).get('lang');
-    if (want && T[want]) { lang = want; try { localStorage.setItem('udriveLang', want); } catch {} }
+    if (want && T[want]) {
+      lang = want;
+      try {
+        localStorage.setItem('udriveLang', want);
+        /* Kept now, so the address lets go of it: else Back or a reload would
+           undo a language chosen later. */
+        const u = new URL(location.href);
+        u.searchParams.delete('lang');
+        history.replaceState(history.state, '', u);
+      } catch {}
+    }
   }
   // Apply lang/dir + localized loading message and back-link before first render.
   document.documentElement.lang = lang;
@@ -1023,6 +1033,10 @@ try { if (sessionStorage.getItem('udriveOpen')) { const l = document.createEleme
     try { from = new URL(document.referrer); } catch { /* opened by itself */ }
     if (e.metaKey || e.ctrlKey || e.shiftKey || !from || from.origin !== location.origin || !/^\/(index\.html)?$/.test(from.pathname) || history.length < 2) return;
     e.preventDefault();
+    /* Opened in its own tab there may be nothing to go back to, and looking at a
+       photo hides that from history.length: then the plain way. */
+    const plain = setTimeout(() => { location.href = 'index.html'; }, 1200);
+    window.addEventListener('pagehide', () => clearTimeout(plain), { once: true });
     history.back();
   });
 

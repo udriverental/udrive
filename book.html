@@ -1038,6 +1038,14 @@ function setLang(code) {
   const want = new URLSearchParams(location.search).get('lang');
   if (want && T[want]) saved = want;
   if (saved && T[saved] && (saved !== 'en' || want)) setLang(saved);
+  /* Kept now, so the address lets go of it: else Back or a reload would undo a
+     language chosen later. */
+  if (want && saved === want) try {
+    if (localStorage.getItem('udriveLang') !== want) throw 0;   // nothing can be kept here: the address stays
+    const u = new URL(location.href);
+    u.searchParams.delete('lang');
+    history.replaceState(history.state, '', u);
+  } catch {}
 })();
 
 render();

@@ -1057,8 +1057,9 @@ function ownWords() {
    may be open: what is chosen and typed in it stays. */
 Site.changed = () => {
   const now = Site.lang();
-  if (now === lang) { ownWords(); BookPop.words(); return; }
+  if (now === lang) { ownWords(); if (window.BookPop) BookPop.words(); return; }
   showLang(now);
+  if (!window.BookPop) return;
   if (activeCar) { carLine(); calcSummary(); }
   BookPop.words();
 };
@@ -1151,6 +1152,7 @@ let activeCar = null;
 function openModal(id) {
   activeCar = (window.CARS || []).find(c => String(c.id) === String(id));
   if (!activeCar) return;
+  if (!window.Asked || !window.BookPop) { plainWA(activeCar); return; }
   carLine();
   // Default dates if blank
   const mPd = document.getElementById('m-pd');
@@ -1160,6 +1162,11 @@ function openModal(id) {
   Trip.setLeg('');
   calcSummary();
   BookPop.open();
+}
+/* A file of the booking did not arrive (bad connection): the car by its name, in the same tap. */
+function plainWA(c) {
+  const t = T[lang] || T.en, slug = window.carSlug ? window.carSlug(c, CARS) : '';
+  window.open(Site.wa([t.waHello, '', t.waCar([c.name, c.year].filter(Boolean).join(' ')), ...(slug ? ['', `🔗 ${location.origin}/c/${slug}`] : []), '', t.waPlease].join('\n')), '_blank');
 }
 function carLine() {
   document.getElementById('modal-sub').textContent = `${activeCar.name} · ${activeCar.ppd > 0 ? (T[lang]||T.en).sumRateVal(activeCar.ppd) : (NO_PRICE[lang]||NO_PRICE.en)}`;

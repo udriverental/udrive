@@ -17,6 +17,7 @@
 // ─────────────────────────────────────────────────────────────
 (function () {
   'use strict';
+  if (!window.Trip) return;       // trip.js did not arrive: the cars show without this, Reserve opens WhatsApp (plainWA on both pages)
   const still = () => window.stillPage(), rtl = () => document.documentElement.dir === 'rtl';
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v)), mix = (a, b, k) => a + (b - a) * k;
   const EASE = 'cubic-bezier(.16,1,.3,1)', flick = v => v * .499;      // where a flick would come to rest

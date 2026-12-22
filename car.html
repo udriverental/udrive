@@ -641,7 +641,7 @@ try { if (sessionStorage.getItem('udriveOpen')) { const l = document.createEleme
   }
   /* The parts of the page the owner fills in: the pickup places and "Good to know". */
   function ownWords() {
-    Trip.places(T[lang]);
+    if (window.Trip) Trip.places(T[lang]);
     const page = main.querySelector('.page');
     if (!page) return;
     page.querySelector('.conds')?.remove();
@@ -652,7 +652,7 @@ try { if (sessionStorage.getItem('udriveOpen')) { const l = document.createEleme
   Site.changed = () => {
     const now = Site.lang();
     if (now === lang) { ownWords(); return; }
-    const form = Trip.values(), at = document.activeElement?.id;
+    const form = window.Trip && Trip.values(), at = document.activeElement?.id;
     showLang(now);
     if (!form) return;
     Trip.fill(form);
@@ -1004,6 +1004,7 @@ try { if (sessionStorage.getItem('udriveOpen')) { const l = document.createEleme
 
   // ── Booking ──
   function initBooking() {
+    if (!window.TripSheet) { main.querySelector('.form-grid').remove(); return; }   // no form: the button alone (plainWA)
     TripSheet.hide();   // the box it was opened from is drawn again
     Trip.mount();   // builds the Pickup / Return blocks inside #trip-dates
     /* A tap on Pickup or Return: the calendar comes over the page, with the total in it. */
@@ -1062,8 +1063,14 @@ try { if (sessionStorage.getItem('udriveOpen')) { const l = document.createEleme
     box.style.display = 'block';
   }
 
+  /* A file of the booking did not arrive (bad connection): the car by its name, in the same tap. */
+  function plainWA() {
+    const t = T[lang] || T.en, slug = window.carSlug ? window.carSlug(car, window.CARS) : '';
+    window.open(Site.wa([t.waHello, '', t.waCar(car.name, car.year).replace(/ \*$/, '*'), ...(slug ? ['', `🔗 ${location.origin}/c/${slug}`] : []), '', t.waPlease].join('\n')), '_blank');
+  }
   function sendWA() {
-    if (!car) return;
+    if (!car || focus) return;
+    if (!window.TripSheet) { plainWA(); return; }
     const loc = document.getElementById('m-loc').value;
     const pd  = document.getElementById('m-pd').value;
     const pt  = document.getElementById('m-pt').value || '00:00';

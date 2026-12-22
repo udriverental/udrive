@@ -38,7 +38,8 @@
    on it, so the photo they tapped has somewhere to grow (Opening, motion.js). */
 try { if (sessionStorage.getItem('udriveOpen')) { const l = document.createElement('link'); l.rel = 'expect'; l.href = '#car-ready'; l.setAttribute('blocking', 'render'); document.head.append(l); } } catch {}
 </script>
-<script src="trip.js?v=5"></script>
+<script src="trip.js?v=6"></script>
+<script src="trip-road.js?v=1"></script>
 <script src="good-to-know.js?v=2"></script>
 <script src="visit.js?v=1" defer></script>
   <!-- The list and the photos start sooner when these two lines are open already. -->
@@ -451,7 +452,8 @@ try { if (sessionStorage.getItem('udriveOpen')) { const l = document.createEleme
     .notfound .nf-wa:hover { background: #1ea851; }
     .notfound.loading h1 { margin-bottom: 0; }
   </style>
-<link rel="stylesheet" href="trip.css?v=4" />
+<link rel="stylesheet" href="trip.css?v=5" />
+<link rel="stylesheet" href="trip-road.css?v=1" />
 <link rel="stylesheet" href="motion.css?v=1" />
 <link rel="stylesheet" href="good-to-know.css?v=1" />
 <link rel="stylesheet" href="conds.css?v=1" />
@@ -757,6 +759,8 @@ try { if (sessionStorage.getItem('udriveOpen')) { const l = document.createEleme
 
     const CAT_LABEL = { economy:t.catEconomy, suv:t.catSuv, luxury:t.catLuxury, van:t.catVan };
     const FUEL_ICON = { Petrol:'⛽', Diesel:'🛢', Hybrid:'🌿', 'Petrol+LPG':'⛽', 'Petrol/LPG':'⛽' };
+    /* For the trip they chose, else for one day. A client link always says the price of a day. */
+    const price = focus || !window.TripPrice ? { num: car.ppd, unit: t.perDay } : TripPrice.of(car.ppd);
 
     main.innerHTML = `
       <section class="page">
@@ -783,16 +787,16 @@ try { if (sessionStorage.getItem('udriveOpen')) { const l = document.createEleme
         </div>
 
         <div class="details">
-          <div class="title-row">
+          <div class="title-row"${focus ? '' : ` data-asked="${car.id}"`}>
             <h1 class="car-title">${car.name}</h1>
             <span class="cat-badge cat-${car.cat}">${CAT_LABEL[car.cat] || car.cat}</span>
           </div>
           ${descText(car) ? `<p class="car-desc car-desc-mobile">${descText(car)}</p>` : ''}
 
-          <div class="price-row">
+          <div class="price-row"${focus || !(car.ppd > 0) ? '' : ` data-ppd="${car.ppd}"`}>
             ${car.ppd > 0
-              ? `<span class="price-num">${car.ppd}€</span>
-            <span class="price-unit">${t.perDay}</span>`
+              ? `<span class="price-num">${price.num}€</span>
+            <span class="price-unit">${price.unit}</span>`
               : `<span class="price-ask">${NO_PRICE[lang] || NO_PRICE.en}</span>`}
             <span class="price-dep">${t.depositLine(car.dep)}</span>
           </div>
@@ -1048,7 +1052,14 @@ try { if (sessionStorage.getItem('udriveOpen')) { const l = document.createEleme
 
   // ── Booking ──
   function initBooking() {
+    TripSheet.hide();   // the box it was opened from is drawn again
     Trip.mount();   // builds the Pickup / Return blocks inside #trip-dates
+    /* A tap on Pickup or Return: the calendar comes over the page, with the total in it. */
+    Trip.onLeg = (leg, box) => {
+      if (!leg) { TripSheet.hide(); return; }
+      const now = id => document.getElementById(id).value;
+      TripSheet.show(box, { from: leg, above: true, trip: () => ({ pd: now('m-pd'), rd: now('m-rd') }), closed: () => Trip.setLeg(''), ...(car.ppd > 0 ? { total: (a, b) => `${Trip.count(a, b) * car.ppd}€` } : {}) });
+    };
     const fmt = d => {
       const y = d.getFullYear();
       const m = String(d.getMonth() + 1).padStart(2, '0');
@@ -1067,6 +1078,8 @@ try { if (sessionStorage.getItem('udriveOpen')) { const l = document.createEleme
       document.getElementById(id).addEventListener('change', calcSummary)
     );
     calcSummary();
+    Asked.draw();
+    TripWords();
   }
 
   function calcSummary() {
@@ -1128,7 +1141,7 @@ try { if (sessionStorage.getItem('udriveOpen')) { const l = document.createEleme
       '',
       t.waPlease,
     ];
-    window.open(Site.wa(lines.join('\n')), '_blank');
+    Asked.open(Site.wa(lines.join('\n')), car.id);
   }
 
   // ── Copy link ──

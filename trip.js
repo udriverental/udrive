@@ -2,7 +2,8 @@
 // book.html uses only the saved trip and the date words from here.
 //  - a button for each pickup place the owner ticked in the app (follow-settings.js)
 //  - Pickup / Return blocks with the date written in words
-//  - one calendar: tap the pickup day, then the return day
+//  - one calendar for the whole site, RoadCal in trip-road.js; this file says which
+//    days it set, how many they are, and tells the page ('trip' event)
 //  - remembers the trip (airport, dates, times) so the next car opens with it
 // The values live in inputs with the old ids (m-loc, m-pd, m-pt, m-rd, m-rt),
 // so each page's own summary and WhatsApp code reads them as before.
@@ -12,16 +13,26 @@
   const KEY = 'udriveTrip';
   const IDS = ['m-loc', 'm-pd', 'm-pt', 'm-rd', 'm-rt'];
   const STR = {
-    en: { pd: 'Pickup', rd: 'Return', choose: 'Choose date', hintPd: 'Tap your pickup day', hintRd: 'Now tap your return day',
-          done: 'Done', timePd: 'Pickup time', timeRd: 'Return time', prev: 'Previous month', next: 'Next month',
-          place: '📍 Pickup Location', choosePlace: 'Choose your pickup location' },
-    sq: { pd: 'Marrja', rd: 'Kthimi', choose: 'Zgjidh datën', hintPd: 'Prekni ditën e marrjes', hintRd: 'Tani prekni ditën e kthimit',
-          done: 'U krye', timePd: 'Ora e marrjes', timeRd: 'Ora e kthimit', prev: 'Muaji i kaluar', next: 'Muaji tjetër',
-          place: '📍 Vendi i Marrjes', choosePlace: 'Zgjidhni vendin e marrjes' },
-    ar: { pd: 'الاستلام', rd: 'الارجاع', choose: 'اختر التاريخ', hintPd: 'اضغط على يوم الاستلام', hintRd: 'والان اضغط على يوم الارجاع',
-          done: 'تم', timePd: 'وقت الاستلام', timeRd: 'وقت الارجاع', prev: 'الشهر السابق', next: 'الشهر التالي',
-          place: '📍 مكان الاستلام', choosePlace: 'اختر مكان الاستلام' },
+    en: { pd: 'Pickup', rd: 'Return', choose: 'Choose date', hintPd: 'Tap your pickup day',
+          done: 'Done', timePd: 'Pickup time', timeRd: 'Return time',
+          place: '📍 Pickup Location', choosePlace: 'Choose your pickup location',
+          ask: 'When do you come?', askShort: 'Dates', pull: 'Pull the car to your return day', pullMe: 'Pull me to your last day',
+          perDay: 'per day', days: n => `${n} day${n === 1 ? '' : 's'}`, forDays: n => `for ${n} day${n === 1 ? '' : 's'}`,
+          send: 'Send on WhatsApp', asked: 'Asked ✓', notSent: 'Not sent yet?', openAgain: 'Open it again', close: 'Close' },
+    sq: { pd: 'Marrja', rd: 'Kthimi', choose: 'Zgjidh datën', hintPd: 'Prekni ditën e marrjes',
+          done: 'U krye', timePd: 'Ora e marrjes', timeRd: 'Ora e kthimit',
+          place: '📍 Vendi i Marrjes', choosePlace: 'Zgjidhni vendin e marrjes',
+          ask: 'Kur vini?', askShort: 'Datat', pull: 'Tërhiqeni makinën te dita e kthimit', pullMe: 'Më tërhiqni te dita e fundit',
+          perDay: 'në ditë', days: n => `${n} ditë`, forDays: n => `për ${n} ditë`,
+          send: 'Dërgo në WhatsApp', asked: 'E kërkuar ✓', notSent: 'Nuk e keni dërguar ende?', openAgain: 'Hapeni përsëri', close: 'Mbyll' },
+    ar: { pd: 'الاستلام', rd: 'الارجاع', choose: 'اختر التاريخ', hintPd: 'اضغط على يوم الاستلام',
+          done: 'تم', timePd: 'وقت الاستلام', timeRd: 'وقت الارجاع',
+          place: '📍 مكان الاستلام', choosePlace: 'اختر مكان الاستلام',
+          ask: 'متى توصل؟', askShort: 'التاريخ', pull: 'اسحب السيارة الى يوم الارجاع', pullMe: 'اسحبني لآخر يوم',
+          perDay: 'في اليوم', days: n => AR_DAYS(n), forDays: n => `لمدة ${AR_DAYS(n)}`,
+          send: 'ارسل على واتساب', asked: 'سألت عنها ✓', notSent: 'ما ارسلتها للحين؟', openAgain: 'افتحها مرة ثانية', close: 'اغلاق' },
   };
+  const AR_DAYS = n => (n === 1 ? 'يوم واحد' : n === 2 ? 'يومين' : n <= 10 ? `${n} ايام` : `${n} يوم`);
   // Arabic: western digits and the ordinary calendar, whatever the phone's region.
   const LOCALE = { en: 'en-GB', ar: 'ar-u-nu-latn-ca-gregory' };
   // Albanian is written by hand: Chrome has no Albanian dates and shows English ones.
@@ -33,7 +44,11 @@
   const words = {
     dayMonth: d => lang() === 'sq' ? `${d.getDate()} ${SQ_MONTHS_SHORT[d.getMonth()]}` : d.toLocaleDateString(LOCALE[lang()], { day: 'numeric', month: 'short' }),
     weekday: d => lang() === 'sq' ? SQ_DAYS[d.getDay()] : d.toLocaleDateString(LOCALE[lang()], { weekday: 'long' }),
-    weekdayNarrow: d => lang() === 'sq' ? SQ_DAYS_NARROW[d.getDay()] : d.toLocaleDateString(LOCALE[lang()], { weekday: 'narrow' }),
+    /* Over the days: "Mon", in Arabic and Albanian the letter as people know it. */
+    weekdayHead: d => lang() === 'sq' ? SQ_DAYS_NARROW[d.getDay()] : d.toLocaleDateString(LOCALE[lang()], { weekday: lang() === 'ar' ? 'narrow' : 'short' }),
+    weekdayShort: d => lang() === 'sq' ? SQ_DAYS[d.getDay()] : d.toLocaleDateString(LOCALE[lang()], { weekday: lang() === 'ar' ? 'long' : 'short' }),
+    monthShort: d => lang() === 'sq' ? SQ_MONTHS_SHORT[d.getMonth()] : d.toLocaleDateString(LOCALE[lang()], { month: 'short' }),
+    long: d => `${words.weekday(d)} ${d.getDate()} ${words.monthYear(d)}`,
     monthYear: d => lang() === 'sq' ? `${SQ_MONTHS[d.getMonth()].replace(/^./, c => c.toUpperCase())} ${d.getFullYear()}` : d.toLocaleDateString(LOCALE[lang()], { month: 'long', year: 'numeric' }),
   };
   // Date and time in a WhatsApp message, the same from all three pages.
@@ -53,15 +68,16 @@
   const fromIso = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
   const today = () => iso(new Date());
 
-  let open = false;          // is the calendar showing
-  let stage = 'pd';          // which day the next tap sets: 'pd' pickup, 'rd' return
-  let view = null;           // month on show: { y, m }
+  let leg = '';              // the box whose day is being chosen: 'pd', 'rd' or none
+  let own = false;           // the visitor chose these days; until then they are only the week the form fills in
   let mine = '';             // the place tapped on this page: it stays, even if the owner takes it off meanwhile
 
   function save() {
     const t = {};
     IDS.forEach(id => { if (el(id)) t[id] = el(id).value; });
+    if (own) t.own = 1;
     remember(t);
+    document.dispatchEvent(new Event('trip'));
   }
   // The saved trip, for this form and for book.html, whose boxes have other ids:
   // { 'm-loc', 'm-pd', 'm-pt', 'm-rd', 'm-rt' }.
@@ -69,17 +85,36 @@
   // or it would still be ticked the day there are two.
   function remember(t) {
     if (window.Site && Site.places().length === 1) t = { ...t, 'm-loc': (saved() || {})['m-loc'] || '' };
+    kept = t;
     try { localStorage.setItem(KEY, JSON.stringify(t)); } catch {}
   }
   // What was saved, or null. Dates that have passed, or a return that isn't
   // after the pickup, are left out; the airport stays.
+  let kept = null;           // where nothing can be saved: for this page
   function saved() {
-    let t = null;
-    try { t = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch {}
+    let t = kept;
+    try { t = JSON.parse(localStorage.getItem(KEY) || 'null') || kept; } catch {}
     if (!t || typeof t !== 'object') return null;
     const at = (d, h) => `${t[d]}T${t[h] || '00:00'}`;
     const ok = t['m-pd'] && t['m-rd'] && t['m-pd'] >= today() && at('m-rd', 'm-rt') > at('m-pd', 'm-pt');
     return ok ? t : { 'm-loc': t['m-loc'] || '' };
+  }
+
+  // The trip the visitor chose: { pd, rd, days }, or null. The prices of all cars follow it.
+  function chosen() {
+    const t = saved();
+    return t && t.own && t['m-pd'] ? { pd: t['m-pd'], rd: t['m-rd'], days: days(t['m-pd'], t['m-pt'], t['m-rd'], t['m-rt']) } : null;
+  }
+  // How many days it would be, with the times in the form (or kept from before).
+  function count(pd, rd) {
+    const t = el('m-pt') ? values() : saved() || {};
+    return days(pd, t['m-pt'] ?? '10:00', rd, t['m-rt'] ?? '10:00');
+  }
+  // The calendar set these days (rd empty: only the pickup so far). Everything else follows from the boxes.
+  function choose(pd, rd) {
+    own = true;
+    if (el('m-pd')) { el('m-pd').value = pd; el('m-rd').value = rd; el('m-rd').dispatchEvent(new Event('change', { bubbles: true })); render(); }
+    else save();
   }
 
   // A button for each pickup place. t = the page's words: its own for the two
@@ -124,17 +159,11 @@
     if (input.value) el('m-loc-pick')?.classList.remove('f-missing');
   }
 
-  // Set a date and tell the page (its summary listens for 'change').
-  function setDate(id, value) {
-    el(id).value = value;
-    el(id).dispatchEvent(new Event('change', { bubbles: true }));
-  }
-
   // Build the Pickup / Return blocks inside #trip-dates.
   function mount() {
     const host = el('trip-dates');
     if (!host) return;
-    const leg = (d, t) => `
+    const box = (d, t) => `
       <div class="trip-leg" data-leg="${d}">
         <span class="trip-leg-h"></span>
         <button type="button" class="trip-date" id="m-${d}-btn" data-leg="${d}" aria-expanded="false"></button>
@@ -142,9 +171,8 @@
         <input type="hidden" id="m-${d}" />
       </div>`;
     host.innerHTML = `
-      <div class="trip-legs">${leg('pd', 'pt')}<span class="trip-arrow" aria-hidden="true"></span>${leg('rd', 'rt')}</div>
-      <div class="cal" id="trip-cal" hidden></div>`;
-    open = false;
+      <div class="trip-legs">${box('pd', 'pt')}<span class="trip-arrow" aria-hidden="true"></span>${box('rd', 'rt')}</div>`;
+    leg = '';
     render();
   }
 
@@ -156,7 +184,7 @@
       const legEl = document.querySelector(`.trip-leg[data-leg="${d}"]`);
       const btn = el(`m-${d}-btn`), v = el(`m-${d}`).value;
       legEl.querySelector('.trip-leg-h').textContent = s[d];
-      legEl.classList.toggle('active', open && stage === d);
+      legEl.classList.toggle('active', leg === d);
       if (v) {
         const date = fromIso(v);
         // Day and month large, weekday and year on a small line under it: short enough never to wrap.
@@ -166,70 +194,16 @@
         btn.textContent = s.choose;
       }
       btn.classList.toggle('empty', !v);
-      btn.setAttribute('aria-expanded', open && stage === d ? 'true' : 'false');
+      btn.setAttribute('aria-expanded', leg === d ? 'true' : 'false');
     });
     el('m-pt').setAttribute('aria-label', s.timePd);
     el('m-rt').setAttribute('aria-label', s.timeRd);
-    drawCal();
-  }
-
-  function drawCal() {
-    const cal = el('trip-cal');
-    cal.hidden = !open;
-    if (!open) { cal.innerHTML = ''; return; }
-    const s = STR[lang()];
-    const first = new Date(view.y, view.m, 1);
-    const days = new Date(view.y, view.m + 1, 0).getDate();
-    const lead = (first.getDay() + 6) % 7;                       // weeks start on Monday
-    const now = new Date(), tdy = today();
-    const pd = el('m-pd').value, rd = el('m-rd').value;
-    // 1 Jan 2024 was a Monday
-    let cells = Array.from({ length: 7 }, (_, i) =>
-      `<span class="cal-wd">${words.weekdayNarrow(new Date(2024, 0, 1 + i))}</span>`).join('');
-    cells += '<span></span>'.repeat(lead);
-    for (let d = 1; d <= days; d++) {
-      const v = iso(new Date(view.y, view.m, d));
-      const cls = ['cal-day'];
-      if (v === tdy) cls.push('today');
-      if (v === pd || v === rd) cls.push('sel');
-      else if (pd && rd && v > pd && v < rd) cls.push('in');
-      cells += `<button type="button" class="${cls.join(' ')}" data-day="${v}"${v < tdy ? ' disabled' : ''}>${d}</button>`;
-    }
-    const atStart = view.y === now.getFullYear() && view.m === now.getMonth();
-    cal.innerHTML = `
-      <div class="cal-hint">${stage === 'pd' ? s.hintPd : s.hintRd}</div>
-      <div class="cal-head">
-        <button type="button" class="cal-nav" data-nav="-1" aria-label="${s.prev}"${atStart ? ' disabled' : ''}>‹</button>
-        <span class="cal-title">${words.monthYear(first)}</span>
-        <button type="button" class="cal-nav" data-nav="1" aria-label="${s.next}">›</button>
-      </div>
-      <div class="cal-grid">${cells}</div>
-      <button type="button" class="cal-done">${s.done}</button>`;
-  }
-
-  function showMonthOf(value) {
-    const d = value ? fromIso(value) : new Date();
-    view = { y: d.getFullYear(), m: d.getMonth() };
-  }
-
-  // A tap on a day. Pickup first, then return; a day on or before the pickup
-  // while choosing the return is read as a new pickup.
-  function pickDay(v) {
-    const pd = el('m-pd').value, rd = el('m-rd').value;
-    if (stage === 'rd' && pd && v > pd) {
-      setDate('m-rd', v);
-      open = false;
-    } else {
-      setDate('m-pd', v);
-      if (rd && rd <= v) setDate('m-rd', '');
-      stage = 'rd';
-    }
-    render();
   }
 
   // Fill the form from the saved trip.
   function restore() {
     const t = saved();
+    own = !!(t && t.own);
     if (t) {
       if (t['m-loc']) setLoc(t['m-loc']);
       ['m-pd', 'm-pt', 'm-rd', 'm-rt'].forEach(id => { if (el(id) && t[id]) el(id).value = t[id]; });
@@ -257,28 +231,16 @@
     return !missing.length;
   }
 
+  /* Which box's day is being chosen; '' = none. The page shows the calendar (Trip.onLeg), here only the box lights up. */
+  function setLeg(d) { leg = d; render(); }
   document.addEventListener('click', e => {
-    const t = e.target.closest && e.target.closest('.loc-btn, .trip-date, .cal-day, .cal-nav, .cal-done');
+    const t = e.target.closest && e.target.closest('.loc-btn, .trip-date');
     if (!t) return;
     if (t.classList.contains('loc-btn')) { mine = t.dataset.loc; setLoc(mine); save(); return; }
-    if (t.classList.contains('trip-date')) {
-      let want = t.dataset.leg;
-      if (want === 'rd' && !el('m-pd').value) want = 'pd';       // no pickup yet: start there
-      open = !(open && stage === want);
-      stage = want;
-      showMonthOf(el(`m-${want}`).value || el('m-pd').value);
-      render();
-      if (open) el('trip-cal').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
-      return;
-    }
-    if (t.classList.contains('cal-day')) { pickDay(t.dataset.day); return; }
-    if (t.classList.contains('cal-nav')) {
-      const d = new Date(view.y, view.m + Number(t.dataset.nav), 1);
-      view = { y: d.getFullYear(), m: d.getMonth() };
-      render();
-      return;
-    }
-    open = false; render();                                       // Done
+    let want = t.dataset.leg;
+    if (want === 'rd' && !el('m-pd').value) want = 'pd';         // no pickup yet: start there
+    setLeg(leg === want ? '' : want);
+    if (Trip.onLeg) Trip.onLeg(leg, t);
   });
   // The arrow keys go through the places, as in any "choose one" list. Here and
   // not further: on a car's page the same keys turn the photos.
@@ -309,6 +271,6 @@
     return ms > 0 ? Math.ceil(ms / 86400000) : 0;
   }
 
-  window.Trip = { mount, places, render, restore, values, fill, check, setLoc, days, fmtDate, fmtTime, saved, remember };
-  mount();   // index.html: the pop-up is already in the page. car.html calls mount() after it draws its form. book.html has its own boxes.
+  window.Trip = { mount, places, render, restore, values, fill, check, setLoc, setLeg, choose, chosen, count, days, fmtDate, fmtTime, saved, remember, words, str: () => STR[lang()], onLeg: null };
+  // index.html calls mount() once its pop-up is in the page, car.html after it draws its form. book.html has its own boxes.
 })();

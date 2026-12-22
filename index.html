@@ -216,17 +216,6 @@
       letter-spacing: 0.01em; border-radius: 14px;
     }
 
-    /* Booking card */
-    .booking-card {
-      background: rgba(17,17,32,0.92);
-      border: 1px solid rgba(255,255,255,0.08);
-      border-radius: 20px; padding: 22px 20px;
-      box-shadow:
-        0 0 0 1px rgba(234,90,30,0.04),
-        0 24px 64px rgba(0,0,0,0.65),
-        0 4px 24px rgba(234,90,30,0.07);
-      backdrop-filter: blur(16px);
-    }
     /* ════════════════════════════
        FLEET SECTION
     ════════════════════════════ */
@@ -512,109 +501,6 @@
     .car-card.fade-up { opacity: 1; }
     .car-card.fade-up.vis { transform: none; }
 
-    /* ════════════════════════════
-       BOOKING MODAL
-    ════════════════════════════ */
-    .modal-bg {
-      position: fixed; inset: 0; z-index: 1000;
-      background: rgba(7,7,15,0.78);
-      backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
-      display: flex; align-items: flex-end; justify-content: center;
-      opacity: 0; pointer-events: none;
-      transition: opacity 0.25s ease;
-      padding: 0;
-    }
-    @media (min-width: 600px) { .modal-bg { align-items: center; padding: 24px; } }
-    .modal-bg.open { opacity: 1; pointer-events: auto; }
-    .modal {
-      background: linear-gradient(180deg, var(--raised), var(--card));
-      border: 1px solid var(--line);
-      border-radius: 18px 18px 0 0;
-      width: 100%; max-width: 480px;
-      padding: 22px 22px 26px;
-      transform: translateY(40px);
-      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
-      max-height: 92vh; overflow-y: auto;
-      box-shadow: 0 -20px 60px rgba(0,0,0,0.6);
-    }
-    @media (min-width: 600px) { .modal { border-radius: 18px; transform: translateY(20px) scale(0.98); } }
-    .modal-bg.open .modal { transform: none; }
-    .modal-drag {
-      width: 38px; height: 4px; border-radius: 100px;
-      background: var(--dim); margin: -8px auto 14px;
-    }
-    @media (min-width: 600px) { .modal-drag { display: none; } }
-    .modal-close-btn {
-      position: absolute; top: 16px; right: 16px;
-      width: 30px; height: 30px; border-radius: 100px;
-      background: var(--surface); border: 1px solid var(--line);
-      color: var(--muted); font-size: 14px; line-height: 1;
-      display: inline-flex; align-items: center; justify-content: center;
-      cursor: pointer; transition: color .18s, background .18s;
-    }
-    .modal-close-btn:hover { color: var(--txt); background: var(--card); }
-    .modal { position: relative; }
-    .modal-title {
-      font-size: 1.5rem; font-weight: 600; margin-bottom: 4px; padding-right: 32px;
-    }
-    .modal-sub {
-      font-family: 'DM Sans', sans-serif;
-      font-size: 12.5px; color: var(--or); font-weight: 500; margin-bottom: 18px;
-    }
-    .modal-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; }
-    .mg-full { grid-column: 1 / -1; }
-    .f-label {
-      display: block;
-      font-size: 11.5px; font-weight: 500; color: var(--muted);
-      margin-bottom: 5px; letter-spacing: 0.02em;
-    }
-    .f-input {
-      width: 100%;
-      background: var(--surface); color: var(--txt);
-      border: 1px solid var(--line); border-radius: 9px;
-      padding: 10px 12px; font-size: 14px;
-      font-family: 'DM Sans', sans-serif;
-      transition: border-color .18s, box-shadow .18s;
-    }
-    .f-input:focus {
-      outline: none; border-color: var(--or);
-      box-shadow: 0 0 0 3px rgba(234,90,30,0.18);
-    }
-    .f-input option { background: var(--raised); }
-    .summary {
-      margin-top: 14px; padding: 13px 14px;
-      background: var(--surface); border: 1px solid var(--line);
-      border-radius: 11px;
-    }
-    .sum-row { display: flex; justify-content: space-between; align-items: center; padding: 4px 0; font-size: 13px; }
-    .sum-lbl { color: var(--muted); }
-    .sum-val { font-weight: 500; }
-    .sum-div { height: 1px; background: var(--line); margin: 8px 0; }
-    .sum-total .sum-lbl { font-size: 14px; font-weight: 600; color: var(--txt); }
-    .sum-total .sum-val { font-size: 20px; font-weight: 700; color: var(--or); }
-    .sum-dep {
-      margin-top: 9px; padding: 9px 11px;
-      background: rgba(212,168,67,0.07); border: 1px solid rgba(212,168,67,0.18);
-      border-radius: 8px; font-size: 12px; color: var(--muted); line-height: 1.45;
-    }
-    .sum-dep b { color: var(--txt); }
-    .wa-book-btn {
-      display: flex; align-items: center; justify-content: center; gap: 8px;
-      width: 100%; margin-top: 14px;
-      background: var(--wa); color: #fff;
-      border: none; border-radius: 11px;
-      padding: 13px 18px; font-size: 15px; font-weight: 600;
-      cursor: pointer;
-      box-shadow: 0 8px 22px rgba(37,211,102,0.32);
-      transition: background .18s, transform .18s, box-shadow .18s;
-      font-family: 'DM Sans', sans-serif;
-    }
-    .wa-book-btn:hover { background: #1ea851; transform: translateY(-1px); box-shadow: 0 10px 26px rgba(37,211,102,0.4); }
-    .wa-book-btn:active { transform: none; }
-    .modal-note {
-      text-align: center; margin-top: 10px;
-      font-size: 11.5px; color: var(--muted);
-    }
     /* Phones have no room for the tagline in the top bar, so it opens the page. */
     .phone-tagline { display: none; }
     @media(max-width:767px){ .phone-tagline { display: block; margin: 0 0 14px; font-size: 12px; font-weight: 500; line-height: 1.4; color: var(--muted); text-align: center; } }
@@ -635,10 +521,12 @@
     /* Solid so the category stays readable on any photo. */
     .cat-economy, .cat-suv, .cat-luxury, .cat-van { background: rgba(7,7,15,0.78); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
   </style>
-<link rel="stylesheet" href="trip.css?v=4" />
+<link rel="stylesheet" href="trip.css?v=5" />
 <link rel="stylesheet" href="motion.css?v=1" />
 <link rel="stylesheet" href="home-motion.css?v=1" />
 <link rel="stylesheet" href="conds.css?v=1" />
+<link rel="stylesheet" href="trip-road.css?v=1" />
+<link rel="stylesheet" href="book-pop.css?v=1" />
 </head>
 <body>
 
@@ -685,6 +573,8 @@
         <button class="tab" data-cat="van" data-i18n="tabVan">Van &amp; MPV</button>
       </div>
     </div>
+    <!-- The visitor's days, in the empty space beside the types (trip-road.js) -->
+    <button type="button" class="trip-pill" id="trip-pill" aria-haspopup="dialog" aria-expanded="false" hidden></button>
     <div class="view-toggle" id="view-toggle" aria-label="View density">
       <button class="vt-mobile on" data-view="1" aria-label="One per row">
         <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1.5" y="2" width="11" height="4" rx="1"/><rect x="1.5" y="8" width="11" height="4" rx="1"/></svg>
@@ -759,6 +649,8 @@
 </a>
 
 <script src="home-motion.js?v=1"></script>
+<script src="trip.js?v=6"></script>
+<script src="trip-road.js?v=1"></script>
 <script>
 // ═══════════════════════════════════
 // CAR DATA
@@ -797,10 +689,12 @@ function renderCars(cat, calm) {
   grid.innerHTML = listed.map(c => {
     const slug = (window.carSlug ? window.carSlug(c) : c.id);
     const href = `car.html?car=${slug}`;
+    /* For the trip they chose, else for one day. The cars never wait for the calendar's script. */
+    const price = window.TripPrice ? TripPrice.of(c.ppd) : { num: c.ppd, unit: (T[lang]||T.en).perDay };
     const away = !inCat(c), i = away ? 0 : shown++;
     return `
     <a class="car-card fade-up${calm ? ' vis' : ''}" href="${href}"${away ? ' hidden' : ''} style="transition-delay:${(i % 6) * 0.055}s" data-carid="${c.id}">
-      <div class="car-img-wrap" data-carid="${c.id}">
+      <div class="car-img-wrap" data-carid="${c.id}" data-asked="${c.id}">
         <div class="ph-row" data-carid="${c.id}" tabindex="-1">${c.imgs.map((src, n) => n
           ? `<div class="ph" data-small="${window.imgSize(src, 320)}"><img class="car-img" data-src="${src}" alt="" draggable="false" /></div>`
           : `<div class="ph"><img class="car-img" src="${src}" alt="${c.name}" loading="lazy" draggable="false"
@@ -821,10 +715,10 @@ function renderCars(cat, calm) {
           <span class="spec-chip">⚙️ ${(T[lang]||T.en).tx[c.tx] || c.tx}</span>
         </div>
         <div class="car-bottom">
-          <div class="car-price-block">
+          <div class="car-price-block"${c.ppd > 0 ? ` data-ppd="${c.ppd}"` : ''}>
             ${c.ppd > 0
-              ? `<span class="car-price-num">${c.ppd}€</span>
-            <span class="car-price-unit">${(T[lang]||T.en).perDay}</span>`
+              ? `<span class="car-price-num">${price.num}€</span>
+            <span class="car-price-unit">${price.unit}</span>`
               : `<span class="car-price-ask">${NO_PRICE[lang]||NO_PRICE.en}</span>`}
           </div>
           <button class="book-btn" type="button"
@@ -835,6 +729,7 @@ function renderCars(cat, calm) {
   `;
   }).join('') + `<div class="empty-state" id="empty-cat"${shown ? ' hidden' : ''}>${(T[lang]||T.en).emptyCat}</div>`;
 
+  if (window.TripPrice) { Asked.draw(); TripPrice.fit(); }
   setTimeout(() => {
     grid.querySelectorAll('.fade-up').forEach(el => el.classList.add('vis'));
     initAutoCycle();
@@ -983,6 +878,7 @@ document.getElementById('tabs').addEventListener('click', e => {
     Glide(grid, () => apply(btn.dataset.view));
     /* The rows are another width now: back to the photo that was in front. */
     grid.querySelectorAll('.ph-row').forEach(row => { if (Photos.at(row)) Photos.go(row, Photos.at(row), false); });
+    if (window.TripPrice) TripPrice.fit();
   });
 })();
 
@@ -1149,6 +1045,7 @@ function showLang(code) {
   Site.shown();
   const activeTab = document.querySelector('.tab.on');
   renderCars(activeTab ? activeTab.dataset.cat : 'all');
+  if (window.TripWords) TripWords();
 }
 /* The parts of the page the owner fills in, in the language on show. */
 function ownWords() {
@@ -1163,6 +1060,7 @@ Site.changed = () => {
   if (now === lang) { ownWords(); return; }
   showLang(now);
   if (activeCar) { carLine(); calcSummary(); }
+  BookPop.words();
 };
 
 // Force Cloudinary delivery to a browser-friendly format (HEIC -> JPG/WebP).
@@ -1208,40 +1106,44 @@ window.addEventListener('pageshow', e => {
 </script>
 
 <!-- ── BOOKING MODAL ── -->
-<div class="modal-bg" id="modal-bg" onclick="closeBg(event)">
-  <div class="modal" id="modal">
-    <div class="modal-drag"></div>
-    <button class="modal-close-btn" onclick="closeModal()" aria-label="Close">✕</button>
-    <h2 class="modal-title" data-i18n="mTitle">Book Your Car</h2>
-    <div class="modal-sub" id="modal-sub"></div>
+<div class="modal-bg" id="modal-bg">
+  <div class="modal-dark" onclick="closeModal()"></div>
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" tabindex="-1">
+    <div class="modal-in" id="modal-in">
+      <div class="modal-drag"></div>
+      <h2 class="modal-title" id="modal-title" data-i18n="mTitle">Book Your Car</h2>
+      <div class="modal-sub" id="modal-sub"></div>
 
-    <div class="modal-grid">
-      <div class="mg-full">
-<span class="f-label" id="m-loc-label"></span>
+      <div class="modal-place">
+        <span class="f-label" id="m-loc-label"></span>
         <div class="loc-pick" id="m-loc-pick" role="radiogroup" aria-labelledby="m-loc-label"></div>
-        <div class="loc-err"></div>
+        <div class="loc-err" role="alert"></div>
         <input type="hidden" id="m-loc" value="" />
       </div>
-      <div class="mg-full" id="trip-dates"></div>
-    </div>
+      <div id="trip-dates"></div>
 
-    <div class="summary" id="summary" style="display:none">
-      <div class="sum-row"><span class="sum-lbl" data-i18n="sumDur">Duration</span><span class="sum-val" id="s-days">—</span></div>
-      <div class="sum-row"><span class="sum-lbl" data-i18n="sumRate">Rate</span><span class="sum-val" id="s-rate">—</span></div>
-      <div class="sum-div"></div>
-      <div class="sum-row sum-total"><span class="sum-lbl" data-i18n="sumTotal">Total</span><span class="sum-val" id="s-total">—</span></div>
-      <div class="sum-dep" id="s-dep"></div>
+      <div class="summary" id="summary">
+        <div class="sum-row"><span class="sum-lbl" data-i18n="sumDur">Duration</span><span class="sum-val" id="s-days">—</span></div>
+        <div class="sum-row"><span class="sum-lbl" data-i18n="sumRate">Rate</span><span class="sum-val" id="s-rate">—</span></div>
+        <div class="sum-dep" id="s-dep"></div>
+      </div>
+      <div class="modal-note" data-i18n="mNote">💳 No credit card · Cash deposit · Returned instantly on key handover</div>
     </div>
-
-    <button class="wa-book-btn" onclick="sendWA()">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
-      <span data-i18n="waSend">Send Request on WhatsApp</span>
-    </button>
-    <div class="modal-note" data-i18n="mNote">💳 No credit card · Cash deposit · Returned instantly on key handover</div>
+    <button class="modal-close-btn" onclick="closeModal()" aria-label="Close">✕</button>
+    <div class="modal-cal" id="modal-cal"></div>
+    <!-- Price and button never leave the screen. -->
+    <div class="modal-foot">
+      <div class="foot-price" aria-live="polite"><b id="s-total"></b><span id="s-for"></span></div>
+      <button class="wa-book-btn" onclick="sendWA()">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+        <span id="s-send">Send on WhatsApp</span>
+      </button>
+    </div>
   </div>
 </div>
 
-<script src="trip.js?v=5"></script>
+<script>Trip.mount();</script>
+<script src="book-pop.js?v=1"></script>
 <script>
 // ── BOOKING MODAL LOGIC ──
 let activeCar = null;
@@ -1255,49 +1157,35 @@ function openModal(id) {
   const mRd = document.getElementById('m-rd');
   // Default week only on a blank form: a pickup the customer chose keeps its empty return.
   if (!mPd.value && !mRd.value) { mPd.value = mPd.dataset.default || ''; mRd.value = mRd.dataset.default || ''; }
-  Trip.render();
-  document.getElementById('modal-bg').classList.add('open');
-  document.body.style.overflow = 'hidden';
+  Trip.setLeg('');
   calcSummary();
+  BookPop.open();
 }
 function carLine() {
   document.getElementById('modal-sub').textContent = `${activeCar.name} · ${activeCar.ppd > 0 ? (T[lang]||T.en).sumRateVal(activeCar.ppd) : (NO_PRICE[lang]||NO_PRICE.en)}`;
 }
-function closeModal() {
-  document.getElementById('modal-bg').classList.remove('open');
-  document.body.style.overflow = '';
-}
-function closeBg(e) { if (e.target === document.getElementById('modal-bg')) closeModal(); }
+function closeModal() { BookPop.close(); }
 
-function calcSummary() {
-  const pd = document.getElementById('m-pd').value;
-  const pt = document.getElementById('m-pt').value;
-  const rd = document.getElementById('m-rd').value;
-  const rt = document.getElementById('m-rt').value;
-  const box = document.getElementById('summary');
-  if (!pd || !rd || !activeCar) { box.style.display = 'none'; return; }
-  const days = Trip.days(pd, pt, rd, rt);
-  if (!days) { box.style.display = 'none'; return; }
-  const total = days * activeCar.ppd;
-  const t = T[lang] || T.en;
-  const priced = activeCar.ppd > 0;
-  document.getElementById('s-days').textContent  = t.sumDays(days);
-  document.getElementById('s-rate').textContent  = priced ? t.sumRateVal(activeCar.ppd) : (NO_PRICE[lang]||NO_PRICE.en);
-  document.getElementById('s-total').textContent = `${total}€`;
-  // No price: the total row would only say 0€, so it goes.
-  const totalRow = document.getElementById('s-total').parentElement;
-  totalRow.style.display = totalRow.previousElementSibling.style.display = priced ? '' : 'none';
-  document.getElementById('s-dep').innerHTML     = t.sumDepLine(activeCar.dep);
-  box.style.display = 'block';
+/* pd, rd: from the calendar while it is being pulled, else what stands in the form. */
+function calcSummary(pd, rd) {
+  if (!activeCar) return;
+  if (typeof pd !== 'string') { pd = document.getElementById('m-pd').value; rd = document.getElementById('m-rd').value; }
+  const t = T[lang] || T.en, priced = activeCar.ppd > 0;
+  const days = pd && rd ? Trip.count(pd, rd) : 0;
+  document.getElementById('s-days').textContent = days ? t.sumDays(days) : '—';
+  document.getElementById('s-rate').textContent = priced ? t.sumRateVal(activeCar.ppd) : (NO_PRICE[lang]||NO_PRICE.en);
+  document.getElementById('s-dep').innerHTML    = t.sumDepLine(activeCar.dep);
+  /* Without a return day it is the price of one day; without a price it says so, never 0€. */
+  BookPop.price(priced ? `${(days || 1) * activeCar.ppd}€` : (NO_PRICE[lang]||NO_PRICE.en), days ? t.sumDays(days) : priced ? t.perDay : '', priced);
 }
 
 ['m-pd','m-pt','m-rd','m-rt'].forEach(id =>
-  document.getElementById(id).addEventListener('change', calcSummary)
+  document.getElementById(id).addEventListener('change', () => calcSummary())
 );
 
 function sendWA() {
   if (!activeCar) return;
-  if (!Trip.check()) return;   // marks a missing place or date in red
+  if (!Trip.check()) { BookPop.missing(); return; }   // marks a missing place or date in red
   const t = T[lang] || T.en;
   const loc = document.getElementById('m-loc').value;
   const pd  = document.getElementById('m-pd').value;
@@ -1330,7 +1218,7 @@ function sendWA() {
     '',
     t.waPlease,
   ];
-  window.open(Site.wa(lines.join('\n')), '_blank');
+  Asked.open(Site.wa(lines.join('\n')), activeCar.id, { away: hidden => BookPop.close(hidden) });
 }
 
 // Default dates: tomorrow → +7 days
@@ -1354,8 +1242,6 @@ function sendWA() {
   });
 })();
 
-// ESC closes the modal
-document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
 </script>
 
 </body>

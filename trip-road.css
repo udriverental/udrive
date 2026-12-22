@@ -1,0 +1,109 @@
+/* The trip as a road (trip-road.js): "When do you come?", the calendar with the little car, the prices for the trip, and the
+   stamp on a car the client asked for. Colours come from each page (--or is a little different on a car's page). */
+
+/* ── The pill on the home page: in the empty space beside the types, so no car moves down. ── */
+.tabs-row { position: relative; }
+.trip-pill { height: 38px; padding: 0 12px; border-radius: 100px; border: 1px solid rgba(255,122,61,.6); background: rgba(7,7,15,.72); color: #fff; font: 600 12.5px 'DM Sans', sans-serif; white-space: nowrap; cursor: pointer; flex: none; transition: transform .16s cubic-bezier(.2,.8,.2,1); }
+.trip-pill[hidden] { display: none; }
+html[lang="ar"] .trip-pill { font-family: 'Cairo', sans-serif; }
+.trip-pill:active { transform: scale(.96); }
+.trip-pill:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.trip-pill.on { background: var(--or); border-color: var(--or); box-shadow: 0 4px 18px rgba(234,90,30,.32); }
+@media (max-width: 559px) { .trip-pill { position: absolute; z-index: 2; inset-inline-end: 0; bottom: 2px; } }
+@media (max-width: 389px) { .trip-pill { padding: 0 8px; font-size: 12px; } }
+@media (min-width: 560px) { .trip-pill { order: -1; font-size: 13px; padding: 0 15px; } }
+@media (min-width: 768px) { .trip-pill { min-width: 180px; } }      /* the types beside it stay where they are when the words change */
+@media (min-width: 560px) and (max-width: 767px) { .tab { padding-left: 13px; padding-right: 13px; } }
+
+/* ── The calendar ── */
+.rc { --rh: 36px; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.rc-mon { display: flex; gap: 4px; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; padding: 1px 14px 7px; }
+.rc-mon::-webkit-scrollbar { display: none; }
+.rc-mon button { flex: none; height: 34px; padding: 0 9px; border-radius: 100px; border: 1px solid var(--line); background: none; color: #b9b9d2; font: 500 12.5px 'DM Sans', sans-serif; white-space: nowrap; cursor: pointer; }
+html[lang="ar"] .rc-mon button { font-family: 'Cairo', sans-serif; }
+.rc-mon button:active { opacity: .6; }
+.rc-mon .on, .rc-mon .on:hover { background: #fff; border-color: #fff; color: #111; font-weight: 600; }
+.rc-wk { display: grid; grid-template-columns: repeat(7, 1fr); height: 18px; margin: 0 14px; text-align: center; font-size: 11px; line-height: 16px; color: var(--muted); }
+/* 46 px of room above the days, for the bubble over the car in the first week. */
+.rc-win { position: relative; overflow: hidden; margin-top: -46px; padding-top: 46px; pointer-events: none; }
+.rc-strip { position: relative; height: calc(var(--rh) * 6); }
+.rc-page { position: absolute; left: 14px; right: 14px; top: 0; height: 100%; pointer-events: auto; touch-action: pan-y; }
+.rc-days { position: relative; z-index: 2; display: grid; grid-template-columns: repeat(7, 1fr); grid-auto-rows: var(--rh); pointer-events: none; }
+.rc-days button { pointer-events: auto; padding: 0; border: 0; background: none; color: var(--txt); font: 500 14.5px 'DM Sans', sans-serif; border-radius: 9px; cursor: pointer; touch-action: pan-y; }
+.rc-days button:focus-visible, .rc-mon button:focus-visible { outline: 2px solid var(--or); outline-offset: -2px; }
+.rc-days .out { opacity: .42; }
+.rc-days button:disabled { opacity: .2; cursor: default; }
+.rc-days .today { box-shadow: inset 0 0 0 1px rgba(255,255,255,.22); }
+.rc-days .on, .rc-days .pick { opacity: 1; font-weight: 700; box-shadow: none; }
+.rc-days .on { color: #14141c; }
+.rc-days .pick { color: #fff; pointer-events: none; }
+@media (hover: hover) { .rc-days button:not(:disabled):not(.on):not(.pick):hover { background: rgba(255,255,255,.08); } }
+.rc-road { position: absolute; z-index: 1; left: 0; right: 0; height: 29px; background: #f6f4ee; clip-path: inset(0 100% 0 0); }
+.rc-road i { position: absolute; top: 13.5px; width: 9px; height: 2px; background: #111; }
+.rc-dot, .rc-car { position: absolute; left: 0; top: 0; width: 56px; height: 46px; margin: -23px 0 0 -28px; display: grid; place-items: center; touch-action: none; cursor: grab; }
+.rc-dot { z-index: 1; }
+.rc-dot::before { content: ''; width: 34px; height: 34px; border-radius: 50%; background: var(--or); }
+.rc-dot.held { z-index: 3; cursor: grabbing; }
+.rc-car { z-index: 4; }
+.rc-car.held { cursor: grabbing; }
+.rc-car span { position: relative; display: grid; place-items: center; transition: transform .15s ease; }
+.rc-car.held span { transform: scale(1.22); }
+.rc-car svg { width: 28px; height: 47px; margin: -10px 0; transform: rotate(90deg); filter: drop-shadow(0 3px 5px rgba(0,0,0,.45)); }
+[dir="rtl"] .rc-car svg { transform: rotate(-90deg); }
+.rc-car b { position: absolute; width: 21px; height: 21px; border-radius: 50%; background: #fff; color: #111; font: 700 11.5px/21px 'DM Sans', sans-serif; text-align: center; }
+.rc-bub { position: absolute; left: 0; top: 0; z-index: 5; pointer-events: none; opacity: 0; }
+.rc-bub.on { opacity: 1; }
+.rc-bub b { display: block; padding: 5px 10px; border-radius: 9px; background: #fff; color: #111; font: 700 13px/1.25 'DM Sans', sans-serif; white-space: nowrap; box-shadow: 0 6px 18px rgba(0,0,0,.45); }
+html[lang="ar"] .rc-bub b { font-family: 'Cairo', sans-serif; line-height: 1.4; }
+
+/* ── The calendar over the page ── */
+.ts { position: fixed; z-index: 550; left: 0; right: 0; bottom: 0; max-width: 480px; margin: 0 auto; padding: 8px 0 calc(6px + env(safe-area-inset-bottom, 0px)); display: none; outline: none; touch-action: none; background: linear-gradient(180deg, var(--raised), var(--card)); border-top: 1px solid var(--line); border-radius: 18px 18px 0 0; box-shadow: 0 -20px 60px rgba(0,0,0,.6), 0 160px 0 0 var(--card); }
+.ts.on { display: block; }
+.ts-grab { width: 38px; height: 4px; border-radius: 100px; background: var(--dim); margin: 0 auto 3px; }
+.ts-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; height: 38px; padding: 0 18px; font-size: 14.5px; color: #b9b9d2; }
+.ts-top span { min-width: 0; overflow: hidden; white-space: nowrap; }
+.ts-top.set { font-size: 16.5px; font-weight: 700; color: var(--txt); }
+.ts-top.snug { font-size: 13px; letter-spacing: -.01em; }
+.ts-done { flex: none; height: 34px; padding: 0 14px; border: 0; border-radius: 100px; background: var(--or); color: #fff; font: 600 13.5px 'DM Sans', sans-serif; cursor: pointer; visibility: hidden; }
+html[lang="ar"] .ts-done { font-family: 'Cairo', sans-serif; }
+.set .ts-done { visibility: visible; }
+.ts-done:active { transform: scale(.96); }
+.ts-done:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.ts.wide { position: absolute; right: auto; bottom: auto; width: 400px; margin: 0; padding: 10px 0; touch-action: auto; border: 1px solid rgba(255,255,255,.1); border-radius: 18px; box-shadow: 0 24px 64px rgba(0,0,0,.65); }
+.ts.wide .ts-grab { display: none; }
+
+/* ── Prices whose digits roll ── */
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.roll { display: inline-flex; direction: ltr; }
+.roll span { display: block; height: 1em; line-height: 1; overflow: hidden; text-align: center; }
+.roll span + span, .roll em { margin-left: -.02em; }
+.roll em { font-style: normal; line-height: 1; }
+.roll i { display: block; font-style: normal; }
+.roll i b { display: block; height: 1.5em; font-weight: inherit; }      /* STEP in trip-road.js */
+.car-price-block[data-ppd] { flex-wrap: nowrap; min-width: 0; }
+.car-price-block[data-ppd] .car-price-unit { white-space: nowrap; }
+.cars-grid.cols-2 .car-price-block[data-ppd] { gap: 5px; }
+.cars-grid.cols-2 .snug .car-price-num { font-size: 1.2rem; }
+.cars-grid.cols-2 .snug .car-price-unit { font-size: 9px; letter-spacing: -.01em; }
+.cars-grid.cols-2 .snug { min-height: 1.55rem; }
+
+/* ── The stamp, and the way back to the message ── */
+.asked { position: absolute; top: 9px; right: 8px; z-index: 7; padding: 4px 9px; border-radius: 7px; border: 2px solid #4ade80; background: rgba(7,18,12,.8); color: #4ade80; font: 700 13px/1.15 'DM Sans', sans-serif; white-space: nowrap; transform: rotate(8deg); pointer-events: none; }
+html[lang="ar"] .asked { font-family: 'Cairo', sans-serif; padding: 2px 8px; line-height: 1.4; font-size: 12px; }
+.title-row .asked { position: static; align-self: center; }
+.asked-note { position: fixed; z-index: 700; left: 12px; right: 12px; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); max-width: 440px; margin: 0 auto; display: flex; align-items: center; gap: 8px; padding: 8px 6px 8px 15px; border-radius: 13px; border: 1px solid rgba(255,255,255,.12); background: #191927; color: var(--txt); box-shadow: 0 14px 40px rgba(0,0,0,.55); font-size: 13.5px; font-weight: 500; line-height: 1.3; touch-action: none; }
+[dir="rtl"] .asked-note { padding: 8px 15px 8px 6px; }
+.asked-note span { flex: 1; min-width: 0; }
+.asked-note a { flex: none; display: flex; align-items: center; height: 40px; padding: 0 14px; border-radius: 9px; background: var(--wa); color: #fff; font-weight: 600; font-size: 13px; text-decoration: none; }
+.asked-note a:active { transform: scale(.97); }
+.asked-x { flex: none; width: 36px; height: 40px; border: 0; background: none; color: var(--muted); font-size: 14px; cursor: pointer; }
+.asked-note :focus-visible { outline: 2px solid #fff; outline-offset: 2px; border-radius: 9px; }
+
+/* Only where there is a mouse: a finger leaves its "hover" behind. */
+@media (hover: hover) {
+  .trip-pill:not(.on):hover { border-color: #fff; }
+  .rc-mon button:hover { border-color: rgba(255,255,255,.3); }
+  .ts-done:hover { background: var(--or-d); }
+  .asked-note a:hover { background: #1ea851; }
+  .asked-x:hover { color: var(--txt); }
+}

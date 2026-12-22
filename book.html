@@ -38,7 +38,7 @@
 <script src="app-cars.js?v=9"></script>
 <script>Site.start();</script>
 <script src="motion.js?v=1"></script>
-<script src="trip.js?v=5"></script>
+<script src="trip.js?v=6"></script>
 <script src="visit.js?v=1" defer></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -950,9 +950,11 @@ function syncAskLinks() {
 /* ─── THE SAME TRIP ON EVERY PAGE ───
    What is chosen here is kept where the home page and a car's page keep it
    (trip.js), so a car opened from this list has these dates and airport. */
-function rememberTrip() {
+function rememberTrip(chosen) {
   if (!rangeValid()) return;
-  Trip.remember({ 'm-loc': val('b-loc'), 'm-pd': val('b-pd'), 'm-pt': val('b-pt') || '00:00', 'm-rd': val('b-rd'), 'm-rt': val('b-rt') || '00:00' });
+  /* Days they set here, or came with, are their trip: the home page then shows its price on every car. The days this page fills in by itself are not. */
+  const was = Trip.saved() || {}, own = chosen === true || (was.own && was['m-pd'] === val('b-pd') && was['m-rd'] === val('b-rd'));
+  Trip.remember({ ...(own ? { own: 1 } : {}), 'm-loc': val('b-loc'), 'm-pd': val('b-pd'), 'm-pt': val('b-pt') || '00:00', 'm-rd': val('b-rd'), 'm-rt': val('b-rt') || '00:00' });
 }
 // An address that carries dates follows a change, so a reload or the back button keeps it.
 function syncAddress() {
@@ -973,7 +975,7 @@ window.addEventListener('pageshow', e => {
 
 // ─── INPUTS ───
 ['b-pd', 'b-pt', 'b-rd', 'b-rt'].forEach(id =>
-  document.getElementById(id).addEventListener('change', () => { render(); syncAskLinks(); rememberTrip(); syncAddress(); })
+  document.getElementById(id).addEventListener('change', () => { render(); syncAskLinks(); rememberTrip(true); syncAddress(); })
 );
 locSel.addEventListener('change', () => { mine = locSel.value; rememberTrip(); syncAddress(); });
 
@@ -1029,7 +1031,7 @@ startTrip();
   if (!rangeValid()) startTrip();               // inverted or nonsense → start over
   /* Worth prefilling: the airport is the one field that blocks Reserve. */
   if (linkPlace()) setPlace(linkPlace());
-  if (q.get('from') || q.get('to')) rememberTrip();
+  if (q.get('from') || q.get('to')) rememberTrip(true);
 })();
 
 // ─── I18N ───

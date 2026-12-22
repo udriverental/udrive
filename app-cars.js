@@ -26,42 +26,57 @@ window.PHOTO_BIG = 1600;    // the big photo on a car's page (always `best`)
 window.PHOTO_FULL = 2400;   // full screen (always `best`); c_limit never enlarges
 window.APP_FEED = 'https://fleet-manager2-0.vercel.app/api/public-availability?account=udrive';
 window.APP_FEED_DATA = null;   // the last download as it came (book.html reads the busy dates from it)
-window.loadAppCars = async function (toDeliveryUrl) {
+/* The list as it came, kept for this visit: the next page opens with it at once
+   and the fresh one takes over when it is in. Ten minutes at most, and never for
+   the free dates (book.html asks for those itself). */
+const FEED_KEPT = 'udriveFeed', FEED_MINUTES = 10;
+window.savedAppCars = function (toDeliveryUrl) {
+  try {
+    const kept = JSON.parse(sessionStorage.getItem(FEED_KEPT) || 'null');
+    return kept && Date.now() - kept.at < FEED_MINUTES * 60000 ? carsFromFeed(kept.feed, toDeliveryUrl) : null;
+  } catch (e) { return null; }
+};
+function carsFromFeed(feed, toDeliveryUrl) {
   const fix = typeof toDeliveryUrl === 'function' ? toDeliveryUrl : (u => u);
+  const rows = (feed && Array.isArray(feed.cars) ? feed.cars : []).filter(r => r && r.car && r.car.name);
+  const cars = rows.map((r, i) => {
+    const c = r.car;
+    return {
+      id:       String(c.id || r.rid),
+      name:     c.name || '',
+      year:     c.year || '',
+      variant:  c.variant || '',
+      cat:      c.cat || 'economy',
+      tx:       c.tx || 'Automatic',
+      fuel:     c.fuel || 'Diesel',
+      seats:    c.seats || 5,
+      ppd:      Number(c.ppd) || 0,
+      dep:      c.dep == null ? 300 : Number(c.dep) || 0,
+      imgs:     Array.isArray(c.imgs) ? c.imgs.map(fix) : [],
+      features: Array.isArray(c.features) ? c.features : [],
+      desc:     c.desc || '',
+      descAr:   c.descAr || '',
+      descSq:   c.descSq || '',
+      linkOnly: c.main === false,   // reachable by its own link, left off the main list
+      _order:   typeof c.order === 'number' ? c.order : 1e9 + i,
+    };
+  }).filter(c => c.imgs.length);          // the pages draw imgs[0] on every card
+  cars.sort((a, b) => a._order - b._order);
+  cars.forEach(c => { delete c._order; });
+  return cars.length ? cars.map(c => (window.fillFromHardcoded ? window.fillFromHardcoded(c) : c)) : null;
+}
+window.loadAppCars = async function (toDeliveryUrl) {
   const ctl = typeof AbortController === 'function' ? new AbortController() : null;
   const timer = ctl ? setTimeout(() => ctl.abort(), 60000) : null;   // a slow list still counts: watchAppCars decides when to offer Try again
   try {
     const res = await fetch(window.APP_FEED, ctl ? { signal: ctl.signal } : undefined);
     if (!res.ok) return null;
     const feed = await res.json();
-    const rows = (feed && Array.isArray(feed.cars) ? feed.cars : []).filter(r => r && r.car && r.car.name);
-    if (!rows.length) return null;
+    const cars = carsFromFeed(feed, toDeliveryUrl);
+    if (!cars) return null;
     window.APP_FEED_DATA = feed;
-    const cars = rows.map((r, i) => {
-      const c = r.car;
-      return {
-        id:       String(c.id || r.rid),
-        name:     c.name || '',
-        year:     c.year || '',
-        variant:  c.variant || '',
-        cat:      c.cat || 'economy',
-        tx:       c.tx || 'Automatic',
-        fuel:     c.fuel || 'Diesel',
-        seats:    c.seats || 5,
-        ppd:      Number(c.ppd) || 0,
-        dep:      c.dep == null ? 300 : Number(c.dep) || 0,
-        imgs:     Array.isArray(c.imgs) ? c.imgs.map(fix) : [],
-        features: Array.isArray(c.features) ? c.features : [],
-        desc:     c.desc || '',
-        descAr:   c.descAr || '',
-        descSq:   c.descSq || '',
-        linkOnly: c.main === false,   // reachable by its own link, left off the main list
-        _order:   typeof c.order === 'number' ? c.order : 1e9 + i,
-      };
-    }).filter(c => c.imgs.length);          // the pages draw imgs[0] on every card
-    cars.sort((a, b) => a._order - b._order);
-    cars.forEach(c => { delete c._order; });
-    return cars.length ? cars.map(c => (window.fillFromHardcoded ? window.fillFromHardcoded(c) : c)) : null;
+    try { sessionStorage.setItem(FEED_KEPT, JSON.stringify({ at: Date.now(), feed })); } catch (e) { /* private mode */ }
+    return cars;
   } catch (e) {
     return null;
   } finally {

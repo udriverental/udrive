@@ -30,7 +30,8 @@
   <link rel="icon" type="image/png" href="brand_assets/udrive-icon.png" />
   <link rel="apple-touch-icon" href="brand_assets/udrive-icon.png" />
   <script src="cars-data.js"></script>
-<script src="app-cars.js?v=6"></script>
+<script src="app-cars.js?v=7"></script>
+<script src="motion.js?v=1"></script>
 <script src="trip.js?v=4"></script>
 <script src="visit.js?v=1" defer></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -412,6 +413,7 @@
     /* Solid so the category stays readable on any photo. */
     .cat-economy, .cat-suv, .cat-luxury, .cat-van { background: rgba(7,7,15,0.78); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
   </style>
+<link rel="stylesheet" href="motion.css?v=1" />
 </head>
 <body>
 
@@ -485,8 +487,9 @@
 <!-- ── AVAILABLE CARS ── -->
 <section class="fleet-wrap">
   <div class="cars-grid" id="cars-grid">
-    <div class="empty-state" data-i18n="loading">Checking availability…</div>
+    <div class="u-wait" role="status"><span class="u-drive" aria-hidden="true"></span><span class="u-words" data-i18n="loading">Checking availability…</span></div>
   </div>
+  <script>Drive.start(document.getElementById('cars-grid'));</script>
 
   <div class="ask-card fade-up vis" style="margin-top:34px">
     <h3 class="ask-title" data-i18n="askTitle">Don't see the car you want?</h3>
@@ -757,7 +760,8 @@ function render() {
     /* The WhatsApp button sits in the box right under this one. */
     grid.innerHTML = listState === 'failed'
       ? `<div class="empty-state" role="alert">${t.loadFail}<br><button type="button" class="try-again" onclick="retryCars()">${t.tryAgain}</button></div>`
-      : `<div class="empty-state" role="status">${t.loading}</div>`;
+      : Drive.html(t.loading);
+    Drive.start(grid);
     return;
   }
   if (!list.length) {
@@ -766,11 +770,12 @@ function render() {
   }
 
   const days = rangeValid() ? rentalDays() : null;
+  Drive.leave(grid);
   grid.innerHTML = list.map(({ c, status }, i) => {
     const slug = window.carSlug ? window.carSlug(c, CARS) : c.id;
     const total = days ? days * c.ppd : null;
     return `
-    <a class="car-card fade-up" href="car.html?car=${encodeURIComponent(slug)}${PICKED ? '&focus=1' : ''}" style="transition-delay:${(i % 6) * 0.055}s">
+    <a class="car-card fade-up" data-carid="${c.id}" href="car.html?car=${encodeURIComponent(slug)}${PICKED ? '&focus=1' : ''}" style="transition-delay:${(i % 6) * 0.055}s">
       <div class="car-img-wrap">
         <img class="car-img" src="${c.imgs[0]}" alt="${c.name}" loading="lazy"
           onerror="this.src='https://placehold.co/400x300/111120/3a3a58?text=${encodeURIComponent(c.name)}'" />

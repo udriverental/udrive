@@ -1,0 +1,64 @@
+/* What moves on the home page (home-motion.js). */
+
+/* The coast behind the title: a picture first, the clip once the cars are in. */
+.top-clip { position: absolute; z-index: 0; left: 0; right: 0; top: 0; height: 430px; overflow: hidden; pointer-events: none; background: url('brand_assets/coast.webp') 50% 0 / cover no-repeat; }
+.top-clip video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; opacity: 0; transition: opacity .6s ease; }
+.top-clip video.on { opacity: 1; }
+.top-clip::after { content: ''; position: absolute; inset: 0; z-index: 1; background: linear-gradient(rgba(7,7,15,.62), rgba(7,7,15,.34) 38%, rgba(7,7,15,.5) 66%, #07070f 98%); }
+@media (min-width: 700px) { .top-clip { height: 500px; background-image: url('brand_assets/coast-wide.webp'); background-position: 50% 40%; } .top-clip video { object-position: 50% 40%; } }
+.fleet-wrap { position: relative; z-index: 1; }
+.sec-head > * { animation: head-in .8s cubic-bezier(.16,1,.3,1) backwards; }
+.sec-head .sec-eye { animation-delay: .06s; } .sec-head .sec-title { animation: none; } .sec-head .promise { animation-delay: .5s; }
+.sec-title span { display: inline-block; animation: head-in .9s cubic-bezier(.16,1,.3,1) backwards; }
+.sec-title span:nth-child(1) { animation-delay: .1s; } .sec-title span:nth-child(2) { animation-delay: .19s; } .sec-title span:nth-child(3) { animation-delay: .28s; } .sec-title span:nth-child(4) { animation-delay: .37s; }
+@keyframes head-in { from { opacity: 0; transform: translateY(26px); } }
+.sec-head .phone-tagline { color: #e6e6f2; }
+.sec-head .sec-eye { color: #ffb38a; }
+.sec-head .phone-tagline, .sec-head .sec-eye, .sec-head .sec-title { text-shadow: 0 1px 3px rgba(0,0,0,.55), 0 2px 18px rgba(0,0,0,.6); }
+.sec-head .promise { background: rgba(7,18,12,.74); }
+.sec-head .promise:hover { background: rgba(10,30,19,.86); }
+
+/* Cars glide to their place. */
+.cars-grid, .tabs { position: relative; }
+.car-card[hidden] { display: none; }
+.car-card.is-going { position: absolute; z-index: -1; pointer-events: none; transition: none; }
+.tab { position: relative; z-index: 1; }
+.tab:not(.on) { background: rgba(7,7,15,.62); color: #b9b9d2; }
+.tab:not(.on):hover { color: #fff; }
+.tab:focus-visible, .view-toggle button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.tabs.is-gliding .tab.on { background: transparent; border-color: transparent; box-shadow: none; }
+.tab-pill { position: absolute; left: 0; top: 0; z-index: 0; pointer-events: none; }
+.tab-pill > * { position: absolute; left: 0; top: 0; height: calc(var(--cap) * 2); background: var(--or); }
+.tab-pill i { width: var(--cap); } .tab-pill i:first-child { border-radius: var(--cap) 0 0 var(--cap); } .tab-pill i:last-child { border-radius: 0 var(--cap) var(--cap) 0; }
+.tab-pill b { width: 100px; transform-origin: 0 0; }
+
+/* The road down the page: --u is 1px on a phone 390 wide. */
+.road { --u: calc(min(100vw, 440px) / 390); max-width: 1140px; margin: 0 auto; padding: 24px 0 90px; overflow: hidden; }
+.road .sec-title { text-align: center; padding: 0 20px; }
+.road-map { position: relative; height: calc(var(--u) * 1440); margin-top: 26px; }
+.r-dark svg, .r-lit svg { position: absolute; left: 50%; top: 0; width: calc(var(--u) * 390); height: calc(var(--u) * 1440); margin-left: calc(var(--u) * -195); }
+.r-dark, .r-lit, .r-lit > div { position: absolute; inset: 0; }
+.r-lit { overflow: hidden; will-change: transform; } .r-lit > div { will-change: transform; }
+.r-car { position: absolute; left: 0; top: 0; width: calc(var(--u) * 36); height: calc(var(--u) * 60); margin: calc(var(--u) * -30) 0 0 calc(var(--u) * -18); will-change: transform; }
+.r-stop { position: absolute; top: calc(var(--u) * var(--y)); width: calc(var(--u) * 186); opacity: .2; transform: translateY(22px); transition: opacity .5s ease, transform .6s cubic-bezier(.16,1,.3,1); scroll-margin-top: 42vh; }
+.r-stop.on { opacity: 1; transform: none; }
+.r-stop.is-left { right: calc(50% + var(--u) * -30); } .r-stop.is-right { left: calc(50% + var(--u) * -13); }
+.r-stop svg { display: block; width: 62px; height: 62px; margin-bottom: 10px; }
+.r-stop h3 { font-size: 25px; font-weight: 600; line-height: 1.12; }
+.r-stop p { margin-top: 7px; color: #a5a5c4; font-size: 14.5px; line-height: 1.5; }
+.r-stop svg > g { transition: transform .8s cubic-bezier(.16,1,.3,1) .15s, opacity .4s ease .15s; }
+.r-stop:not(.on) .r-plane { transform: translate(-26px, -26px); opacity: 0; } .r-stop:not(.on) .r-sign { transform: translateY(16px); } .r-stop:not(.on) .r-hill { transform: translateY(12px); } .r-stop:not(.on) .r-cash { transform: translateX(-24px); opacity: 0; }
+.road-end { display: flex; justify-content: center; margin-top: 12px; }
+.road-end .book-btn { min-height: 48px; padding: 12px 30px; font-size: 15px; border-radius: 12px; }
+.book-btn:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+@media (min-width: 760px) {
+  .r-stop { width: 300px; }
+  .r-stop.is-left { right: calc(50% + var(--u) * 6); } .r-stop.is-right { left: calc(50% + var(--u) * 6); }
+  .r-stop h3 { font-size: 30px; } .r-stop p { font-size: 16px; }
+}
+html[lang="ar"] .r-stop { direction: rtl; text-align: right; }
+html[lang="ar"] .r-stop h3 { font-size: 21px; line-height: 1.35; }
+@media (prefers-reduced-motion: reduce) {
+  .sec-head > *, .sec-title span { animation: none; }
+  .r-stop, .r-stop svg > g { transition: none; }
+}

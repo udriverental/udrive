@@ -1,0 +1,32 @@
+/* What moves on every page (motion.js). */
+
+/* The logo that drives while the cars load. */
+.u-wait { grid-column: 1 / -1; min-height: 62vh; display: flex; flex-direction: column; align-items: center; padding: 26px 20px 60px; color: var(--muted); font-size: 15px; text-align: center; }
+.u-drive { display: block; width: 164px; height: 167px; }
+.u-drive svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.u-words { margin-top: 20px; opacity: 0; animation: u-words .4s ease 3s forwards; }
+@keyframes u-words { to { opacity: 1; } }
+
+/* Photos that move with the finger. */
+.ph-row { position: absolute; inset: 0; display: flex; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; outline: none; }
+.ph-row::-webkit-scrollbar { display: none; }
+/* What lies over the photos lets the finger through to them. */
+.car-img-shade, .gal-shade, .car-img-wrap .cat-badge, .slide-dots, .gal-counter { pointer-events: none; }
+.ph { position: relative; flex: 0 0 100%; height: 100%; overflow: hidden; scroll-snap-align: start; scroll-snap-stop: always; background: center / cover no-repeat; }
+
+@media (hover: none) { .slide-btn, .gal-prev, .gal-next { pointer-events: none; } }
+/* A finger leaves its "hover" behind on the card: no lift, zoom or tint after coming back. */
+@media (hover: none) { .car-card:hover { transform: none; box-shadow: none; } .car-card:hover .car-img { transform: none; } .car-card:hover .car-img-wrap::after { opacity: 0; } }
+
+/* The photo of the car you tap grows into the car's page. */
+@view-transition { navigation: auto; }
+.is-opening, .gal-main { view-transition-name: car-photo; }
+.nav { view-transition-name: site-nav; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .26s; }
+::view-transition-group(car-photo) { animation-duration: .5s; animation-timing-function: cubic-bezier(.16, 1, .3, 1); }
+::view-transition-image-pair(car-photo) { overflow: hidden; }
+::view-transition-old(car-photo), ::view-transition-new(car-photo) { width: 100%; height: 100%; object-fit: cover; animation-duration: .28s; }
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+  .u-words { animation: none; opacity: 1; }
+}

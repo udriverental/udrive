@@ -31,7 +31,8 @@
   <link rel="apple-touch-icon" href="brand_assets/udrive-icon.png" />
   <!-- styling library removed: nothing on this page used it -->
   <script src="cars-data.js"></script>
-<script src="app-cars.js?v=6"></script>
+<script src="app-cars.js?v=7"></script>
+<script src="motion.js?v=1"></script>
 <script src="visit.js?v=1" defer></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -221,73 +222,6 @@
       backdrop-filter: blur(16px);
     }
     /* ════════════════════════════
-       TRUST BAR
-    ════════════════════════════ */
-    .trust-bar {
-      background: var(--surface);
-      border-top: 1px solid var(--line);
-      border-bottom: 1px solid var(--line);
-      padding: 26px 20px;
-    }
-    .trust-inner {
-      max-width: 1140px; margin: 0 auto;
-      display: grid; grid-template-columns: 1fr 1fr; gap: 18px;
-    }
-    @media(min-width:768px){ .trust-inner { grid-template-columns: repeat(4,1fr); } }
-
-    .trust-item { display: flex; align-items: center; gap: 12px; }
-    .trust-ico {
-      width: 42px; height: 42px; flex-shrink: 0;
-      background: rgba(234,90,30,0.09);
-      border: 1px solid rgba(234,90,30,0.16);
-      border-radius: 11px;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 19px;
-    }
-    .trust-main { font-size: 13px; font-weight: 600; color: var(--txt); line-height: 1.3; }
-    .trust-sub { font-size: 11px; color: var(--muted); margin-top: 2px; line-height: 1.4; }
-
-    /* ════════════════════════════
-       DEPOSIT HIGHLIGHT
-    ════════════════════════════ */
-    .deposit-wrap {
-      max-width: 1140px; margin: 64px auto 0; padding: 0 20px;
-    }
-    .deposit-box {
-      border-radius: 20px; padding: 30px 28px;
-      background: linear-gradient(135deg, rgba(234,90,30,0.08) 0%, rgba(212,168,67,0.05) 100%);
-      border: 1px solid rgba(234,90,30,0.22);
-      box-shadow: inset 0 1px 0 rgba(255,255,255,0.06), 0 12px 36px rgba(0,0,0,0.35);
-      display: flex; flex-direction: column; gap: 20px;
-    }
-    @media(min-width:700px){
-      .deposit-box { flex-direction: row; align-items: center; gap: 28px; }
-    }
-    .deposit-emoji { font-size: 3rem; flex-shrink: 0; line-height: 1; }
-    .deposit-title {
-      font-size: clamp(1.3rem,3vw,1.75rem); font-weight: 600;
-      color: var(--gold-l); margin-bottom: 8px;
-    }
-    .deposit-body { font-size: 13.5px; color: var(--muted); line-height: 1.75; }
-    .deposit-body strong { color: var(--txt); font-weight: 500; }
-
-    .deposit-chips {
-      display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px;
-    }
-    .chip {
-      padding: 5px 12px; border-radius: 100px;
-      font-size: 11.5px; font-weight: 600;
-      background: rgba(34,197,94,0.08);
-      border: 1px solid rgba(34,197,94,0.18);
-      color: #4ade80;
-    }
-    .chip-or {
-      background: rgba(234,90,30,0.08);
-      border-color: rgba(234,90,30,0.2);
-      color: var(--or-l);
-    }
-
-    /* ════════════════════════════
        FLEET SECTION
     ════════════════════════════ */
     .fleet-wrap {
@@ -314,7 +248,6 @@
     .promise:hover { background: rgba(34,197,94,0.14); border-color: rgba(34,197,94,0.36); }
     .promise:focus-visible { outline: 2px solid #4ade80; outline-offset: 3px; }
     .promise:active { transform: scale(0.97); }
-    #deposit { scroll-margin-top: 96px; }
 
     /* Filter tabs */
     .tabs-row { display: flex; align-items: center; gap: 10px; margin-bottom: 30px; }
@@ -693,6 +626,8 @@
     .cat-economy, .cat-suv, .cat-luxury, .cat-van { background: rgba(7,7,15,0.78); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
   </style>
 <link rel="stylesheet" href="trip.css?v=3" />
+<link rel="stylesheet" href="motion.css?v=1" />
+<link rel="stylesheet" href="home-motion.css?v=1" />
 </head>
 <body>
 
@@ -719,11 +654,12 @@
 </nav>
 
 <!-- ── FLEET ── -->
+<div class="top-clip" aria-hidden="true"></div>
 <section class="fleet-wrap" id="fleet">
-  <div class="sec-head fade-up">
+  <div class="sec-head">
     <p class="phone-tagline" data-i18n="navTagline">🇦🇱 Albania &amp; Kosovo · Airport pickup · No credit card 🇽🇰</p>
     <span class="sec-eye" data-i18n="fleetEye">Our Fleet</span>
-    <h1 class="sec-title" data-i18n="fleetTitle">Choose Your Perfect Ride</h1>
+    <h1 class="sec-title" data-i18n="fleetTitle"><span>Choose</span> <span>Your</span> <span>Perfect</span> <span>Ride</span></h1>
     <a class="promise" href="#deposit"><span aria-hidden="true">💵</span><span data-i18n="promise">Deposit back in cash when you return the car</span></a>
   </div>
 
@@ -754,62 +690,34 @@
   </div>
 
   <div class="cars-grid" id="cars-grid">
-    <div class="empty-state" style="grid-column:1/-1" data-i18n="loading">Loading cars…</div>
+    <div class="u-wait" role="status"><span class="u-drive" aria-hidden="true"></span><span class="u-words" data-i18n="loading">Loading cars…</span></div>
   </div>
+  <script>Drive.start(document.getElementById('cars-grid'));</script>
 </section>
 
-<!-- ── TRUST BAR ── -->
-<div class="trust-bar">
-  <div class="trust-inner">
-    <div class="trust-item">
-      <div class="trust-ico">✅</div>
-      <div>
-        <div class="trust-main" data-i18n="trust1h">No Hidden Fees</div>
-        <div class="trust-sub" data-i18n="trust1s">What you see is what you pay</div>
-      </div>
+<!-- ── HOW IT WORKS: the road (home-motion.js draws it and drives the car) ── -->
+<section class="road" aria-labelledby="road-title">
+  <h2 class="sec-title" id="road-title" data-i18n="roadTitle">How it works</h2>
+  <div class="road-map">
+    <div class="r-stop is-left" style="--y:160" data-y="154">
+      <svg viewBox="0 0 62 62" aria-hidden="true"><g class="r-plane" fill="none" stroke="#eeeef5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M8 34L22 30L12 14L18 12L34 26L48 21C53 19.5 57 21 57 23.5C57 26 54 28 50 29.5L20 40C15 42 11 40 8 34Z"/></g><path d="M8 54H54" fill="none" stroke="#ea5a1e" stroke-width="3" stroke-linecap="round"/></svg>
+      <h3 data-i18n="road1h">You land</h3><p data-i18n="road1s">Tirana or Pristina, day or night.</p>
     </div>
-    <div class="trust-item">
-      <div class="trust-ico">📞</div>
-      <div>
-        <div class="trust-main" data-i18n="trust2h">24/7 Support</div>
-        <div class="trust-sub" data-i18n="trust2s">Always on WhatsApp</div>
-      </div>
+    <div class="r-stop is-right" style="--y:416" data-y="410">
+      <svg viewBox="0 0 62 62" aria-hidden="true"><g class="r-sign"><rect x="8" y="8" width="46" height="28" rx="4" fill="#ea5a1e"/><path d="M16 18H46M16 26H36" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M31 36V56" fill="none" stroke="#eeeef5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g></svg>
+      <h3 data-i18n="road2h">We wait at arrivals</h3><p data-i18n="road2s">Your car is there when you come out.</p>
     </div>
-    <div class="trust-item">
-      <div class="trust-ico">💎</div>
-      <div>
-        <div class="trust-main" data-i18n="trust3h">Albanian Hospitality</div>
-        <div class="trust-sub" data-i18n="trust3s">Genuine care, every rental</div>
-      </div>
+    <div class="r-stop is-left" style="--y:732" data-y="726">
+      <svg viewBox="0 0 62 62" aria-hidden="true"><g class="r-hill" fill="none" stroke="#eeeef5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 50L22 20L32 36L40 25L57 50Z"/><path d="M17 29L22 33L26 28"/></g><circle cx="47" cy="13" r="5" fill="#f0c96a"/></svg>
+      <h3 data-i18n="road3h">You drive</h3><p data-i18n="road3s">No credit card and no hidden fees. We are on WhatsApp 24/7.</p>
     </div>
-    <div class="trust-item">
-      <div class="trust-ico">💵</div>
-      <div>
-        <div class="trust-main" data-i18n="trust4h">Instant Cash Deposit Return</div>
-        <div class="trust-sub" data-i18n="trust4s">On the spot, no waiting</div>
-      </div>
+    <div class="r-stop is-right" id="deposit" style="--y:1000" data-y="994">
+      <svg viewBox="0 0 62 62" aria-hidden="true"><g class="r-cash"><rect x="5" y="17" width="52" height="29" rx="4" fill="#1f8a4c"/><circle cx="31" cy="31.5" r="7.5" fill="none" stroke="#d6f5e3" stroke-width="2.5"/><path d="M12 24H15M47 39H50" stroke="#d6f5e3" stroke-width="2.5" stroke-linecap="round"/></g></svg>
+      <h3 data-i18n="road4h">Your deposit comes back</h3><p data-i18n="road4s">In cash when you return the car, right there at the airport. You don't wait weeks for a bank to release it.</p>
     </div>
   </div>
-</div>
-
-<!-- ── DEPOSIT POLICY ── -->
-<div class="deposit-wrap fade-up" id="deposit">
-  <div class="deposit-box">
-    <div class="deposit-emoji">🔑</div>
-    <div>
-      <h3 class="deposit-title" data-i18n="depTitle">Deposit returned the moment you hand back the keys</h3>
-      <p class="deposit-body" data-i18n="depBody">
-        Your deposit comes back <strong>in cash</strong> when you return the car, <strong>right there at the airport</strong>. You don't wait weeks for a bank to release it.
-      </p>
-      <div class="deposit-chips">
-        <span class="chip" data-i18n="chip1">✓ No credit card required</span>
-        <span class="chip" data-i18n="chip2">✓ Cash deposit only</span>
-        <span class="chip chip-or" data-i18n="chip3">✓ Instant return on key handover</span>
-        <span class="chip chip-or" data-i18n="chip4">✓ Problem-free cars guaranteed</span>
-      </div>
-    </div>
-  </div>
-</div>
+  <div class="road-end"><button type="button" class="book-btn" data-i18n="roadBtn" onclick="scrollToFleet()">Choose your car</button></div>
+</section>
 
 <!-- ── FOOTER ── -->
 <footer class="footer">
@@ -835,6 +743,7 @@
   <svg width="27" height="27" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
 </a>
 
+<script src="home-motion.js?v=1"></script>
 <script>
 // ═══════════════════════════════════
 // CAR DATA
@@ -850,36 +759,44 @@ let activeCat = 'all';
 let listState = 'loading';
 
 // ─── RENDER ───
-function renderCars(cat) {
+/* `calm`: the cars came with the visitor from the page before, so they are
+   simply there and don't rise into place. */
+function renderCars(cat, calm) {
   activeCat = cat || 'all';
   const grid = document.getElementById('cars-grid');
   // Link-only cars (set in the fleet app) stay off the list; their own link still opens them.
   const listed = CARS.filter(c => !c.linkOnly);
-  const list = activeCat === 'all' ? listed : listed.filter(c => c.cat === activeCat);
 
-  if (!list.length) {
+  if (!listed.length) {
     const t = T[lang] || T.en;
-    grid.innerHTML = listState === 'loading' ? `<div class="empty-state" role="status">${t.loading}</div>`
-      : listed.length ? `<div class="empty-state">${t.emptyCat}</div>`
+    grid.innerHTML = listState === 'loading' ? Drive.html(t.loading)
       : `<div class="empty-state" role="alert">${t.loadFail}<div class="load-btns"><button type="button" class="book-btn" onclick="retryCars()">${t.tryAgain}</button><a class="book-btn to-wa" href="https://wa.me/355693999646" target="_blank" rel="noopener">WhatsApp</a></div></div>`;
+    Drive.start(grid);
     return;
   }
 
-  grid.innerHTML = list.map((c, i) => {
+  Drive.leave(grid);
+  /* Every car is on the page; the ones of another type wait hidden, so picking a
+     type only moves them (showCat). */
+  let shown = 0;
+  grid.innerHTML = listed.map(c => {
     const slug = (window.carSlug ? window.carSlug(c) : c.id);
     const href = `car.html?car=${slug}`;
+    const away = !inCat(c), i = away ? 0 : shown++;
     return `
-    <a class="car-card fade-up" href="${href}" style="transition-delay:${(i % 6) * 0.055}s" data-carid="${c.id}">
+    <a class="car-card fade-up${calm ? ' vis' : ''}" href="${href}"${away ? ' hidden' : ''} style="transition-delay:${(i % 6) * 0.055}s" data-carid="${c.id}">
       <div class="car-img-wrap" data-carid="${c.id}">
-        <img class="car-img" id="cimg-${c.id}" src="${c.imgs[0]}" alt="${c.name}" loading="lazy"
-          onerror="this.src='https://placehold.co/400x300/111120/3a3a58?text=${encodeURIComponent(c.name)}'" />
+        <div class="ph-row" data-carid="${c.id}" tabindex="-1">${c.imgs.map((src, n) => n
+          ? `<div class="ph" data-small="${window.imgSize(src, 320)}"><img class="car-img" data-src="${src}" alt="" draggable="false" /></div>`
+          : `<div class="ph"><img class="car-img" src="${src}" alt="${c.name}" loading="lazy" draggable="false"
+          onerror="this.src='https://placehold.co/400x300/111120/3a3a58?text=${encodeURIComponent(c.name)}'" /></div>`).join('')}</div>
         <div class="car-img-shade"></div>
         ${window.makeBadge ? window.makeBadge(c.name) : ''}
         <span class="cat-badge cat-${c.cat}">${(T[lang]||T.en).cat[c.cat] || CAT_LABEL[c.cat] || ''}</span>
         ${c.imgs.length > 1 ? `
           <button class="slide-btn slide-prev" onclick="event.preventDefault(); event.stopPropagation(); manualSlide('${c.id}',-1)">&#8249;</button>
           <button class="slide-btn slide-next" onclick="event.preventDefault(); event.stopPropagation(); manualSlide('${c.id}',1)">&#8250;</button>
-          <div class="slide-dots">${c.imgs.map((_,idx)=>`<span class="sdot${idx===0?' on':''}" id="sdot-${c.id}-${idx}"></span>`).join('')}</div>
+          <div class="slide-dots">${c.imgs.map((_,idx)=>`<span class="sdot${idx===0?' on':''}"></span>`).join('')}</div>
         ` : ''}
       </div>
       <div class="car-body">
@@ -901,67 +818,58 @@ function renderCars(cat) {
       </div>
     </a>
   `;
-  }).join('');
+  }).join('') + `<div class="empty-state" id="empty-cat"${shown ? ' hidden' : ''}>${(T[lang]||T.en).emptyCat}</div>`;
 
   setTimeout(() => {
     grid.querySelectorAll('.fade-up').forEach(el => el.classList.add('vis'));
-    initCarousel();
     initAutoCycle();
     // Fetch a card's second photo only as the card nears the screen, instead
     // of pulling the second photo of every car in the fleet up front.
-    const warm = id => { const c = CARS.find(x => String(x.id) === String(id)); if (c && c.imgs.length > 1) { const p = new Image(); p.src = c.imgs[1]; } };
+    const warm = el => { const row = el.querySelector('.ph-row'); if (row && row.children.length > 1) Photos.load(row, 1); };
     if ('IntersectionObserver' in window) {
       const io = new IntersectionObserver((entries, obs) => {
-        entries.forEach(e => { if (e.isIntersecting) { warm(e.target.dataset.carid); obs.unobserve(e.target); } });
+        entries.forEach(e => { if (e.isIntersecting) { warm(e.target); obs.unobserve(e.target); } });
       }, { rootMargin: '300px 0px' });
       grid.querySelectorAll('.car-card[data-carid]').forEach(el => io.observe(el));
     } else {
-      CARS.slice(0, 6).forEach(c => warm(c.id));
+      [...grid.querySelectorAll('.car-card')].slice(0, 6).forEach(warm);
     }
-  }, 40);
+    startClip();
+  }, calm ? 0 : 40);
+}
+const inCat = c => activeCat === 'all' || c.cat === activeCat;
+
+/* Another type: the cars that fit slide together, the others fade out. */
+function showCat(cat) {
+  const grid = document.getElementById('cars-grid'), cards = [...grid.querySelectorAll('.car-card')];
+  activeCat = cat || 'all';
+  if (!cards.length) return;
+  const byId = new Map(CARS.map(c => [String(c.id), c]));
+  Glide(grid, () => {
+    let shown = 0;
+    cards.forEach(el => { el.hidden = !inCat(byId.get(el.dataset.carid)); if (!el.hidden) shown++; });
+    document.getElementById('empty-cat').hidden = shown > 0;
+  });
+  /* A card that was hidden comes back on the photo its dots say. */
+  cards.forEach(el => { const row = !el.hidden && el.querySelector('.ph-row'); if (row && Photos.at(row)) Photos.go(row, Photos.at(row), false); });
+  initAutoCycle();
 }
 
-// ─── CAROUSEL ───
-const carPhotoIdx = {};
-function slidePhoto(carId, dir) {
-  const car = CARS.find(c => String(c.id) === String(carId));
-  if (!car || car.imgs.length <= 1) return;
-  const prev = carPhotoIdx[carId] || 0;
-  const next = (prev + dir + car.imgs.length) % car.imgs.length;
-  carPhotoIdx[carId] = next;
-  const img = document.getElementById('cimg-' + carId);
-  if (img) img.src = car.imgs[next];
-  const prefetchIdx = (next + 1) % car.imgs.length;
-  if (prefetchIdx !== next) { const pre = new Image(); pre.src = car.imgs[prefetchIdx]; }
-  car.imgs.forEach((_, i) => {
-    const dot = document.getElementById('sdot-' + carId + '-' + i);
-    if (dot) dot.classList.toggle('on', i === next);
-  });
-}
+// ─── PHOTOS ─── (the rows that follow the finger are in motion.js)
+const rowOf = id => document.querySelector(`.ph-row[data-carid="${CSS.escape(String(id))}"]`);
 function manualSlide(carId, dir) {
   manuallySwiped.add(String(carId));
-  slidePhoto(carId, dir);
+  const row = rowOf(carId);
+  if (row) Photos.step(row, dir);
 }
-function initCarousel() {
-  document.querySelectorAll('.car-img-wrap').forEach(wrap => {
-    let startX = 0;
-    let onBtn = false;
-    wrap.addEventListener('touchstart', e => {
-      onBtn = !!e.target.closest('.slide-btn');
-      startX = e.touches[0].clientX;
-    }, { passive: true });
-    wrap.addEventListener('touchend', e => {
-      if (onBtn) return;
-      const dx = e.changedTouches[0].clientX - startX;
-      if (Math.abs(dx) < 30) return;
-      const card = wrap.closest('[data-carid]');
-      if (card) {
-        manuallySwiped.add(String(card.dataset.carid));
-        slidePhoto(card.dataset.carid, dx < 0 ? 1 : -1);
-      }
-    });
-  });
-}
+let fingerDown = false;
+['touchstart', 'touchend', 'touchcancel'].forEach(k => window.addEventListener(k, e => { fingerDown = e.touches.length > 0; }, { passive: true }));
+document.getElementById('cars-grid').addEventListener('ph:turn', e => {
+  const row = e.target;
+  row.parentElement.querySelectorAll('.sdot').forEach((d, i) => d.classList.toggle('on', i === e.detail));
+  if (row.turnsItself) row.turnsItself = false;
+  else manuallySwiped.add(row.dataset.carid);   // someone is looking through this car's photos: they stop turning by themselves
+});
 
 // ─── AUTO-CYCLE (mobile only): the card nearest viewport center advances photos every 2.5s ───
 const AUTO_CYCLE_MS = 2500;
@@ -985,12 +893,12 @@ function pickCentered() {
 }
 
 function tickCycle() {
-  if (!isMobile()) return;
-  if (!centeredCarId) return;
-  if (manuallySwiped.has(String(centeredCarId))) return;
-  const car = CARS.find(c => String(c.id) === String(centeredCarId));
-  if (!car || !car.imgs || car.imgs.length <= 1) return;
-  slidePhoto(centeredCarId, 1);
+  if (!isMobile() || stillPage() || fingerDown || document.hidden) return;
+  if (!centeredCarId || manuallySwiped.has(String(centeredCarId))) return;
+  const row = rowOf(centeredCarId);
+  if (!row || row.children.length <= 1) return;
+  row.turnsItself = true;
+  Photos.step(row, 1);
 }
 
 function teardownAutoCycle() {
@@ -1022,9 +930,12 @@ window.addEventListener('resize', () => initAutoCycle());
 document.getElementById('tabs').addEventListener('click', e => {
   const btn = e.target.closest('.tab');
   if (!btn) return;
-  document.querySelectorAll('.tab').forEach(t => t.classList.remove('on'));
+  const was = document.querySelector('.tab.on');
+  if (was === btn) return;
+  was.classList.remove('on');
   btn.classList.add('on');
-  renderCars(btn.dataset.cat);
+  slideTab(was, btn);
+  showCat(btn.dataset.cat);
 });
 
 // ─── VIEW TOGGLE (mobile 1/2 + desktop 3/4) ───
@@ -1050,7 +961,9 @@ document.getElementById('tabs').addEventListener('click', e => {
   toggle.addEventListener('click', e => {
     const btn = e.target.closest('button[data-view]');
     if (!btn) return;
-    apply(btn.dataset.view);
+    Glide(grid, () => apply(btn.dataset.view));
+    /* The rows are another width now: back to the photo that was in front. */
+    grid.querySelectorAll('.ph-row').forEach(row => { if (Photos.at(row)) Photos.go(row, Photos.at(row), false); });
   });
 })();
 
@@ -1058,12 +971,6 @@ document.getElementById('tabs').addEventListener('click', e => {
 function scrollToFleet() {
   document.getElementById('fleet').scrollIntoView({ behavior:'smooth', block:'start' });
 }
-
-// ─── SCROLL REVEAL ───
-const revealObs = new IntersectionObserver(entries => {
-  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('vis'); revealObs.unobserve(e.target); } });
-}, { threshold: 0.08 });
-document.querySelectorAll('.fade-up').forEach(el => revealObs.observe(el));
 
 // ─── TRANSLATIONS ───
 let lang = 'en';
@@ -1075,14 +982,13 @@ const T = {
     navWa:'WhatsApp Us', navTagline:'🇦🇱 Albania &amp; Kosovo · Airport pickup · No credit card 🇽🇰', heroPill:'<span>🇦🇱</span> Albania &amp; Kosovo Car Rental <span>🇽🇰</span>',
     heroTitle:'',
     heroSub:'Premium car rental from <strong>Tirana Airport (TIA)</strong> and <strong>Pristina Airport (PRN)</strong>. No hidden fees, no credit card, <strong>deposit returned in cash the moment you hand back the keys.</strong>',
-    trust1h:'No Hidden Fees', trust1s:'What you see is what you pay',
-    trust2h:'24/7 Support', trust2s:'Always on WhatsApp',
-    trust3h:'Albanian Hospitality', trust3s:'Genuine care, every rental',
-    trust4h:'Instant Cash Deposit Return', trust4s:'On the spot, no waiting',
-    depTitle:'Deposit returned the moment you hand back the keys', promise:'Deposit back in cash when you return the car',
-    depBody:"Your deposit comes back <strong>in cash</strong> when you return the car, <strong>right there at the airport</strong>. You don't wait weeks for a bank to release it.",
-    chip1:'✓ No credit card required', chip2:'✓ Cash deposit only', chip3:'✓ Instant return on key handover', chip4:'✓ Problem-free cars guaranteed',
-    fleetEye:'Our Fleet', fleetTitle:'Choose Your Perfect Ride',
+    promise:'Deposit back in cash when you return the car',
+    roadTitle:'How it works', roadBtn:'Choose your car',
+    road1h:'You land', road1s:'Tirana or Pristina, day or night.',
+    road2h:'We wait at arrivals', road2s:'Your car is there when you come out.',
+    road3h:'You drive', road3s:'No credit card and no hidden fees. We are on WhatsApp 24/7.',
+    road4h:'Your deposit comes back', road4s:"In cash when you return the car, right there at the airport. You don't wait weeks for a bank to release it.",
+    fleetEye:'Our Fleet', fleetTitle:'<span>Choose</span> <span>Your</span> <span>Perfect</span> <span>Ride</span>',
     tabAll:'All Cars', tabEco:'Economy', tabSuv:'SUV', tabLux:'Luxury', tabVan:'Van &amp; MPV',
     loadFail:"We couldn't load the cars just now. Message us on WhatsApp and we'll send you what's free.",
     loading:'Loading cars…', tryAgain:'Try again', emptyCat:'No cars in this category right now.',
@@ -1111,14 +1017,13 @@ const T = {
     navWa:'Na Kontaktoni', navTagline:'🇦🇱 Shqipëri &amp; Kosovë · Marrje në aeroport · Pa kartë 🇽🇰', heroPill:'<span>🇦🇱</span> Shqipëri &amp; Kosovë - Marrje me Qira <span>🇽🇰</span>',
     heroTitle:'',
     heroSub:'Marrje me qira makinash nga <strong>Aeroporti i Tiranës (TIA)</strong> dhe <strong>Aeroporti i Prishtinës (PRN)</strong>. Pa tarifa të fshehura, pa kartë krediti, <strong>depozita kthehet në cash sapo dorëzoni çelësat.</strong>',
-    trust1h:'Pa Tarifa të Fshehura', trust1s:'Çfarë shihni, atë paguani',
-    trust2h:'Mbështetje 24/7', trust2s:'Gjithmonë në WhatsApp',
-    trust3h:'Mikpritja Shqiptare', trust3s:'Kujdes i vërtetë, çdo herë',
-    trust4h:'Kthim i Menjëhershëm', trust4s:'Menjëherë, pa pritje',
-    depTitle:'Depozita kthehet sapo dorëzoni çelësat', promise:'Depozita kthehet cash sapo ktheni makinën',
-    depBody:'Depozita ju kthehet <strong>në cash</strong> kur ktheni makinën, <strong>aty në aeroport</strong>. Nuk prisni javë të tëra që ta lirojë banka.',
-    chip1:'✓ Nuk kërkohet kartë krediti', chip2:'✓ Vetëm depozitë cash', chip3:'✓ Kthim i menjëhershëm', chip4:'✓ Makina të garantuara',
-    fleetEye:'Flotëza Jonë', fleetTitle:'Zgjidhni Makinën e Duhur',
+    promise:'Depozita kthehet cash sapo ktheni makinën',
+    roadTitle:'Si funksionon', roadBtn:'Zgjidhni makinën',
+    road1h:'Ju zbarkoni', road1s:'Në Tiranë ose Prishtinë, ditën apo natën.',
+    road2h:'Ju presim te mbërritjet', road2s:'Makina është aty kur të dilni.',
+    road3h:'Ju udhëtoni', road3s:'Pa kartë krediti dhe pa tarifa të fshehura. Jemi në WhatsApp 24/7.',
+    road4h:'Depozita ju kthehet', road4s:'Në cash kur ktheni makinën, aty në aeroport. Nuk prisni javë të tëra që ta lirojë banka.',
+    fleetEye:'Flotëza Jonë', fleetTitle:'<span>Zgjidhni</span> <span>Makinën</span> <span>e Duhur</span>',
     tabAll:'Të Gjitha', tabEco:'Ekonomike', tabSuv:'SUV', tabLux:'Luksoze', tabVan:'Van &amp; MPV',
     loadFail:'Makinat nuk u ngarkuan tani. Na shkruani në WhatsApp dhe ju dërgojmë çfarë kemi të lirë.',
     loading:'Po ngarkohen makinat…', tryAgain:'Provo përsëri', emptyCat:'Nuk ka makina në këtë kategori tani.',
@@ -1147,14 +1052,13 @@ const T = {
     navWa:'واتساب', navTagline:'🇦🇱 ألبانيا وكوسوفو · استلام من المطار · بدون بطاقة 🇽🇰', heroPill:'<span>🇦🇱</span> تأجير سيارات، ألبانيا وكوسوفو <span>🇽🇰</span>',
     heroTitle:'',
     heroSub:'تأجير سيارات فاخر من <strong>مطار تيرانا (TIA)</strong> و<strong>مطار بريشتينا (PRN)</strong>. لا رسوم خفية، لا بطاقة ائتمان، <strong>الوديعة ترجع نقدا فور تسليم المفاتيح.</strong>',
-    trust1h:'بدون رسوم خفية', trust1s:'السعر اليومي هو اللي تدفعه',
-    trust2h:'معك 24 ساعة', trust2s:'موجودين دايما على واتساب',
-    trust3h:'الضيافة الألبانية', trust3s:'نهتم فيك في كل تأجير',
-    trust4h:'الوديعة ترجع على طول', trust4s:'بدون ما تنتظر',
-    depTitle:'الوديعة ترجع فور تسليم المفاتيح', promise:'الوديعة ترجع لك نقدا فور تسليم السيارة',
-    depBody:'وديعتك ترجع لك <strong>نقدا</strong> وقت ما ترجع السيارة، <strong>وانت بالمطار</strong>. ما تنتظر اسابيع لين البنك يرجعها.',
-    chip1:'✓ لا تحتاج بطاقة ائتمان', chip2:'✓ الوديعة كاش بس', chip3:'✓ استرداد فوري عند التسليم', chip4:'✓ سيارات مضمونة',
-    fleetEye:'سياراتنا', fleetTitle:'اختر سيارتك',
+    promise:'الوديعة ترجع لك نقدا فور تسليم السيارة',
+    roadTitle:'كيف تستأجر معنا', roadBtn:'اختر سيارتك',
+    road1h:'توصل المطار', road1s:'تيرانا او بريشتينا، بالليل او بالنهار.',
+    road2h:'نستقبلك في صالة الوصول', road2s:'تطلع وتلقى سيارتك جاهزة.',
+    road3h:'تسوق وانت مرتاح', road3s:'بدون بطاقة ائتمان وبدون رسوم خفية. موجودين على واتساب 24 ساعة.',
+    road4h:'وديعتك ترجع لك', road4s:'نقدا وقت ما ترجع السيارة، وانت بالمطار. ما تنتظر اسابيع لين البنك يرجعها.',
+    fleetEye:'سياراتنا', fleetTitle:'<span>اختر</span> <span>سيارتك</span>',
     tabAll:'الكل', tabEco:'اقتصادية', tabSuv:'SUV', tabLux:'فاخرة', tabVan:'فان',
     loadFail:'ما قدرنا نحمل السيارات الحين. راسلنا على واتساب ونرسل لك المتوفر.',
     loading:'لحظة، جاري تحميل السيارات', tryAgain:'جرب مرة ثانية', emptyCat:'ما في سيارات بهذي الفئة حاليا.',
@@ -1182,14 +1086,19 @@ const T = {
 };
 
 // ─── INIT ───
-// The list came (first time only: watchAppCars hands it over once).
-window.__udriveApplyCars = function(arr) {
+// The list came: the one kept from the page before (savedAppCars), then the fresh one.
+let listSeen = '';
+window.__udriveApplyCars = function(arr, calm) {
+  const now = JSON.stringify(arr);
+  listState = 'here';
+  if (now === listSeen) return;   // the fresh list says what is already on screen: nothing to redraw
+  listSeen = now;
   CARS = arr;
   window.CARS = arr; // keep window.CARS in sync so openModal lookups find the live ids
-  listState = 'here';
-  renderCars(activeCat);
+  renderCars(activeCat, calm === true);
 };
 window.__udriveCarsFailed = function() {
+  if (CARS.length) return;        // the list from a minute ago is on screen
   listState = 'failed';
   renderCars(activeCat);
 };
@@ -1221,6 +1130,16 @@ function setLang(code) {
   renderCars(activeTab ? activeTab.dataset.cat : 'all');
 }
 
+// Force Cloudinary delivery to a browser-friendly format (HEIC -> JPG/WebP).
+function toDeliveryUrl(url){
+  if (!url || typeof url !== 'string' || !url.includes('/upload/')) return url;
+  let out = url.replace(/\.(heic|heif)(\?.*)?$/i, '.jpg$2');
+  if (!/\/upload\/(f_auto|.*[,/]f_auto)/.test(out)) {
+    out = out.replace('/upload/', '/upload/f_auto,q_auto/');
+  }
+  return window.imgSize ? window.imgSize(out, 1200, true) : out;   // sharp on a phone with one car a row; the original is untouched
+}
+
 // Restore previously chosen language across pages.
 (function restoreLang() {
   let saved = null;
@@ -1231,20 +1150,32 @@ function setLang(code) {
   if (want && T[want]) saved = want;
   if (saved && T[saved] && (saved !== 'en' || want)) setLang(saved);
 })();
+
+// Back from a car's page: the cars are there at once, on the photo last looked at.
+function backFromCar() {
+  const from = Opening.back(), row = from && rowOf(from.id);
+  if (!row) return;
+  document.querySelectorAll('.is-opening').forEach(el => el.classList.remove('is-opening'));
+  row.parentElement.classList.add('is-opening');
+  row.turnsItself = false;
+  Photos.near(row, from.i); Photos.go(row, from.i, false);
+}
+{
+  const kept = window.savedAppCars(toDeliveryUrl);
+  if (kept) { window.__udriveApplyCars(kept, true); backFromCar(); }
+}
+window.addEventListener('pageshow', e => {
+  if (!e.persisted) return;
+  /* Taken out of the phone's memory as it was: the language may have changed since. */
+  let now = null;
+  try { now = localStorage.getItem('udriveLang'); } catch {}
+  if (now && T[now] && now !== lang) setLang(now);
+  backFromCar();
+});
 </script>
 
 <!-- ═══ LOADS THE CAR LIST ═══ -->
 <script type="module">
-
-  // Force Cloudinary delivery to a browser-friendly format (HEIC -> JPG/WebP).
-  function toDeliveryUrl(url){
-    if (!url || typeof url !== 'string' || !url.includes('/upload/')) return url;
-    let out = url.replace(/\.(heic|heif)(\?.*)?$/i, '.jpg$2');
-    if (!/\/upload\/(f_auto|.*[,/]f_auto)/.test(out)) {
-      out = out.replace('/upload/', '/upload/f_auto,q_auto/');
-    }
-    return window.imgSize ? window.imgSize(out, 1200, true) : out;   // sharp on a phone with one car a row; the original is untouched
-  }
 
   // One car list: the cars come from the fleet-manager app (app-cars.js).
   window.__udriveRetryCars = window.watchAppCars(toDeliveryUrl, window.__udriveApplyCars, window.__udriveCarsFailed);

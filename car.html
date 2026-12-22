@@ -26,7 +26,13 @@
   <link rel="icon" type="image/png" href="brand_assets/udrive-icon.png" />
   <link rel="apple-touch-icon" href="brand_assets/udrive-icon.png" />
   <script src="cars-data.js"></script>
-<script src="app-cars.js?v=6"></script>
+<script src="app-cars.js?v=7"></script>
+<script src="motion.js?v=1"></script>
+<script>
+/* Someone comes from the list: the first thing they see is the page with the car
+   on it, so the photo they tapped has somewhere to grow (Opening, motion.js). */
+try { if (sessionStorage.getItem('udriveOpen')) { const l = document.createElement('link'); l.rel = 'expect'; l.href = '#car-ready'; l.setAttribute('blocking', 'render'); document.head.append(l); } } catch {}
+</script>
 <script src="trip.js?v=4"></script>
 <script src="visit.js?v=1" defer></script>
   <!-- The list and the photos start sooner when these two lines are open already. -->
@@ -151,16 +157,12 @@
       border: 1px solid var(--line);
       box-shadow: 0 30px 60px -20px rgba(0,0,0,0.5), 0 0 0 1px rgba(249,115,22,0.05);
     }
-    .gal-img {
-      position: absolute; inset: 0;
-      width: 100%; height: 100%; object-fit: cover;
-      opacity: 0; transition: opacity .35s ease;
-    }
-    .gal-img.on { opacity: 1; }
+    .gal-img { position: relative; display: block; width: 100%; height: 100%; object-fit: cover; }
     .gal-main { cursor: zoom-in; }
     /* A tall photo shows whole, over a blurred copy of itself, instead of
        being cropped to the 4:3 frame. */
-    .gal-img.tall { object-fit: contain; }
+    .ph.tall .gal-img { object-fit: contain; }
+    .ph.tall::before { content: ''; position: absolute; inset: -24px; background: var(--blur) center / cover; filter: blur(22px) brightness(0.45); }
     /* Phones: the photo runs edge to edge, and when the car's first photo is
        a portrait one the frame turns portrait (5:6, a little shorter than a phone photo so the price
        still shows on the first screen) so it fills the screen
@@ -170,16 +172,10 @@
       .page { padding-top: 16px; gap: 22px; }
       .gal-main { margin: 0 -20px; width: auto; border-radius: 0; border-left: 0; border-right: 0; }
       .gal-main.portrait { aspect-ratio: 5 / 6; }
-      .gal-main.portrait .gal-img.wide { object-fit: contain; }
+      .gal-main.portrait .ph.wide .gal-img { object-fit: contain; }
+      .gal-main.portrait .ph.wide::before { content: ''; position: absolute; inset: -24px; background: var(--blur) center / cover; filter: blur(22px) brightness(0.45); }
       .thumbs { margin-top: 10px; }
     }
-    .gal-bg {
-      position: absolute; inset: -24px;
-      background-size: cover; background-position: center;
-      filter: blur(22px) brightness(0.45);
-      opacity: 0; transition: opacity .35s ease;
-    }
-    .gal-bg.on { opacity: 1; }
 
     /* ── FULL-SCREEN PHOTO VIEWER ── */
     .lb {
@@ -190,7 +186,7 @@
     }
     .lb.on { opacity: 1; pointer-events: auto; }
     .lb-img {
-      max-width: 100%; max-height: 100%; object-fit: contain;
+      width: 100%; height: 100%; object-fit: contain; display: block;
       user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
     }
     .lb .gal-btn:focus-visible { outline: 2px solid var(--or); outline-offset: 2px; }
@@ -450,6 +446,7 @@
     .notfound.loading h1 { margin-bottom: 0; }
   </style>
 <link rel="stylesheet" href="trip.css?v=3" />
+<link rel="stylesheet" href="motion.css?v=1" />
 </head>
 <body>
 
@@ -471,7 +468,7 @@
 </nav>
 
 <main id="main">
-  <div class="notfound loading" role="status"><h1 id="loading-msg">Loading the car…</h1></div>
+  <div class="u-wait" role="status"><span class="u-drive" aria-hidden="true"></span><span class="u-words" id="loading-msg">Loading the car…</span></div>
 </main>
 
 <script>
@@ -677,11 +674,24 @@
 
   const slugOrId = params.get('car') || params.get('id');
   const main = document.getElementById('main');
-  let car = window.findCarBySlugOrId ? window.findCarBySlugOrId(slugOrId) : null;
-  let galIdx = 0;
+  function toDeliveryUrl(url){
+    if (!url || typeof url !== 'string' || !url.includes('/upload/')) return url;
+    let out = url.replace(/\.(heic|heif)(\?.*)?$/i, '.jpg$2');
+    if (!/\/upload\/(f_auto|.*[,/]f_auto)/.test(out)) {
+      out = out.replace('/upload/', '/upload/f_auto,q_auto/');
+    }
+    return out;
+  }
+  /* Someone who comes from the list brings it along, so the page opens at once
+     and the photo they tapped can grow into place. */
+  window.CARS = window.savedAppCars(toDeliveryUrl) || [];
+  let car = window.findCarBySlugOrId(slugOrId) || null;
+  let tapped = Opening.arrived();                       // { id, i, src, tall }: which photo was in front on the card
+  if (tapped && (!car || car.id !== tapped.id || !car.imgs[tapped.i])) tapped = null;
+  let galIdx = tapped ? tapped.i : 0;
   /* Where the car list is: 'loading', 'here', or 'failed' (watchAppCars). Only
      once it is here can the page say that a car doesn't exist. */
-  let listState = 'loading';
+  let listState = car ? 'here' : 'loading';
 
   /* The car's description in the language being read (nothing if not written). */
   /* A copy of the photo no wider than it is shown; the original stays as uploaded. */
@@ -697,7 +707,8 @@
   if (back) back.textContent = t.navBack;
 
   if (!car && listState === 'loading') {
-    main.innerHTML = `<div class="notfound loading" role="status"><h1 id="loading-msg">${t.loading}</h1></div>`;
+    main.innerHTML = Drive.html(t.loading);
+    Drive.start(main);
   } else if (!car && listState === 'failed') {
     main.innerHTML = `
       <div class="notfound" role="alert">
@@ -730,13 +741,8 @@
     main.innerHTML = `
       <section class="page">
         <div class="gallery">
-          <div class="gal-main" id="gal-main">
-            <div class="gal-bg" id="gal-bg"></div>
-            ${car.imgs.map((src, i) => `
-              <img class="gal-img${i===galIdx?' on':''}" data-idx="${i}"
-                ${i===galIdx?'fetchpriority="high" ':'data-'}src="${sized(src, window.PHOTO_BIG, true)}" alt="${t.photoAlt(car.name, i+1)}"
-                onload="photoIn(this)" onerror="photoLost(this)" />
-            `).join('')}
+          <div class="gal-main${tapped && tapped.tall ? ' portrait' : ''}" id="gal-main">
+            <div class="ph-row" id="gal-row" tabindex="-1">${car.imgs.map((src, i) => `<div class="ph"><img class="gal-img" data-idx="${i}" ${tapped && tapped.src && i === tapped.i ? `src="${tapped.src}"` : `data-small="${sized(src, 320)}"`} data-big="${sized(src, window.PHOTO_BIG, true)}" alt="${t.photoAlt(car.name, i+1)}" decoding="${i === galIdx ? 'sync' : 'async'}" draggable="false" onload="photoIn(this)" /></div>`).join('')}</div>
             <div class="gal-shade"></div>
             ${window.makeBadge ? window.makeBadge(car.name) : ''}
             ${car.imgs.length > 1 ? `
@@ -829,14 +835,19 @@
   }
   } // end renderInner
 
-  // The list came (first time only: watchAppCars hands it over once).
+  // The fresh list came. A page that opened with the list from the page before is
+  // only drawn again when something about this car changed.
   window.__udriveApplyCars = function(arr) {
+    const was = car && JSON.stringify(car);
     window.CARS = arr;
     listState = 'here';
     car = window.findCarBySlugOrId(slugOrId);
+    if (was && car && JSON.stringify(car) === was) return;
+    if (car && !car.imgs[galIdx]) galIdx = 0;
     renderInner();
   };
   window.__udriveCarsFailed = function() {
+    if (car) return;
     listState = 'failed';
     renderInner();
   };
@@ -847,117 +858,101 @@
     window.__udriveRetryCars();
   }
 
-  // ── Gallery ──
-  // Only the photo on screen downloads at once. The next ones follow when it is
-  // in, and the rest wait in data-src until someone comes near them.
+  // ── Gallery ── (the row that follows the finger: Photos in motion.js)
+  // A photo shows as its small copy first, then the fine one takes its place.
+  // Only the photo on screen gets the fine one at once; the next one follows when
+  // it is in, and the strip brings the small copies of all the others.
   const SAVE_DATA = !!(navigator.connection && navigator.connection.saveData);   // the phone's "use less data" switch: nothing ahead of time
   let galDir = 1;        // which way the visitor is going through the photos
-  function galImg(i) { return document.querySelector(`.gal-img[data-idx="${i}"]`); }
-  function photoReady(el) { return !!el && !el.dataset.src && el.complete && el.naturalWidth > 0; }
-  function loadGal(i) {
-    const n = car.imgs.length, el = galImg(((i % n) + n) % n);
-    if (!el || !el.dataset.src) return;
-    const url = el.dataset.src;
-    delete el.dataset.src;
-    el.src = url;
+  const galRow = () => document.getElementById('gal-row');
+  const galImg = i => document.querySelector(`.gal-img[data-idx="${i}"]`);
+  const wrapIdx = i => ((i % car.imgs.length) + car.imgs.length) % car.imgs.length;
+  function loadSmall(i) { const el = galImg(i); if (el && el.dataset.small) { el.src = el.dataset.small; delete el.dataset.small; } }
+  function loadBig(i) {
+    const el = galImg(i), url = el && el.dataset.big;
+    if (!url || el.dataset.coming) return;
+    loadSmall(i);
+    el.dataset.coming = '1';
+    const fine = new Image();
+    if (i === galIdx) fine.fetchPriority = 'high';
+    fine.onload = async () => {
+      try { await fine.decode(); } catch { /* it still shows */ }
+      if (!el.isConnected) return;   // the page was redrawn meanwhile (language switch)
+      delete el.dataset.big; delete el.dataset.coming;
+      el.src = url;
+      if (i !== galIdx) return;
+      loadStrip();
+      if (!SAVE_DATA) loadBig(wrapIdx(i + galDir));
+    };
+    // Lost on the way: the one being looked at is tried again.
+    fine.onerror = () => {
+      delete el.dataset.coming;
+      loadStrip();
+      const tries = el.dataset.tries = Number(el.dataset.tries || 0) + 1;
+      if (tries <= 3) setTimeout(() => { if (el.isConnected && i === galIdx) loadBig(i); }, 1500 * tries);
+    };
+    fine.src = url;
   }
-  /* The photo on screen stays until the chosen one is here, so a swipe on slow
-     internet never lands on an empty frame. */
-  function showGal() {
-    const el = galImg(galIdx);
-    if (!photoReady(el)) return;
-    document.querySelectorAll('.gal-img').forEach(x => x.classList.toggle('on', x === el));
-    syncBg();
-    if (lb && lb.classList.contains('on')) fillViewer();
-    loadStrip();
-    if (!SAVE_DATA) loadGal(galIdx + galDir);
-  }
-  // The strip of small photos, after the big one so it never holds it up.
+  // The strip of small photos, after the big one so it never holds it up. They
+  // are the same small copies the row uses, so every photo has something to show.
   function loadStrip() {
     document.querySelectorAll('.thumb img[data-src]').forEach(x => { x.src = x.dataset.src; delete x.dataset.src; });
+    if (car && !SAVE_DATA) car.imgs.forEach((_, i) => loadSmall(i));
   }
-  // A photo arrived. Portrait ones get .tall (shown whole, see .gal-bg).
+  // A copy arrived: tall photos are shown whole (see .ph.tall), and the first
+  // photo decides the frame's shape.
   function photoIn(img) {
-    if (!img.isConnected) return;   // the page was redrawn meanwhile (language switch)
-    const i = Number(img.dataset.idx), tall = img.naturalHeight > img.naturalWidth;
-    img.dataset.tries = 0;
-    img.classList.toggle('tall', tall);
-    img.classList.toggle('wide', img.naturalWidth > img.naturalHeight);
-    if (i === 0) img.closest('.gal-main')?.classList.toggle('portrait', tall);
-    if (i === galIdx) showGal();
-    // Someone is swiping: one more in the same direction, so a quick second swipe finds it there.
-    else if (galMoved && !SAVE_DATA && i === (galIdx + galDir + car.imgs.length) % car.imgs.length) loadGal(i + galDir);
+    const ph = img.parentElement, tall = img.naturalHeight > img.naturalWidth;
+    ph.style.setProperty('--blur', `url("${sized(img.currentSrc || img.src, 320)}")`);
+    ph.classList.toggle('tall', tall);
+    ph.classList.toggle('wide', img.naturalWidth > img.naturalHeight);
+    if (img.dataset.idx === '0') img.closest('.gal-main').classList.toggle('portrait', tall);
   }
-  // Lost on the way: it goes back to waiting, and the one being looked at is tried again.
-  function photoLost(img) {
-    const i = Number(img.dataset.idx), tries = Number(img.dataset.tries || 0) + 1;
-    img.dataset.tries = tries;
-    img.dataset.src = img.src;
-    loadStrip();
-    if (tries <= 3) setTimeout(() => { if (img.isConnected && i === galIdx) loadGal(i); }, 1500 * tries);
-  }
-  window.addEventListener('online', () => { if (car) loadGal(galIdx); });
-  let galMoved = false;
-  function setGal(i) {
-    if (!car) return;
-    const n = car.imgs.length;
-    galIdx = ((i % n) + n) % n;
-    galMoved = true;
-    loadGal(galIdx);
-    showGal();
-    document.querySelectorAll('.thumb').forEach(el => {
-      el.classList.toggle('on', Number(el.dataset.idx) === galIdx);
-    });
+  window.addEventListener('online', () => { if (car) loadBig(galIdx); });
+  // Another photo is in front, by finger, arrow, strip or keyboard.
+  function turned(i) {
+    galDir = i < galIdx ? -1 : 1;
+    galIdx = i;
+    Opening.leaving(car.id, i);      // the card in the list will stand on the same photo
+    loadBig(i);
+    if (!SAVE_DATA && !galImg(i).dataset.big) loadBig(wrapIdx(i + galDir));
+    document.querySelectorAll('.thumb').forEach(el => el.classList.toggle('on', Number(el.dataset.idx) === i));
+    const strip = document.getElementById('thumbs'), on = strip && strip.querySelector('.thumb.on');
+    if (on) { const s = strip.getBoundingClientRect(), t = on.getBoundingClientRect(); strip.scrollBy({ left: t.left + t.width / 2 - s.left - s.width / 2, behavior: stillPage() ? 'instant' : 'smooth' }); }
     const cur = document.getElementById('gal-cur');
-    if (cur) cur.textContent = String(galIdx + 1);
-    if (lb && lb.classList.contains('on')) fillViewer();
+    if (cur) cur.textContent = String(i + 1);
   }
-  function syncBg() {
-    const bg = document.getElementById('gal-bg');
-    const img = document.querySelector('.gal-img.on');
-    if (!bg || !img) return;
-    const main = document.getElementById('gal-main');
-    const portraitPhone = main && main.classList.contains('portrait') && matchMedia('(max-width: 699px)').matches;
-    const tall = img.classList.contains('tall') || (portraitPhone && img.classList.contains('wide'));
-    if (tall) bg.style.backgroundImage = `url("${img.currentSrc || img.src}")`;
-    bg.classList.toggle('on', tall);
-  }
-  function slideGal(dir) { galDir = dir; setGal(galIdx + dir); }
-  function goGal(i) { galDir = 1; setGal(i); }
+  const viewing = () => !!lb && lb.classList.contains('on');
+  function slideGal(dir) { const row = viewing() ? lb.querySelector('.ph-row') : galRow(); if (row) { if (!viewing()) loadSmall(wrapIdx(galIdx + dir)); Photos.step(row, dir); } }
+  function goGal(i) { loadSmall(i); loadBig(i); Photos.go(galRow(), i); }
 
   function initGallery() {
     if (!car) return;
+    const box = document.getElementById('gal-main'), row = galRow();
     // Tap the photo to see it full screen (the arrows keep their own job).
-    document.getElementById('gal-main').addEventListener('click', e => {
-      if (!e.target.closest('.gal-btn')) openViewer();
-    });
-    if (car.imgs.length <= 1) return;
-    // The first photo decides the frame's shape. After a language switch on a
-    // later photo it is asked for again (from the browser's own copy).
-    loadGal(0);
-    // Touch swipe
-    const wrap = document.getElementById('gal-main');
-    let startX = 0;
-    wrap.addEventListener('touchstart', e => { startX = e.touches[0].clientX; }, { passive: true });
-    wrap.addEventListener('touchend', e => {
-      const dx = e.changedTouches[0].clientX - startX;
-      if (Math.abs(dx) < 30) return;
-      slideGal(dx < 0 ? 1 : -1);
-    });
+    box.addEventListener('click', e => { if (!e.target.closest('.gal-btn')) openViewer(); });
+    row.addEventListener('ph:turn', e => turned(e.detail));
+    row.addEventListener('touchstart', () => { loadSmall(wrapIdx(galIdx + 1)); loadSmall(wrapIdx(galIdx - 1)); }, { passive: true });
+    row.phAt = galIdx;
+    Opening.leaving(car.id, galIdx);
+    if (galIdx) Photos.go(row, galIdx, false);
+    if (galIdx) loadSmall(0);      // its shape is the frame's
+    loadBig(galIdx);
   }
   // Keyboard: arrows page the photos (gallery and viewer alike), Esc closes the viewer.
   // Bound once — initGallery runs on every render.
   document.addEventListener('keydown', e => {
-    if (e.key === 'Escape' && lb && lb.classList.contains('on')) closeViewer();
+    if (e.key === 'Escape' && viewing()) closeViewer();
     if (!car || car.imgs.length <= 1) return;
-    if (e.key === 'ArrowRight') slideGal(1);
-    else if (e.key === 'ArrowLeft') slideGal(-1);
+    const next = lang === 'ar' ? 'ArrowLeft' : 'ArrowRight', back = lang === 'ar' ? 'ArrowRight' : 'ArrowLeft';
+    if (e.key === next || e.key === back) { if (/^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName)) return; e.preventDefault(); slideGal(e.key === next ? 1 : -1); }
   });
 
   // ── Full-screen viewer ──
-  // One overlay for the page's life; it shows car.imgs[galIdx] and pages through
-  // setGal, so the gallery behind is on the same photo when it closes. Opening
-  // pushes a history entry so a phone's back button closes it instead of leaving.
+  // Its own row of the same photos. Each starts from the copy the page already
+  // has and the finest one takes its place. On closing, the page behind goes to
+  // the photo that was looked at. Opening pushes a history entry so a phone's
+  // back button closes it instead of leaving.
   let lb = null;
   function viewerEl() {
     if (lb) return lb;
@@ -966,61 +961,68 @@
     lb.setAttribute('role', 'dialog');
     lb.setAttribute('aria-modal', 'true');
     lb.innerHTML = `
-      <img class="lb-img" alt="" />
+      <div class="ph-row" tabindex="-1"></div>
       <button class="gal-btn lb-close" aria-label="Close">&#10005;</button>
       <button class="gal-btn gal-prev" aria-label="">&#8249;</button>
       <button class="gal-btn gal-next" aria-label="">&#8250;</button>
       <div class="gal-counter lb-counter"></div>`;
-    lb.addEventListener('click', e => { if (e.target === lb) closeViewer(); });
     lb.querySelector('.lb-close').addEventListener('click', () => closeViewer());
     lb.querySelector('.gal-prev').addEventListener('click', () => slideGal(-1));
     lb.querySelector('.gal-next').addEventListener('click', () => slideGal(1));
-    let startX = 0;
-    lb.addEventListener('touchstart', e => { startX = e.touches[0].clientX; }, { passive: true });
-    lb.addEventListener('touchend', e => {
-      const dx = e.changedTouches[0].clientX - startX;
-      if (Math.abs(dx) < 30 || !car || car.imgs.length <= 1) return;
-      slideGal(dx < 0 ? 1 : -1);
+    const row = lb.querySelector('.ph-row');
+    // A tap beside the photo closes it, as before.
+    row.addEventListener('click', e => {
+      const img = e.target.closest('.ph')?.querySelector('img');
+      if (!img || !img.naturalWidth) return;
+      const r = img.getBoundingClientRect(), k = Math.min(r.width / img.naturalWidth, r.height / img.naturalHeight), w = img.naturalWidth * k, h = img.naturalHeight * k;
+      if (Math.abs(e.clientX - r.left - r.width / 2) > w / 2 || Math.abs(e.clientY - r.top - r.height / 2) > h / 2) closeViewer();
     });
+    row.addEventListener('ph:turn', e => fine(e.detail));
     document.body.appendChild(lb);
     return lb;
   }
-  function fillViewer() {
-    const t = T[lang] || T.en;
-    const n = car.imgs.length, at = galIdx;
-    const img = lb.querySelector('.lb-img');
-    /* The page's own copy shows at once, and the finest one takes its place the
-       moment it is in. Until either is here the photo before it stays. */
-    const page = galImg(at), full = sized(car.imgs[at], window.PHOTO_FULL, true);
-    if (img.dataset.full !== full && photoReady(page)) {
-      img.dataset.full = full;
-      img.src = page.src;
-      img.alt = t.photoAlt(car.name, at + 1);
-      const fine = new Image();
-      fine.onload = () => { if (img.dataset.full === full) img.src = full; };
-      fine.src = full;
-    }
-    lb.querySelector('.gal-prev').setAttribute('aria-label', t.ariaPrev);
-    lb.querySelector('.gal-next').setAttribute('aria-label', t.ariaNext);
-    lb.querySelector('.lb-counter').textContent = `${galIdx + 1} / ${n}`;
-    lb.classList.toggle('single', n <= 1);
+  /* Photo i in full screen: the page's own copy at once, then the finest. */
+  function fine(i) {
+    const n = car.imgs.length, row = lb.querySelector('.ph-row');
+    for (const k of [i, wrapIdx(i + 1), wrapIdx(i - 1)]) { const img = Photos.img(row, k), page = galImg(k); if (!img.getAttribute('src')) img.src = page.currentSrc || page.src || sized(car.imgs[k], 320); }
+    const img = Photos.img(row, i), full = sized(car.imgs[i], window.PHOTO_FULL, true);
+    if (img.dataset.full !== full) { img.dataset.full = full; const big = new Image(); big.onload = () => { if (img.isConnected && img.dataset.full === full) img.src = full; }; big.src = full; }
+    lb.querySelector('.lb-counter').textContent = `${i + 1} / ${n}`;
   }
   function openViewer() {
     if (!car || !car.imgs.length) return;
-    const img = viewerEl().querySelector('.lb-img'), on = document.querySelector('.gal-img.on');
-    if (photoReady(on)) { img.src = on.src; delete img.dataset.full; }   // start from what the page shows, not from the last visit here
-    fillViewer();
+    const t = T[lang] || T.en, row = viewerEl().querySelector('.ph-row');
+    row.innerHTML = car.imgs.map((_, i) => `<div class="ph"><img class="lb-img" alt="${t.photoAlt(car.name, i + 1)}" draggable="false" /></div>`).join('');
+    lb.querySelector('.gal-prev').setAttribute('aria-label', t.ariaPrev);
+    lb.querySelector('.gal-next').setAttribute('aria-label', t.ariaNext);
+    lb.classList.toggle('single', car.imgs.length <= 1);
+    row.phAt = galIdx;
+    fine(galIdx);
+    Photos.go(row, galIdx, false);
     lb.classList.add('on');
     document.body.style.overflow = 'hidden';
     history.pushState({ lb: 1 }, '');
   }
   function closeViewer(fromBack) {
-    if (!lb || !lb.classList.contains('on')) return;
+    if (!viewing()) return;
+    const at = Photos.at(lb.querySelector('.ph-row'));
     lb.classList.remove('on');
     document.body.style.overflow = '';
+    if (at !== galIdx) { loadSmall(at); Photos.go(galRow(), at, false); }
     if (!fromBack && history.state && history.state.lb) history.back();
   }
   window.addEventListener('popstate', () => closeViewer(true));
+
+  // ── Back to the list ──
+  // The way they came: the phone brings the list back as it was, at the same
+  // place, and the photo shrinks into its card again.
+  document.getElementById('nav-back-link').addEventListener('click', e => {
+    let from = null;
+    try { from = new URL(document.referrer); } catch { /* opened by itself */ }
+    if (e.metaKey || e.ctrlKey || e.shiftKey || !from || from.origin !== location.origin || !/^\/(index\.html)?$/.test(from.pathname) || history.length < 2) return;
+    e.preventDefault();
+    history.back();
+  });
 
   // ── Booking ──
   function initBooking() {
@@ -1144,19 +1146,14 @@
     clearTimeout(__toastTimer);
     __toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
   }
+
+  if (car) renderInner();
+  else Drive.start(main);
 </script>
+<i id="car-ready" hidden></i>
 
 <!-- ═══ LOADS THE CAR LIST ═══ -->
 <script type="module">
-
-  function toDeliveryUrl(url){
-    if (!url || typeof url !== 'string' || !url.includes('/upload/')) return url;
-    let out = url.replace(/\.(heic|heif)(\?.*)?$/i, '.jpg$2');
-    if (!/\/upload\/(f_auto|.*[,/]f_auto)/.test(out)) {
-      out = out.replace('/upload/', '/upload/f_auto,q_auto/');
-    }
-    return out;
-  }
 
   // One car list: the cars come from the fleet-manager app (app-cars.js).
   window.__udriveRetryCars = window.watchAppCars(toDeliveryUrl, window.__udriveApplyCars, window.__udriveCarsFailed);

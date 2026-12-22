@@ -1,8 +1,15 @@
-/* Trip form shared by index.html (pop-up) and car.html: airport buttons,
-   Pickup / Return blocks and the tap-two-days calendar. Logic is in trip.js. */
+/* Trip form shared by index.html (pop-up) and car.html: a button for each pickup
+   place, Pickup / Return blocks and the tap-two-days calendar. Logic is in trip.js. */
 /* One airport per row with a round mark: reads as "choose one". Side by side they
    lined up with the Pickup / Return boxes below and looked like pickup-here, return-there. */
 .loc-pick { display: grid; grid-template-columns: 1fr; gap: 7px; }
+/* Four places or more go two by two, so the dates stay near. A long name takes
+   the row for itself, and so does one that is left over. */
+.loc-pick.many { display: flex; flex-wrap: wrap; }
+.loc-pick.many .loc-btn { flex: 1 1 calc(50% - 4px); min-width: fit-content; }
+/* A name in other letters than the page's still lines up with the round marks. */
+.loc-btn bdi { min-width: 0; overflow-wrap: anywhere; text-align: left; }
+[dir="rtl"] .loc-btn bdi { text-align: right; }
 .loc-btn {
   display: flex; align-items: center; gap: 11px; text-align: start;
   background: var(--surface); color: var(--txt);

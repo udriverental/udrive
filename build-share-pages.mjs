@@ -6,8 +6,12 @@
 //
 // Reads cars from Firestore via the public REST API — no auth needed
 // because the live site already reads `cars` anonymously.
+//
+// It also writes site-settings.js: what the owner set in the app for the
+// website (WhatsApp number, pickup places, languages…), so every page opens
+// with it (follow-settings.js).
 
-import { mkdir, writeFile, readdir, unlink } from 'node:fs/promises';
+import { mkdir, writeFile, readFile, readdir, unlink } from 'node:fs/promises';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -20,11 +24,13 @@ const PROJECT_ID = 'udrive-3ced9';
 //    (see app-cars.js). Returns null until the app publishes listings, and
 //    the Firestore reader below is used instead. ──────────────────────────
 const APP_FEED = 'https://fleet-manager2-0.vercel.app/api/public-availability?account=udrive';
+let appSite = null;                    // the website's own settings, from the same feed
 async function fetchAppCars() {
   try {
     const res = await fetch(`${APP_FEED}&cb=${Date.now()}`);
     if (!res.ok) return null;
     const feed = await res.json();
+    appSite = feed.site;
     const rows = (feed.cars || []).filter(r => r && r.car && r.car.name && Array.isArray(r.car.imgs) && r.car.imgs.length);
     if (!rows.length) return null;
     return rows.map((r, i) => ({
@@ -200,8 +206,28 @@ ${photos}
 `;
 }
 
+// ── site-settings.js ────────────────────────────────────────────
+// Checked and written by the pages' own rules (clean and file in
+// follow-settings.js). Without usable settings in the feed the file stays as it
+// is, and a number that can't be right leaves the one that is in it. A slip here
+// must not stop the share pages.
+async function writeSettings() {
+  await import('./follow-settings.js');
+  const path = join(ROOT, 'site-settings.js');
+  const before = await readFile(path, 'utf8').catch(() => '');
+  let was = null;
+  try { was = Site.clean(JSON.parse(before.slice(before.indexOf('{'), before.lastIndexOf('}') + 1))); } catch { /* no file yet, or not readable */ }
+  const now = Site.clean(appSite, was);
+  if (!now) { console.log('No website settings in the feed: site-settings.js left as it is.'); return; }
+  const after = Site.file(now);
+  if (after === before) return;
+  await writeFile(path, after);
+  console.log('✔ wrote site-settings.js');
+}
+
 // ── Main ────────────────────────────────────────────────────────
 const cars = (await fetchCars()).filter(c => !c.hidden && c.name);
+await writeSettings().catch(e => console.warn('site-settings.js left as it is:', e.message));
 await mkdir(OUT_DIR, { recursive: true });
 
 const wanted = new Set();

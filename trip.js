@@ -1,6 +1,6 @@
 // Trip form shared by index.html (pop-up) and car.html. Styles are in trip.css.
 // book.html uses only the saved trip and the date words from here.
-//  - two airport buttons
+//  - a button for each pickup place the owner ticked in the app (follow-settings.js)
 //  - Pickup / Return blocks with the date written in words
 //  - one calendar: tap the pickup day, then the return day
 //  - remembers the trip (airport, dates, times) so the next car opens with it
@@ -13,11 +13,14 @@
   const IDS = ['m-loc', 'm-pd', 'm-pt', 'm-rd', 'm-rt'];
   const STR = {
     en: { pd: 'Pickup', rd: 'Return', choose: 'Choose date', hintPd: 'Tap your pickup day', hintRd: 'Now tap your return day',
-          done: 'Done', timePd: 'Pickup time', timeRd: 'Return time', prev: 'Previous month', next: 'Next month' },
+          done: 'Done', timePd: 'Pickup time', timeRd: 'Return time', prev: 'Previous month', next: 'Next month',
+          place: '📍 Pickup Location', choosePlace: 'Choose your pickup location' },
     sq: { pd: 'Marrja', rd: 'Kthimi', choose: 'Zgjidh datën', hintPd: 'Prekni ditën e marrjes', hintRd: 'Tani prekni ditën e kthimit',
-          done: 'U krye', timePd: 'Ora e marrjes', timeRd: 'Ora e kthimit', prev: 'Muaji i kaluar', next: 'Muaji tjetër' },
+          done: 'U krye', timePd: 'Ora e marrjes', timeRd: 'Ora e kthimit', prev: 'Muaji i kaluar', next: 'Muaji tjetër',
+          place: '📍 Vendi i Marrjes', choosePlace: 'Zgjidhni vendin e marrjes' },
     ar: { pd: 'الاستلام', rd: 'الارجاع', choose: 'اختر التاريخ', hintPd: 'اضغط على يوم الاستلام', hintRd: 'والان اضغط على يوم الارجاع',
-          done: 'تم', timePd: 'وقت الاستلام', timeRd: 'وقت الارجاع', prev: 'الشهر السابق', next: 'الشهر التالي' },
+          done: 'تم', timePd: 'وقت الاستلام', timeRd: 'وقت الارجاع', prev: 'الشهر السابق', next: 'الشهر التالي',
+          place: '📍 مكان الاستلام', choosePlace: 'اختر مكان الاستلام' },
   };
   // Arabic: western digits and the ordinary calendar, whatever the phone's region.
   const LOCALE = { en: 'en-GB', ar: 'ar-u-nu-latn-ca-gregory' };
@@ -53,6 +56,7 @@
   let open = false;          // is the calendar showing
   let stage = 'pd';          // which day the next tap sets: 'pd' pickup, 'rd' return
   let view = null;           // month on show: { y, m }
+  let mine = '';             // the place tapped on this page: it stays, even if the owner takes it off meanwhile
 
   function save() {
     const t = {};
@@ -61,7 +65,10 @@
   }
   // The saved trip, for this form and for book.html, whose boxes have other ids:
   // { 'm-loc', 'm-pd', 'm-pt', 'm-rd', 'm-rt' }.
+  // A place that is the only one was chosen for them, not by them: it isn't kept,
+  // or it would still be ticked the day there are two.
   function remember(t) {
+    if (window.Site && Site.places().length === 1) t = { ...t, 'm-loc': (saved() || {})['m-loc'] || '' };
     try { localStorage.setItem(KEY, JSON.stringify(t)); } catch {}
   }
   // What was saved, or null. Dates that have passed, or a return that isn't
@@ -75,13 +82,41 @@
     return ok ? t : { 'm-loc': t['m-loc'] || '' };
   }
 
-  // The airport value lives in a hidden input; the two buttons show and set it.
+  // A button for each pickup place. t = the page's words: its own for the two
+  // airports, and "Airport" above the buttons as long as there is nothing else.
+  // Drawn again when the language or the owner's list changes; what was chosen stays.
+  function places(t) {
+    const pick = el('m-loc-pick'), input = el('m-loc');
+    if (!pick) return;
+    const list = Site.places(mine), air = Site.airports(list), s = STR[lang()], drawn = JSON.stringify(list.map(p => [p.value, Site.placeName(p, t, lang())]));
+    el('m-loc-label').textContent = air ? t.labelLoc : s.place;
+    pick.nextElementSibling.textContent = air ? t.alertLoc : s.choosePlace;
+    if (pick.dataset.drawn === drawn) return;         // the same buttons: a finger may be on one
+    pick.dataset.drawn = drawn;
+    const at = pick.contains(document.activeElement) ? document.activeElement.dataset.loc : null;
+    pick.replaceChildren(...list.map(p => {
+      const b = document.createElement('button');
+      Object.assign(b, { type: 'button', className: 'loc-btn' });
+      b.setAttribute('role', 'radio');
+      b.dataset.loc = p.value;
+      // A name in other letters than the page's keeps its own order, brackets and all.
+      if (p.own) b.textContent = Site.placeName(p, t, lang());
+      else { const name = document.createElement('bdi'); name.textContent = Site.placeName(p, t, lang()); b.append(name); }
+      return b;
+    }));
+    pick.classList.toggle('many', list.length > 3);
+    setLoc(input.value || (saved() || {})['m-loc']);
+    if (at !== null) [...pick.children].find(b => b.dataset.loc === at)?.focus({ preventScroll: true });
+  }
+
+  // The place lives in a hidden input; the buttons show and set it. The only one
+  // there is, is chosen already.
   function setLoc(value) {
     const input = el('m-loc');
     if (!input) return;
-    const known = [...document.querySelectorAll('.loc-btn')].some(b => b.dataset.loc === value);
-    input.value = known ? value : '';
-    document.querySelectorAll('.loc-btn').forEach(b => {
+    const all = [...document.querySelectorAll('.loc-btn')], hit = all.find(b => b.dataset.loc === value) || (all.length === 1 ? all[0] : null);
+    input.value = hit ? hit.dataset.loc : '';
+    all.forEach(b => {
       const on = b.dataset.loc === input.value;
       b.classList.toggle('on', on);
       b.setAttribute('aria-checked', on ? 'true' : 'false');
@@ -201,8 +236,18 @@
     }
     render();
   }
+  // What stands in the form, and putting it back after the page was drawn again:
+  // empty boxes too, and also where nothing can be saved.
+  function values() {
+    return el('m-pd') ? Object.fromEntries(IDS.map(id => [id, el(id).value])) : null;
+  }
+  function fill(t) {
+    if (t['m-loc']) setLoc(t['m-loc']);
+    IDS.slice(1).forEach(id => { el(id).value = t[id]; });
+    render();
+  }
 
-  // True when airport and both dates are there; otherwise marks what's missing in red.
+  // True when the place and both dates are there; otherwise marks what's missing in red.
   function check() {
     const missing = [];
     if (!el('m-loc').value) missing.push(el('m-loc-pick'));
@@ -215,7 +260,7 @@
   document.addEventListener('click', e => {
     const t = e.target.closest && e.target.closest('.loc-btn, .trip-date, .cal-day, .cal-nav, .cal-done');
     if (!t) return;
-    if (t.classList.contains('loc-btn')) { setLoc(t.dataset.loc); save(); return; }
+    if (t.classList.contains('loc-btn')) { mine = t.dataset.loc; setLoc(mine); save(); return; }
     if (t.classList.contains('trip-date')) {
       let want = t.dataset.leg;
       if (want === 'rd' && !el('m-pd').value) want = 'pd';       // no pickup yet: start there
@@ -235,6 +280,20 @@
     }
     open = false; render();                                       // Done
   });
+  // The arrow keys go through the places, as in any "choose one" list. Here and
+  // not further: on a car's page the same keys turn the photos.
+  document.addEventListener('keydown', e => {
+    const b = e.target.closest && e.target.closest('.loc-btn');
+    if (!b || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    const on = document.documentElement.dir === 'rtl' ? 'ArrowLeft' : 'ArrowRight', back = on === 'ArrowLeft' ? 'ArrowRight' : 'ArrowLeft';
+    const step = e.key === 'ArrowDown' || e.key === on ? 1 : e.key === 'ArrowUp' || e.key === back ? -1 : 0;
+    if (!step) return;
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    const all = [...document.querySelectorAll('.loc-btn')], to = all[(all.indexOf(b) + step + all.length) % all.length];
+    to.focus();
+    to.click();
+  });
   // Back from another page where the trip was changed, with this page kept by the browser as it was.
   window.addEventListener('pageshow', e => {
     if (!e.persisted || !el('m-pd')) return;
@@ -250,6 +309,6 @@
     return ms > 0 ? Math.ceil(ms / 86400000) : 0;
   }
 
-  window.Trip = { mount, render, restore, check, setLoc, days, fmtDate, fmtTime, saved, remember };
+  window.Trip = { mount, places, render, restore, values, fill, check, setLoc, days, fmtDate, fmtTime, saved, remember };
   mount();   // index.html: the pop-up is already in the page. car.html calls mount() after it draws its form. book.html has its own boxes.
 })();

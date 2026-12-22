@@ -2,7 +2,8 @@
 //  ONE CAR LIST — the website's cars come from the fleet-manager app.
 //
 //  The app publishes, per company, every car switched on for the website:
-//  its listing (name, photos, price, description…) and its busy dates.
+//  its listing (name, photos, price, description…) and its busy dates, and
+//  with them the website's own settings (follow-settings.js).
 //  window.loadAppCars() fetches that list and returns the cars in the shape
 //  the pages already use, or null when the app has no listings for this
 //  company yet (the pages then fall back to the old website database, so
@@ -30,11 +31,24 @@ window.APP_FEED_DATA = null;   // the last download as it came (book.html reads 
    and the fresh one takes over when it is in. Ten minutes at most, and never for
    the free dates (book.html asks for those itself). */
 const FEED_KEPT = 'udriveFeed', FEED_MINUTES = 10;
-window.savedAppCars = function (toDeliveryUrl) {
+function keptFeed() {
   try {
     const kept = JSON.parse(sessionStorage.getItem(FEED_KEPT) || 'null');
-    return kept && Date.now() - kept.at < FEED_MINUTES * 60000 ? carsFromFeed(kept.feed, toDeliveryUrl) : null;
+    return kept && Date.now() - kept.at < FEED_MINUTES * 60000 ? kept.feed : null;
   } catch (e) { return null; }
+}
+/* The list also carries what the owner set for the website (follow-settings.js).
+   It goes on the page before the cars do, and must never hold them back. */
+function tellSettings(feed) {
+  if (!feed || !window.Site) return;
+  try { Site.follow(feed.site); } catch (e) { console.error(e); }
+}
+const openedWith = keptFeed();
+tellSettings(openedWith);
+// Back to a page the phone kept as it was: the page in between may have brought newer settings.
+window.addEventListener('pageshow', e => { if (e.persisted) tellSettings(keptFeed()); });
+window.savedAppCars = function (toDeliveryUrl) {
+  try { return carsFromFeed(openedWith, toDeliveryUrl); } catch (e) { return null; }
 };
 function carsFromFeed(feed, toDeliveryUrl) {
   const fix = typeof toDeliveryUrl === 'function' ? toDeliveryUrl : (u => u);
@@ -72,6 +86,7 @@ window.loadAppCars = async function (toDeliveryUrl) {
     const res = await fetch(window.APP_FEED, ctl ? { signal: ctl.signal } : undefined);
     if (!res.ok) return null;
     const feed = await res.json();
+    tellSettings(feed);
     const cars = carsFromFeed(feed, toDeliveryUrl);
     if (!cars) return null;
     window.APP_FEED_DATA = feed;

@@ -25,15 +25,21 @@
 
   <link rel="icon" type="image/png" href="brand_assets/udrive-icon.png" />
   <link rel="apple-touch-icon" href="brand_assets/udrive-icon.png" />
+  <!-- What the owner sets in the app: the WhatsApp number (it stands nowhere on
+       this page), the pickup places, the languages… First, so all of it is right
+       from the start. -->
+  <script src="site-settings.js?v=1"></script>
+  <script src="follow-settings.js?v=1"></script>
   <script src="cars-data.js"></script>
-<script src="app-cars.js?v=8"></script>
+<script src="app-cars.js?v=9"></script>
+<script>Site.start();</script>
 <script src="motion.js?v=1"></script>
 <script>
 /* Someone comes from the list: the first thing they see is the page with the car
    on it, so the photo they tapped has somewhere to grow (Opening, motion.js). */
 try { if (sessionStorage.getItem('udriveOpen')) { const l = document.createElement('link'); l.rel = 'expect'; l.href = '#car-ready'; l.setAttribute('blocking', 'render'); document.head.append(l); } } catch {}
 </script>
-<script src="trip.js?v=4"></script>
+<script src="trip.js?v=5"></script>
 <script src="good-to-know.js?v=2"></script>
 <script src="visit.js?v=1" defer></script>
   <!-- The list and the photos start sooner when these two lines are open already. -->
@@ -446,9 +452,10 @@ try { if (sessionStorage.getItem('udriveOpen')) { const l = document.createEleme
     .notfound .nf-wa:hover { background: #1ea851; }
     .notfound.loading h1 { margin-bottom: 0; }
   </style>
-<link rel="stylesheet" href="trip.css?v=3" />
+<link rel="stylesheet" href="trip.css?v=4" />
 <link rel="stylesheet" href="motion.css?v=1" />
 <link rel="stylesheet" href="good-to-know.css?v=1" />
+<link rel="stylesheet" href="conds.css?v=1" />
 </head>
 <body>
 
@@ -625,26 +632,7 @@ try { if (sessionStorage.getItem('udriveOpen')) { const l = document.createEleme
     },
   };
 
-  let lang = 'en';
-  try {
-    const saved = localStorage.getItem('udriveLang');
-    if (saved && T[saved]) lang = saved;
-  } catch {}
-  /* A link with ?lang=ar (or sq, en) opens in that language and keeps it. */
-  {
-    const want = new URLSearchParams(location.search).get('lang');
-    if (want && T[want]) {
-      lang = want;
-      try {
-        localStorage.setItem('udriveLang', want);
-        /* Kept now, so the address lets go of it: else Back or a reload would
-           undo a language chosen later. */
-        const u = new URL(location.href);
-        u.searchParams.delete('lang');
-        history.replaceState(history.state, '', u);
-      } catch {}
-    }
-  }
+  let lang = Site.lang();   // chosen before, asked for by the link (?lang=ar), or the one the owner opens the site in
   // Apply lang/dir + localized loading message and back-link before first render.
   document.documentElement.lang = lang;
   document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
@@ -657,10 +645,10 @@ try { if (sessionStorage.getItem('udriveOpen')) { const l = document.createEleme
     document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('on', b.dataset.lang === lang));
   });
 
-  function setLang(code) {
-    if (!T[code]) code = 'en';
+  /* Tapped by the visitor: kept for the next pages. */
+  function setLang(code) { showLang(Site.choose(code)); }
+  function showLang(code) {
     lang = code;
-    try { localStorage.setItem('udriveLang', code); } catch {}
     document.documentElement.lang = code;
     document.documentElement.dir = code === 'ar' ? 'rtl' : 'ltr';
     document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('on', b.dataset.lang === code));
@@ -668,6 +656,26 @@ try { if (sessionStorage.getItem('udriveOpen')) { const l = document.createEleme
     if (back) back.textContent = T[code].navBack;
     renderInner();
   }
+  /* The parts of the page the owner fills in: the pickup places and "Good to know". */
+  function ownWords() {
+    Trip.places(T[lang]);
+    const page = main.querySelector('.page');
+    if (!page) return;
+    page.querySelector('.conds')?.remove();
+    page.insertAdjacentHTML('beforeend', Site.conds(lang));
+  }
+  /* The app's list brought newer settings than the page opened with. Another
+     language draws the page again: what is chosen and typed in the form stays. */
+  Site.changed = () => {
+    const now = Site.lang();
+    if (now === lang) { ownWords(); return; }
+    const form = Trip.values(), at = document.activeElement?.id;
+    showLang(now);
+    if (!form) return;
+    Trip.fill(form);
+    calcSummary();
+    if (at) document.getElementById(at)?.focus({ preventScroll: true });
+  };
 
   // ── Resolve which car to show ──
   const params = new URLSearchParams(location.search);
@@ -717,6 +725,7 @@ try { if (sessionStorage.getItem('udriveOpen')) { const l = document.createEleme
   document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('on', b.dataset.lang === lang));
   const back = document.getElementById('nav-back-link');
   if (back) back.textContent = t.navBack;
+  Site.shown();
 
   if (!car && listState === 'loading') {
     main.innerHTML = Drive.html(t.loading);
@@ -729,7 +738,7 @@ try { if (sessionStorage.getItem('udriveOpen')) { const l = document.createEleme
         <div class="notfound-btns">
           <button type="button" onclick="retryCars()">${t.tryAgain}</button>
           ${focus ? '' /* a shared link shows no contact button: the client is already in our chat */
-            : `<a class="nf-wa" href="https://wa.me/355693999646?text=${encodeURIComponent(t.loadFailWaMsg + ' ' + location.href)}" target="_blank" rel="noopener">${t.loadFailWa}</a>`}
+            : `<a class="nf-wa" href="${Site.wa(t.loadFailWaMsg + ' ' + location.href)}" target="_blank" rel="noopener">${t.loadFailWa}</a>`}
         </div>
       </div>`;
   } else if (!car) {
@@ -739,7 +748,7 @@ try { if (sessionStorage.getItem('udriveOpen')) { const l = document.createEleme
         <p>${t.notFoundBody}</p>
         ${focus
           // A shared link must never lead to the rest of the fleet — send them to us instead.
-          ? `<a href="https://wa.me/355693999646?text=${encodeURIComponent(t.notFoundWaMsg + ' ' + location.href)}" target="_blank" rel="noopener">${t.notFoundWa}</a>`
+          ? `<a href="${Site.wa(t.notFoundWaMsg + ' ' + location.href)}" target="_blank" rel="noopener">${t.notFoundWa}</a>`
           : `<a href="index.html">${t.notFoundCta}</a>`}
       </div>`;
   } else {
@@ -809,12 +818,9 @@ try { if (sessionStorage.getItem('udriveOpen')) { const l = document.createEleme
 
             <div class="form-grid">
               <div class="mg-full">
-<span class="f-label" id="m-loc-label">${t.labelLoc}</span>
-        <div class="loc-pick" id="m-loc-pick" role="radiogroup" aria-labelledby="m-loc-label">
-          <button type="button" class="loc-btn" role="radio" aria-checked="false" data-loc="Tirana International Airport (TIA)">${t.airportTia}</button>
-          <button type="button" class="loc-btn" role="radio" aria-checked="false" data-loc="Pristina Airport (PRN)">${t.airportPrn}</button>
-        </div>
-        <div class="loc-err">${t.alertLoc}</div>
+<span class="f-label" id="m-loc-label"></span>
+        <div class="loc-pick" id="m-loc-pick" role="radiogroup" aria-labelledby="m-loc-label"></div>
+        <div class="loc-err"></div>
         <input type="hidden" id="m-loc" value="" />
               </div>
               <div class="mg-full" id="trip-dates"></div>
@@ -842,6 +848,7 @@ try { if (sessionStorage.getItem('udriveOpen')) { const l = document.createEleme
         </div>
       </section>`;
 
+    ownWords();
     initGallery();
     if (focus) GoodToKnow.start(main); else initBooking();
   }
@@ -1096,7 +1103,7 @@ try { if (sessionStorage.getItem('udriveOpen')) { const l = document.createEleme
     const rd  = document.getElementById('m-rd').value;
     const rt  = document.getElementById('m-rt').value || '00:00';
     const t = T[lang] || T.en;
-    if (!Trip.check()) return;   // marks a missing airport or date in red
+    if (!Trip.check()) return;   // marks a missing place or date in red
     const pickup = new Date(`${pd}T${pt}`);
     const ret    = new Date(`${rd}T${rt}`);
     if (ret <= pickup) { alert(t.alertDates); return; }
@@ -1122,7 +1129,7 @@ try { if (sessionStorage.getItem('udriveOpen')) { const l = document.createEleme
       '',
       t.waPlease,
     ];
-    window.open(`https://wa.me/355693999646?text=${encodeURIComponent(lines.join('\n'))}`, '_blank');
+    window.open(Site.wa(lines.join('\n')), '_blank');
   }
 
   // ── Copy link ──

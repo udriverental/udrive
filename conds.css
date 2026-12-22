@@ -1,0 +1,36 @@
+/* "Good to know": the owner's own words about deposit, age, payment… (Site.conds
+   in follow-settings.js). At the end of the home page and on every car's page.
+   Not the little road with promises on client links: that is good-to-know.css. */
+.conds { padding: 22px 20px 24px; background: linear-gradient(180deg, rgba(24,24,38,.95), rgba(13,13,26,.95)); border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 20px 50px -25px rgba(0,0,0,.6); }
+.conds-title { margin-bottom: 16px; font-size: 1.6rem; font-weight: 600; line-height: 1.2; letter-spacing: -.01em; }
+.conds-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px 32px; }
+/* A thin line over each one, orange where it starts. */
+.conds-item { position: relative; padding-top: 13px; border-top: 1px solid var(--line); }
+.conds-item::before { content: ''; position: absolute; inset-inline-start: 0; top: -1px; width: 22px; height: 1px; background: #ea5a1e; }
+.conds dt { font-size: 14.5px; font-weight: 600; line-height: 1.4; }
+/* Lines as the owner broke them. Words in another language read their own way
+   but stay on the side of their title. */
+.conds dd { max-width: 68ch; margin-top: 4px; color: #a5a5c4; font-size: 14px; line-height: 1.6; text-align: left; white-space: pre-line; overflow-wrap: anywhere; }
+html[lang="ar"] .conds dd { text-align: right; }
+html[lang="ar"] .conds-title { font-size: 1.3rem; line-height: 1.5; letter-spacing: 0; }
+
+/* Home page: after the road, before the footer. */
+.conds-home:not(:empty) { max-width: 1140px; margin: 0 auto; padding: 0 20px 40px; }
+
+/* A car's page: under the booking box on a phone. Beside it on a computer, in the
+   space under the photos and the description. */
+@media (min-width: 900px) {
+  .page:has(> .conds) { grid-template-rows: auto 1fr; }
+  .page:has(> .conds) > .details { grid-row: 1 / span 2; grid-column: 2; }
+  .page > .conds { grid-column: 1; }
+}
+/* On a client link the road above has the same title already. */
+body.focus .conds-title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+@media (min-width: 640px) {
+  .conds { padding: 26px 26px 28px; }
+  .conds-list:not(.conds-1) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 1000px) {
+  .conds-home :is(.conds-3, .conds-5, .conds-6) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}

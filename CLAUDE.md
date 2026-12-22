@@ -1,54 +1,36 @@
-# CLAUDE.md — Frontend Website Rules
+# rihladrive.com
 
-## Always Do First
-- **Invoke the `frontend-design` skill** before writing any frontend code, every session, no exceptions.
+UDrive's car rental website. Plain HTML, CSS and JavaScript, no framework and no build step. GitHub Pages serves this folder as it is, so a push to `main` is live within minutes, and **every file here, this one included, can be read by anyone**: never put passwords, client details or money figures in it.
 
-## Reference Images
-- If a reference image is provided: match layout, spacing, typography, and color exactly. Swap in placeholder content (images via `https://placehold.co/`, generic copy). Do not improve or add to the design.
-- If no reference image: design from scratch with high craft (see guardrails below).
-- Screenshot your output, compare against reference, fix mismatches, re-screenshot. Do at least 2 comparison rounds. Stop only when no visible differences remain or user says so.
+## Where things are
+- `index.html`: home page with the cars and the booking pop-up. `car.html`: one car. `book.html`: free cars for chosen dates.
+- `app-cars.js`: brings the cars, prices, photos and busy days from the Fleeta app. To change a car, change it in the app, never here. (`cars-data.js` holds no cars any more, only shared helpers.)
+- `follow-settings.js`: what is set in the app under Settings > Website (WhatsApp number, pickup places, languages, "Good to know").
+- `trip.js`: the date picker. `motion.js` and `home-motion.js`: what moves. `good-to-know.js`: the end of a car link sent to a client. `visit.js`: counts visits by country only.
+- **Made by a GitHub job, never edited by hand:** `c/` (the pages behind WhatsApp link previews), `sitemap.xml`, `site-settings.js`. To change them, change `build-share-pages.mjs`.
+- `make-og-images.mjs`: run by hand to redraw the preview pictures of the home and dates pages.
+- Retired: `admin.html`, `migrate.html`, `SETUP.md`.
 
-## Local Server
-- **Always serve on localhost** — never screenshot a `file:///` URL.
-- Start the dev server: `node serve.mjs` (serves the project root at `http://localhost:3000`)
-- `serve.mjs` lives in the project root. Start it in the background before taking any screenshots.
-- If the server is already running, do not start a second instance.
+## How to work here
+- **Start from the live version.** The job pushes here on its own and this folder is often far behind: `git fetch`, then work in a temporary worktree of `origin/main`. Run `git pull --rebase` before pushing.
+- Stage only your own files. `node_modules/` and old screenshots are part of the repo, so `git add -A` sweeps in junk.
+- When a task I asked for is done and checked, commit and push without asking, then look at the live page. Changes you suggest yourself need my yes first.
+- After changing a `.js` or `.css` file, raise its `?v=` number in every page that loads it, or phones keep the old one.
+- The websites of other companies (`site-template/` in the fleeta repo) are a separate copy. A fix here does not reach them: tell me if it is needed there too. The brand logos on car photos (`app-cars.js` here, `site-core.js` there) change together.
 
-## Screenshot Workflow
-- Puppeteer is installed at `C:/Users/nateh/AppData/Local/Temp/puppeteer-test/`. Chrome cache is at `C:/Users/nateh/.cache/puppeteer/`.
-- **Always screenshot from localhost:** `node screenshot.mjs http://localhost:3000`
-- Screenshots are saved automatically to `./temporary screenshots/screenshot-N.png` (auto-incremented, never overwritten).
-- Optional label suffix: `node screenshot.mjs http://localhost:3000 label` → saves as `screenshot-N-label.png`
-- `screenshot.mjs` lives in the project root. Use it as-is.
-- After screenshotting, read the PNG from `temporary screenshots/` with the Read tool — Claude can see and analyze the image directly.
-- When comparing, be specific: "heading is 32px but reference shows ~24px", "card gap is 16px but should be 24px"
-- Check: spacing/padding, font size/weight/line-height, colors (exact hex), alignment, border-radius, shadows, image sizing
+## Checking
+- `PORT=3100 node serve.mjs`, then `node screenshot.mjs http://localhost:3100 [label]` (phone size). Never open pages with `file:///`. Read the picture, fix what's off, and delete your test pictures.
+- Look at phone size and a wide screen, in English, Albanian and Arabic (Arabic runs right to left).
+- **The local copy talks to the real app.** Reserve on `book.html` puts a real request in the inbox, and searches there are counted. Block every non-GET request in test scripts.
 
-## Output Defaults
-- Single `index.html` file, all styles inline, unless user says otherwise
-- Tailwind CSS via CDN: `<script src="https://cdn.tailwindcss.com"></script>`
-- Placeholder images: `https://placehold.co/WIDTHxHEIGHT`
-- Mobile-first responsive
+## Rules that stay
+- **Photo quality beats speed.** Never lower it to save weight. Use only the photo widths listed in `app-cars.js`.
+- A car link sent to a client (`&focus=1`) shows only that car, with no contact button and no way to the other cars. This is on purpose.
+- No `<meta http-equiv="refresh">` in the `c/` pages: it stops AI tools reading them.
+- A car with no price says "Ask for the price", never 0€.
+- Text a visitor sees exists in all three languages. Write it the way we text customers.
 
-## Brand Assets
-- Always check the `brand_assets/` folder before designing. It may contain logos, color guides, style guides, or images.
-- If assets exist there, use them. Do not use placeholders where real assets are available.
-- If a logo is present, use it. If a color palette is defined, use those exact values — do not invent brand colors.
-
-## Anti-Generic Guardrails
-- **Colors:** Never use default Tailwind palette (indigo-500, blue-600, etc.). Pick a custom brand color and derive from it.
-- **Shadows:** Never use flat `shadow-md`. Use layered, color-tinted shadows with low opacity.
-- **Typography:** Never use the same font for headings and body. Pair a display/serif with a clean sans. Apply tight tracking (`-0.03em`) on large headings, generous line-height (`1.7`) on body.
-- **Gradients:** Layer multiple radial gradients. Add grain/texture via SVG noise filter for depth.
-- **Animations:** Only animate `transform` and `opacity`. Never `transition-all`. Use spring-style easing.
-- **Interactive states:** Every clickable element needs hover, focus-visible, and active states. No exceptions.
-- **Images:** Add a gradient overlay (`bg-gradient-to-t from-black/60`) and a color treatment layer with `mix-blend-multiply`.
-- **Spacing:** Use intentional, consistent spacing tokens — not random Tailwind steps.
-- **Depth:** Surfaces should have a layering system (base → elevated → floating), not all sit at the same z-plane.
-
-## Hard Rules
-- Do not add sections, features, or content not in the reference
-- Do not "improve" a reference design — match it
-- Do not stop after one screenshot pass
-- Do not use `transition-all`
-- Do not use default Tailwind blue/indigo as primary color
+## Look
+- Follow the look the site has: dark background, orange `#EA5A1E`, Cormorant Garamond for headings, DM Sans for text, Cairo for Arabic. Real photos and the logos in `brand_assets/`, no placeholders.
+- When I give a reference picture, match it exactly and add nothing.
+- Animate only `transform` and `opacity`, never `transition: all`. Everything you can tap has hover, focus-visible and active states. Phones set to "reduce motion" get the page standing still.

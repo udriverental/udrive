@@ -17,7 +17,8 @@
 (function (root) {
   'use strict';
   /* The number when the app sends none, or one that can't be right: without a
-     number no client reaches us. It stands only here and in site-settings.js. */
+     number no client reaches us. The pages carry it too, for the day this file
+     does not load. */
   const WA = '355693999646';
   const LANGS = ['en', 'sq', 'ar'];
   /* The two airports keep this site's own words on the button (`own`, in each

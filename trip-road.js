@@ -329,7 +329,10 @@
     const say = t ? [`${dates} · ${s().days(t.days)}`, dates] : [`📅 ${s().ask}`, `📅 ${s().askShort}`], was = pill.textContent;
     pill.hidden = false; pill.classList.toggle('on', !!t); pill.setAttribute('aria-label', t ? say[0] : s().ask);
     /* On the narrowest phones the longer words would lie over the last car type. */
+    const end = document.querySelector('#tabs .tab:last-child'); if (end) end.style.marginInlineEnd = '';
     for (const x of say) { pill.textContent = x; if (room()) break; }
+    /* Nothing fits beside the last type (Arabic on the widest iPhones): that type goes to a line of its own, as it does on narrower ones. */
+    if (end && !room()) { pill.textContent = say[0]; end.style.marginInlineEnd = pill.offsetWidth + 8 + 'px'; }
     if (was && was !== pill.textContent) anim(pill, [{ transform: 'scale(.94)', opacity: .4 }, {}], { duration: 220 });
   };
   const room = () => { if (getComputedStyle(pill).position !== 'absolute') return true; const p = pill.getBoundingClientRect(); return ![...document.querySelectorAll('#tabs .tab')].some(b => { const r = b.getBoundingClientRect(); return r.right > p.left - 6 && r.left < p.right + 6 && r.bottom > p.top && r.top < p.bottom; }); };

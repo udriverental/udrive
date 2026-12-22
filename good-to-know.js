@@ -5,6 +5,8 @@
 //  box the page ends with what they get: airport pickup, no credit card, no
 //  hidden fees, the deposit back in cash. The little car from the logo drives
 //  down a road past the four points, once, as they come on screen.
+//  No airport is named here on purpose: with two names a client could think the
+//  car can go back at the other one for free.
 //  Needs motion.js (the drawing of the car). Looks in good-to-know.css.
 //  A phone set to "reduce motion" gets the road drawn whole, the car at its end.
 // ─────────────────────────────────────────────────────────────
@@ -13,21 +15,21 @@
   const T = {
     en: {
       title: 'Good to know',
-      pickup: ['Airport pickup', 'Tirana or Pristina, day or night. We wait for you at arrivals.'],
+      pickup: ['Airport pickup', 'Day or night, we wait for you at arrivals.'],
       card:   ['No credit card', "You don't need one to rent with us."],
       fees:   ['No hidden fees', 'You know the price before you land.'],
       cash:   ['Deposit back in cash', dep => `You get your <b>${dep}€</b> back when you return the car, right there at the airport.`],
     },
     sq: {
       title: 'Mirë ta dini',
-      pickup: ['Marrja në aeroport', 'Në Tiranë ose Prishtinë, ditën apo natën. Ju presim te mbërritjet.'],
+      pickup: ['Marrja në aeroport', 'Ditën apo natën, ju presim te mbërritjet.'],
       card:   ['Pa kartë krediti', 'Nuk ju duhet për të marrë makinën.'],
       fees:   ['Pa tarifa të fshehura', 'E dini çmimin para se të zbarkoni.'],
       cash:   ['Depozita kthehet në cash', dep => `I merrni <b>${dep}€</b> mbrapsht kur ktheni makinën, aty në aeroport.`],
     },
     ar: {
       title: 'معلومات تهمك',
-      pickup: ['الاستلام من المطار', 'تيرانا او بريشتينا، بالليل او بالنهار. ننتظرك في صالة الوصول.'],
+      pickup: ['الاستلام من المطار', 'بالليل او بالنهار، ننتظرك في صالة الوصول.'],
       card:   ['بدون بطاقة ائتمان', 'ما تحتاجها عشان تستأجر معنا.'],
       fees:   ['بدون رسوم خفية', 'تعرف السعر قبل ما توصل.'],
       cash:   ['وديعتك ترجع لك كاش', dep => `ترجع لك <b>\u200E${dep}€</b> وقت ما ترجع السيارة، وانت بالمطار.`],

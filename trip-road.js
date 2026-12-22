@@ -53,7 +53,7 @@
       let id = null, x0 = 0, y0 = 0, on = false, smp = [], sx = 0, sy = 0;
       const main = (a, b) => (axis === 'y' ? [b, a] : [a, b]);
       const mine = (a, b) => axis === 'xy' || Math.abs(a) > Math.abs(b) * 1.1;
-      e.addEventListener('pointerdown', ev => { if (id !== null || ev.button || (touch && ev.pointerType === 'mouse') || (ev.pointerType === 'touch' && ev.clientX < 24)) return; id = ev.pointerId; x0 = ev.clientX; y0 = ev.clientY; on = false; smp = []; });
+      e.addEventListener('pointerdown', ev => { if (id !== null || ev.button || (touch && ev.pointerType === 'mouse') || (ev.pointerType === 'touch' && ev.clientX < 24)) return; id = ev.pointerId; x0 = ev.clientX; y0 = ev.clientY; on = false; smp = []; far(addEventListener); });
       e.addEventListener('pointermove', ev => {
         if (ev.pointerId !== id) return;
         let dx = ev.clientX - x0, dy = ev.clientY - y0;
@@ -67,8 +67,11 @@
         smp.push({ x: ev.clientX, y: ev.clientY, t: ev.timeStamp }); if (smp.length > 40) smp.shift();
         move(dx, dy, ev);
       });
+      /* A mouse can let go beside the element before the drag began: without this it would go on when it only passes over. */
+      const far = f => { f('pointerup', up); f('pointercancel', up); };
       const up = ev => {
-        if (ev.pointerId !== id) return;
+        if (id !== null && ev.pointerId !== id) return;
+        far(removeEventListener); if (id === null) return;
         id = null; if (!on) return; on = false; setTimeout(() => { Hand.swallow = false; }, 60);
         const z = smp[smp.length - 1], a = z && smp.find(q => z.t - q.t <= 100), rest = !z || ev.type === 'pointercancel' || ev.timeStamp - z.t > 80 || z.t <= a.t, dt = rest ? 1 : (z.t - a.t) / 1000;
         end(ev.clientX - x0, ev.clientY - y0, { vx: rest ? 0 : (z.x - a.x) / dt, vy: rest ? 0 : (z.y - a.y) / dt, cancelled: ev.type === 'pointercancel' });
@@ -135,7 +138,8 @@
     const load = (p, k) => { const one = Date.UTC(Math.floor((base + k) / 12), (base + k) % 12, 1) / 864e5; p.month = base + k; p.first = one - (new Date(one * 864e5).getUTCDay() + 6) % 7; p.e.style.visibility = k < 0 || k >= MONTHS ? 'hidden' : ''; rest(p); };
     const place = v => { x = v; pages.forEach((p, i) => { p.e.style.transform = `translateX(${(i - 1) * (W + 28) * (rtl() ? -1 : 1) + x}px)`; p.e.inert = i !== 1; }); };
 
-    /* Months: the new one is there at once and only the picture catches up, so it can be caught on the way. */
+    /* Months: the new one is there at once and only the picture catches up, so it can be caught on the way.
+       It is drawn anew each time: the trip may have changed since, and after two quick taps the page beside is still an old month. */
     const chip = quick => {
       [...chips.children].forEach((c, i) => { c.classList.toggle('on', i === m); c.setAttribute('aria-pressed', i === m); });
       const b = chips.children[m]; if (!b) return;
@@ -145,7 +149,7 @@
     const turn = (to, v = 0) => {
       const d = Math.sign(to - m), P = (W + 28) * (rtl() ? -1 : 1);
       if (slide) slide.stop(); slide = null;
-      if (d) { if (Math.abs(to - m) > 1) load(pages[1 + d], to); m = to; if (d > 0) pages.push(pages.shift()); else pages.unshift(pages.pop()); place(x + d * P); chip(); }
+      if (d) { load(pages[1 + d], to); m = to; if (d > 0) pages.push(pages.shift()); else pages.unshift(pages.pop()); place(x + d * P); chip(); }
       const me = slide = Hand.spring(x, 0, v, place, { response: .34 });
       me.done.then(() => { if (slide === me) { slide = null; sides(); } });
     };
@@ -176,7 +180,7 @@
     function ends(p) {
       [p.car, p.dot].forEach((e, i) => {
         const car = !i; let s0, y0, d0, moved = false;
-        e.addEventListener('pointerdown', ev => { ev.stopPropagation(); if (ev.button || (!car && !rd)) return; moved = false; d0 = pd + '/' + rd; grab(p, car); });
+        e.addEventListener('pointerdown', ev => { ev.stopPropagation(); if (ev.button || (!car && !rd)) return; moved = false; d0 = pd + '/' + rd; try { e.setPointerCapture(ev.pointerId); } catch { /* already up */ } grab(p, car); });
         for (const k of ['pointerup', 'pointercancel']) e.addEventListener(k, () => { if (!moved && e.classList.contains('held')) drop(p, car, { vx: 0, vy: 0 }); });
         /* On touch the finger also has to reach the drag code under this listener, so it hangs on the car itself. */
         Hand.drag(e, { axis: 'xy', can: () => car || !!rd, start() { moved = true; s0 = e._s; y0 = e._y; }, move: (dx, dy) => pull(p, car, s0 + dx * (rtl() ? -1 : 1), y0 + dy), end(dx, dy, v) { drop(p, car, v); keep('udrivePull', '1'); if (d0 !== pd + '/' + rd) { aim = ''; out(set); } } });
@@ -366,6 +370,8 @@
       document.addEventListener('visibilitychange', seen); addEventListener('blur', blur); addEventListener('focus', focus);
       off = () => { clearTimeout(t); document.removeEventListener('visibilitychange', seen); removeEventListener('blur', blur); removeEventListener('focus', focus); off = null; };
     },
+    /* Another car is being booked meanwhile: its pop-up must not be closed by the one before. */
+    leave() { if (off) { off(); stamp(); } Asked.hush(true); },
     say(url) {
       Asked.hush(true); note = el('asked-note', `<span></span><a target="_blank" rel="noopener"></a><button type="button" class="asked-x">✕</button>`); note.setAttribute('role', 'status');
       note.children[0].textContent = s().notSent; note.children[1].textContent = s().openAgain; note.children[1].href = url; note.children[2].setAttribute('aria-label', s().close); document.body.append(note);

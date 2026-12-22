@@ -207,6 +207,8 @@
     if (t) {
       if (t['m-loc']) setLoc(t['m-loc']);
       ['m-pd', 'm-pt', 'm-rd', 'm-rt'].forEach(id => { if (el(id) && t[id]) el(id).value = t[id]; });
+      /* A time they emptied stays empty: with 10:00 back in it, this form would count other days than the prices do. */
+      if (t['m-pd']) ['m-pt', 'm-rt'].forEach(id => { if (el(id) && t[id] === '') el(id).value = ''; });
     }
     render();
   }

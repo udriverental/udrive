@@ -1057,7 +1057,7 @@ function ownWords() {
    may be open: what is chosen and typed in it stays. */
 Site.changed = () => {
   const now = Site.lang();
-  if (now === lang) { ownWords(); return; }
+  if (now === lang) { ownWords(); BookPop.words(); return; }
   showLang(now);
   if (activeCar) { carLine(); calcSummary(); }
   BookPop.words();

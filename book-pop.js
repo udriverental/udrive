@@ -66,7 +66,7 @@
   const gone = () => { if (isOpen) return; bg.classList.remove('open'); lift(0); };
   window.BookPop = {
     open() {
-      Asked.hush(true); halt(); clearTimeout(later); const was = isOpen, from = bg.classList.contains('open') ? y : null; back = document.activeElement; isOpen = true;
+      Asked.leave(); halt(); clearTimeout(later); const was = isOpen, from = bg.classList.contains('open') ? y : null; back = document.activeElement; isOpen = true;
       picking = false; if (turn) turn.stop(); box.classList.remove('picking'); for (const e of fades) e.inert = false; lay(0);
       BookPop.words(); bg.classList.add('open'); size(); body.scrollTop = 0; if (was) return;
       rest(true);

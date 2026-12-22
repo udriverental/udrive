@@ -28,7 +28,7 @@
   <!-- What the owner sets in the app: the WhatsApp number, the pickup places,
        the languages… First, so all of it is right from the start. -->
   <script src="site-settings.js?v=1"></script>
-  <script src="follow-settings.js?v=1"></script>
+  <script src="follow-settings.js?v=2"></script>
   <script src="cars-data.js"></script>
 <script src="app-cars.js?v=9"></script>
 <script>Site.start();</script>
@@ -615,7 +615,7 @@ try { if (sessionStorage.getItem('udriveOpen')) { const l = document.createEleme
     },
   };
 
-  let lang = Site.lang();   // chosen before, asked for by the link (?lang=ar), or the one the owner opens the site in
+  let lang = Site.lang();   // chosen before, asked for by the link (?lang=ar), or the phone's own
   // Apply lang/dir + localized loading message and back-link before first render.
   document.documentElement.lang = lang;
   document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';

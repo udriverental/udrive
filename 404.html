@@ -14,7 +14,7 @@
   <!-- What the owner sets in the app: here the WhatsApp number and the languages.
        The number written below is only for the day these two files do not load. -->
   <script src="/site-settings.js?v=1"></script>
-  <script src="/follow-settings.js?v=1"></script>
+  <script src="/follow-settings.js?v=2"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=DM+Sans:opsz,wght@9..40,400;9..40,600&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet" />
@@ -82,11 +82,7 @@
         sq: { title: 'Ky link nuk punon', body: 'Makina mund të jetë riemërtuar ose hequr nga faqja. Na e dërgoni linkun në WhatsApp dhe ju dërgojmë atë të saktin.', cta: 'Na shkruani në WhatsApp', msg: 'Përshëndetje UDrive! Linku që më dërguat nuk punon:' },
         ar: { title: 'هذا الرابط لا يعمل', body: 'ممكن اسم السيارة تغير أو انشالت من الموقع. أرسل لنا الرابط على واتساب ونرسل لك الصحيح.', cta: 'راسلنا على واتساب', msg: 'مرحبا UDrive، الرابط اللي أرسلتوه ما يفتح:' }
       };
-      /* Chosen on an earlier page, else the phone's own language. Once the owner
-         opens the site in another language than English, new visitors get that one. */
-      var first = Site.now.lang, saved = '';
-      try { saved = localStorage.getItem('udriveLang'); } catch (e) {}
-      var lang = [saved, first === 'en' ? (navigator.language || 'en').slice(0, 2) : first].find(Site.offers) || first;
+      var lang = Site.lang();   // the same as on every page
       var t = T[lang];
       document.documentElement.lang = lang;
       document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';

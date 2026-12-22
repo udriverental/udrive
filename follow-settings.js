@@ -124,11 +124,13 @@
   /* ── The language ──
      The visitor's own choice wins, wherever it was made: tapped, asked for by a
      link that ends in ?lang=ar (reels and posts made in one language), or kept
-     from an earlier page. Otherwise the one the owner set. His is never written
-     down on the visitor's phone, so the day he picks another it reaches everyone
-     who didn't choose. A language that isn't offered (any more) is passed over. */
+     from an earlier page. Otherwise the phone's own: the first of its languages
+     the site speaks. For everybody else the one the owner set. Neither is ever
+     written down on the visitor's phone: only a choice is. A language that isn't
+     offered (any more) is passed over. */
   let tapped = '';                  // only where nothing can be kept (private mode)
   const kept = () => { try { return localStorage.getItem(KEY); } catch { return null; } };
+  const phone = () => (navigator.languages || [navigator.language]).map(l => String(l || '').toLowerCase().split('-')[0]);
   const keep = l => { try { localStorage.setItem(KEY, l); } catch { /* checked next */ } return kept() === l; };
   Site.offers = l => now.langs.includes(l);
   /* Kept now, so the address lets go of it: else Back or a reload would undo a
@@ -142,7 +144,7 @@
   Site.lang = () => {
     const asked = new URLSearchParams(location.search).get('lang');
     if (!tapped && Site.offers(asked) && keep(asked)) clearAddress();
-    return [tapped, asked, kept()].find(Site.offers) || now.lang;
+    return [tapped, asked, kept(), ...phone()].find(Site.offers) || now.lang;
   };
   /* The visitor taps a language. */
   Site.choose = l => {

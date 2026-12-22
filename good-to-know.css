@@ -1,0 +1,27 @@
+/* Good to know, on a car link sent to a client (good-to-know.js). */
+.know { margin-top: 8px; padding: 20px 18px 12px; background: linear-gradient(180deg, rgba(24,24,38,.95), rgba(13,13,26,.95)); border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 20px 50px -25px rgba(0,0,0,.6); }
+.know-title { font-size: 1.6rem; font-weight: 600; letter-spacing: -.01em; }
+.know-map { position: relative; margin-top: 12px; }
+.k-road { position: absolute; top: 0; bottom: 0; left: 0; width: 44px; direction: ltr; }
+html[lang="ar"] .k-road { left: auto; right: 0; }
+.k-road svg { position: absolute; left: 0; top: 0; display: block; }
+.k-lit, .k-lit > div { position: absolute; inset: 0; will-change: transform; }
+.k-lit { overflow: hidden; }
+.k-road .k-car { width: 24px; height: 40px; margin: -20px 0 0 -12px; will-change: transform; }
+
+.know ul { list-style: none; padding-inline-start: 56px; }
+.k-stop { display: flex; align-items: center; gap: 12px; min-height: 96px; padding: 12px 0; opacity: .28; transform: translateY(10px); transition: opacity .5s ease, transform .6s cubic-bezier(.16,1,.3,1); }
+.k-stop.on { opacity: 1; transform: none; }
+.k-stop > svg { flex: 0 0 40px; width: 40px; height: 40px; }
+.k-stop h3 { font-family: inherit; font-size: 16px; font-weight: 600; line-height: 1.3; }
+.k-stop p { margin-top: 3px; color: #a5a5c4; font-size: 14px; line-height: 1.5; }
+.k-stop b { color: var(--txt); font-weight: 600; }
+html[lang="ar"] .know h3 { font-size: 16px; line-height: 1.5; }
+html[lang="ar"] .know-title { font-size: 1.3rem; line-height: 1.5; }
+
+/* Each picture finishes itself as the car gets there. */
+.k-plane, .k-cash, .k-strike, .k-tick { transition: transform .8s cubic-bezier(.16,1,.3,1) .1s, opacity .35s ease .1s; }
+.k-stop:not(.on) .k-plane { transform: translate(-18px, -18px); opacity: 0; }
+.k-stop:not(.on) .k-cash { transform: translateX(-18px); opacity: 0; }
+.k-stop:not(.on) :is(.k-strike, .k-tick) { transform: translate(-8px, 8px); opacity: 0; }
+@media (prefers-reduced-motion: reduce) { .k-stop, .k-stop * { transition: none !important; } }

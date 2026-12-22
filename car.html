@@ -34,6 +34,7 @@
 try { if (sessionStorage.getItem('udriveOpen')) { const l = document.createElement('link'); l.rel = 'expect'; l.href = '#car-ready'; l.setAttribute('blocking', 'render'); document.head.append(l); } } catch {}
 </script>
 <script src="trip.js?v=4"></script>
+<script src="good-to-know.js?v=1"></script>
 <script src="visit.js?v=1" defer></script>
   <!-- The list and the photos start sooner when these two lines are open already. -->
   <link rel="preconnect" href="https://fleet-manager2-0.vercel.app" crossorigin />
@@ -447,6 +448,7 @@ try { if (sessionStorage.getItem('udriveOpen')) { const l = document.createEleme
   </style>
 <link rel="stylesheet" href="trip.css?v=3" />
 <link rel="stylesheet" href="motion.css?v=1" />
+<link rel="stylesheet" href="good-to-know.css?v=1" />
 </head>
 <body>
 
@@ -661,7 +663,7 @@ try { if (sessionStorage.getItem('udriveOpen')) { const l = document.createEleme
   const params = new URLSearchParams(location.search);
 
   // Focus mode: shared client links (…&focus=1) show only this car — hide fleet navigation.
-  // The client already gave their dates in the chat, so there's no booking box either.
+  // The client already gave their dates in the chat, so there's no booking box: what they get stands there instead (good-to-know.js).
   const focus = params.get('focus') === '1';
   if (focus) {
     document.body.classList.add('focus');
@@ -791,7 +793,7 @@ try { if (sessionStorage.getItem('udriveOpen')) { const l = document.createEleme
               </div>
             </div>` : ''}
 
-          ${focus ? '' : `<div class="booking">
+          ${focus ? GoodToKnow.html(lang, car.dep) : `<div class="booking">
             <h2 class="booking-title">${t.bookTitle}</h2>
             <div class="booking-sub">${car.name} · ${car.ppd > 0 ? `${car.ppd}€ ${t.perDay}` : (NO_PRICE[lang] || NO_PRICE.en)}</div>
 
@@ -831,7 +833,7 @@ try { if (sessionStorage.getItem('udriveOpen')) { const l = document.createEleme
       </section>`;
 
     initGallery();
-    if (!focus) initBooking();
+    if (focus) GoodToKnow.start(main); else initBooking();
   }
   } // end renderInner
 

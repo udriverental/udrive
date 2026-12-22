@@ -258,7 +258,7 @@
   const trial = (pd, rd) => (rd ? { pd, rd, days: Trip.count(pd, rd) } : null);
 
   /* ── TripSheet ──
-     open(anchor, { from, price }): on a phone it comes from the bottom and goes with the finger, on a larger screen it opens under the button. */
+     show(anchor, { from, trip, total, live, set, closed }): on a phone it comes from the bottom and goes with the finger, on a larger screen it opens under the button. */
   let box = null, cal = null, opts = {}, isOpen = false, y = 0, run = null, anchor = null;
   const wide = () => innerWidth >= 700 && innerHeight >= 560;
   const lift = v => { y = v; box.style.transform = v ? `translateY(${v}px)` : ''; };
@@ -270,7 +270,7 @@
         box.setAttribute('role', 'dialog'); box.tabIndex = -1; document.body.append(box);
         cal = RoadCal(box.querySelector('.ts-cal'), {
           live: (a, b) => { const t = trial(a, b); head(a, b); Price.show(t); if (opts.live) opts.live(a, b); },
-          set: (a, b) => { Trip.choose(a, b); },
+          set: (a, b, more) => { Trip.choose(a, b); if (opts.set) opts.set(b && !more ? '' : 'rd'); },
         });
         box.querySelector('.ts-done').addEventListener('click', () => Sheet.hide());
         let y0 = 0; Hand.drag(box, { axis: 'y', touch: true, can: d => (d > 0 || y > 0) && !wide(), start() { if (run) run.stop(); y0 = y; }, move(dx, dy) { const v = y0 + dy; lift(v < 0 ? v * .25 : v); }, end(dx, dy, v) { if (y > 90 || y + flick(v.vy) > box.offsetHeight / 2) Sheet.hide(v.vy); else run = Hand.spring(y, 0, v.vy, lift); } });

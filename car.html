@@ -1009,8 +1009,9 @@ try { if (sessionStorage.getItem('udriveOpen')) { const l = document.createEleme
     /* A tap on Pickup or Return: the calendar comes over the page, with the total in it. */
     Trip.onLeg = (leg, box) => {
       if (!leg) { TripSheet.hide(); return; }
-      const now = id => document.getElementById(id).value;
-      TripSheet.show(box, { from: leg, above: true, trip: () => ({ pd: now('m-pd'), rd: now('m-rd') }), closed: () => Trip.setLeg(''), ...(car.ppd > 0 ? { total: (a, b) => `${Trip.count(a, b) * car.ppd}€` } : {}) });
+      const now = id => document.getElementById(id).value, sum = document.getElementById('summary');
+      if (sum.style.display === 'none') { sum.style.display = 'block'; sum.style.visibility = 'hidden'; }   // room under the boxes (calcSummary)
+      TripSheet.show(box, { from: leg, above: true, trip: () => ({ pd: now('m-pd'), rd: now('m-rd') }), set: Trip.setLeg, closed: () => { Trip.setLeg(''); if (Trip.values()) calcSummary(); }, ...(car.ppd > 0 ? { total: (a, b) => `${Trip.count(a, b) * car.ppd}€` } : {}) });
     };
     const fmt = d => {
       const y = d.getFullYear();
@@ -1041,7 +1042,9 @@ try { if (sessionStorage.getItem('udriveOpen')) { const l = document.createEleme
     const rd = document.getElementById('m-rd').value;
     const rt = document.getElementById('m-rt').value;
     const box = document.getElementById('summary');
-    if (!pd || !rd) { box.style.display = 'none'; return; }
+    /* While the calendar is up its room stays: else the page gets shorter and the boxes slide under the calendar. */
+    box.style.visibility = '';
+    if (!pd || !rd) { if (TripSheet.open) box.style.visibility = 'hidden'; else box.style.display = 'none'; return; }
 
     const days = Trip.days(pd, pt, rd, rt);
     if (!days) { box.style.display = 'none'; return; }

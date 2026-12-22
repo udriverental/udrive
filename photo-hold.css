@@ -1,0 +1,24 @@
+/* The photo in your hand (photo-hold.js), on a car's page. Comes after the page's own styles. */
+.lb { position: fixed; inset: 0; z-index: 8000; overflow: hidden; --d: 0; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; outline: none; }
+.lb-dark { position: absolute; inset: 0; background: rgba(7,7,15,.96); opacity: var(--d); }
+.lb-track { position: absolute; inset: 0; }
+.lb-img { position: absolute; left: 0; top: 0; max-width: none; display: none; transform-origin: 0 0; -webkit-user-drag: none; }
+/* The arrows, the logo and the number that lie on the photo in the page: they go and come with it. */
+.lb .lb-lid { position: absolute; margin: 0; aspect-ratio: auto; background: none; border-color: transparent; box-shadow: none; pointer-events: none; }
+.lb .lb-lid * { pointer-events: none; }
+.gal-main.is-out .gal-img, .gal-main.is-out > :not(.ph-row) { visibility: hidden; }
+
+.lb > .gal-btn, .lb > .lb-counter { opacity: var(--d); }
+.lb > .gal-btn { pointer-events: auto; }
+.lb > .gal-prev, .lb > .gal-next { transition: opacity .18s ease, background .18s ease, transform .18s ease; }
+.lb.is-near > .gal-prev, .lb.is-near > .gal-next { opacity: 0; pointer-events: none; }
+.lb > .gal-btn:focus-visible { outline: 2px solid var(--or); outline-offset: 2px; }
+.lb > .gal-btn:active { transform: translateY(-50%) scale(.95); }
+.lb > .lb-close { top: max(16px, env(safe-area-inset-top)); right: max(16px, env(safe-area-inset-right)); left: auto; transform: none; }
+.lb > .lb-close:hover { transform: scale(1.05); }
+.lb > .lb-close:active { transform: scale(.95); }
+.lb > .lb-counter { right: auto; left: 50%; bottom: max(20px, env(safe-area-inset-bottom)); transform: translateX(-50%); pointer-events: none; }
+.lb.is-single > .gal-prev, .lb.is-single > .gal-next, .lb.is-single > .lb-counter { display: none; }
+@media (prefers-reduced-motion: reduce) { .lb > .gal-prev, .lb > .gal-next { transition: none; } }
+/* A finger leaves its "hover" behind on the arrow it tapped. */
+@media (hover: none) { .lb > .gal-btn:hover { background: rgba(7,7,15,.7); } .lb > .gal-prev:hover, .lb > .gal-next:hover { transform: translateY(-50%); } .lb > .lb-close:hover { transform: none; } }

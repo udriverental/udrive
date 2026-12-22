@@ -144,6 +144,17 @@ window.watchAppCars = function (toDeliveryUrl, onCars, onFail) {
   // brightened. Coloured marks (BMW, Kia, Ford…) stay exactly as they are.
   var LIFT = {audi:1,cupra:1,gac:1,hummer:1,jaguar:1,jetour:1,leapmotor:1,lincoln:1,lynkco:1,maserati:1,mclaren:1,nissan:1,polestar:1,saab:1,toyota:1,xpeng:1,vw:1,changan:1,ssangyong:1};
   var SILVER = {astonmartin:1,chrysler:1,dacia:1,ds:1,iveco:1,lexus:1,mercedes:1,opel:1,renault:1,rollsroyce:1,volvo:1,bentley:1,cadillac:1,infiniti:1,mazda:1,mini:1,peugeot:1,ram:1};
+  /* A photo that didn't load: the car's name in its place, made here, so it needs
+     no internet either (a picture from another site failed too, and asked again
+     without end). The photo itself comes when the connection is back. */
+  window.noPhoto = function (img) {
+    var url = img.src;
+    if (url.indexOf('data:') === 0) return;
+    var name = String(img.alt || '').replace(/[<>&"]/g, ' ');
+    img.src = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"><rect width="400" height="300" fill="#111120"/><text x="200" y="158" fill="#77779a" font-family="sans-serif" font-size="24" font-weight="700" text-anchor="middle">' + name + '</text></svg>');
+    window.addEventListener('online', function () { if (img.isConnected && img.src.indexOf('data:') === 0) img.src = url; }, { once: true });
+  };
+
   // The logo's HTML for a car name ('' when the make isn't known).
   window.makeBadge = function (name) {
     var id = window.makeIdOf(name);

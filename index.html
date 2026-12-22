@@ -31,7 +31,7 @@
   <link rel="apple-touch-icon" href="brand_assets/udrive-icon.png" />
   <!-- styling library removed: nothing on this page used it -->
   <script src="cars-data.js"></script>
-<script src="app-cars.js?v=7"></script>
+<script src="app-cars.js?v=8"></script>
 <script src="motion.js?v=1"></script>
 <script src="visit.js?v=1" defer></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -789,7 +789,7 @@ function renderCars(cat, calm) {
         <div class="ph-row" data-carid="${c.id}" tabindex="-1">${c.imgs.map((src, n) => n
           ? `<div class="ph" data-small="${window.imgSize(src, 320)}"><img class="car-img" data-src="${src}" alt="" draggable="false" /></div>`
           : `<div class="ph"><img class="car-img" src="${src}" alt="${c.name}" loading="lazy" draggable="false"
-          onerror="this.src='https://placehold.co/400x300/111120/3a3a58?text=${encodeURIComponent(c.name)}'" /></div>`).join('')}</div>
+          onerror="noPhoto(this)" /></div>`).join('')}</div>
         <div class="car-img-shade"></div>
         ${window.makeBadge ? window.makeBadge(c.name) : ''}
         <span class="cat-badge cat-${c.cat}">${(T[lang]||T.en).cat[c.cat] || CAT_LABEL[c.cat] || ''}</span>

@@ -26,7 +26,7 @@
   <link rel="icon" type="image/png" href="brand_assets/udrive-icon.png" />
   <link rel="apple-touch-icon" href="brand_assets/udrive-icon.png" />
   <script src="cars-data.js"></script>
-<script src="app-cars.js?v=7"></script>
+<script src="app-cars.js?v=8"></script>
 <script src="motion.js?v=1"></script>
 <script>
 /* Someone comes from the list: the first thing they see is the page with the car
@@ -1109,7 +1109,8 @@ try { if (sessionStorage.getItem('udriveOpen')) { const l = document.createEleme
       '',
       t.waHeader,
       '',
-      t.waCar(car.name, car.year),
+      /* No year: no space before the closing star, or WhatsApp shows the stars. */
+      t.waCar(car.name, car.year).replace(/ \*$/, '*'),
       t.waPickup(loc),
       t.waFrom(fmtDate(pickup), fmtTime(pickup)),
       t.waTo(fmtDate(ret), fmtTime(ret)),

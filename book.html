@@ -30,7 +30,7 @@
   <link rel="icon" type="image/png" href="brand_assets/udrive-icon.png" />
   <link rel="apple-touch-icon" href="brand_assets/udrive-icon.png" />
   <script src="cars-data.js"></script>
-<script src="app-cars.js?v=7"></script>
+<script src="app-cars.js?v=8"></script>
 <script src="motion.js?v=1"></script>
 <script src="trip.js?v=4"></script>
 <script src="visit.js?v=1" defer></script>
@@ -400,6 +400,7 @@
       transform: scale(1.1); animation: none;
       box-shadow: 0 8px 36px rgba(37,211,102,0.5);
     }
+    @media(max-width:1299px){ .wa-fab { display: none; } }   /* it lay over Reserve; WhatsApp stays in the top bar */
     @keyframes wa-ring {
       0%,100% { box-shadow: 0 4px 22px rgba(37,211,102,0.38), 0 0 0 0 rgba(37,211,102,0.14); }
       55%      { box-shadow: 0 4px 22px rgba(37,211,102,0.38), 0 0 0 14px rgba(37,211,102,0); }
@@ -778,7 +779,7 @@ function render() {
     <a class="car-card fade-up" data-carid="${c.id}" href="car.html?car=${encodeURIComponent(slug)}${PICKED ? '&focus=1' : ''}" style="transition-delay:${(i % 6) * 0.055}s">
       <div class="car-img-wrap">
         <img class="car-img" src="${c.imgs[0]}" alt="${c.name}" loading="lazy"
-          onerror="this.src='https://placehold.co/400x300/111120/3a3a58?text=${encodeURIComponent(c.name)}'" />
+          onerror="noPhoto(this)" />
         <div class="car-img-shade"></div>
         ${window.makeBadge ? window.makeBadge(c.name) : ''}
         <span class="cat-badge cat-${c.cat}">${t.cat[c.cat] || c.cat}</span>
@@ -898,7 +899,7 @@ function reserve(id) {
      mind in WhatsApp. Both calls are fire-and-forget and can't block the tap. */
   beacon({ kind: 'reserve', rid: String(c.id), from: val('b-pd'), nights: clampNights(days) });
   recordInquiry({
-    rid: String(c.id), vehicleName: `${c.name} ${c.year}`,
+    rid: String(c.id), vehicleName: `${c.name} ${c.year}`.trim(),
     begin: pickupStr(), end: returnStr(),
     location: loc, days, totalClient: total, lang,
   });

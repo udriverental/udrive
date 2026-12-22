@@ -162,6 +162,8 @@ function stubHtml(car, slug) {
 <meta property="og:image:height" content="630">` : '';
   const target = `/car.html?car=${encodeURIComponent(slug)}`;
   // Shared client links land in focus mode (hides fleet nav). Canonical/OG stay clean.
+  // A link that asks for a language (…/c/audi-a3?lang=ar) takes it along in the
+  // script below; car.html opens in it, or passes over one it doesn't have.
   const redirectTarget = `${target}&focus=1`;
   // The page body is for readers that don't run scripts (AI tools pasting a
   // link, search engines): this one car's full photos and details. People
@@ -195,7 +197,7 @@ function stubHtml(car, slug) {
 <meta name="twitter:image" content="${esc(img)}">
 
 <style>body{font-family:sans-serif;max-width:720px;margin:0 auto;padding:16px}img{display:block;width:100%;height:auto;margin:0 0 12px}</style>
-<script>location.replace(${JSON.stringify(redirectTarget)});</script>
+<script>var l=new URLSearchParams(location.search).get("lang");location.replace(${JSON.stringify(redirectTarget)}+(l?"&lang="+encodeURIComponent(l):""));</script>
 </head>
 <body>
 <h1>${esc(car.name)}</h1>${car.desc ? `\n<p>${esc(car.desc)}</p>` : ''}${facts.length ? `\n<p>${esc(facts.join(' · '))}</p>` : ''}

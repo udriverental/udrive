@@ -958,16 +958,20 @@ document.getElementById('tabs').addEventListener('click', e => {
   const grid = document.getElementById('cars-grid');
   const toggle = document.getElementById('view-toggle');
   if (!grid || !toggle) return;
-  const mobileSaved = localStorage.getItem('fleetView') === '1' ? '1' : '2';
-  const desktopSaved = localStorage.getItem('fleetViewDesktop') === '4' ? '4' : '3';
+  /* With cookies blocked, and in some apps' own browsers, just asking what was
+     kept is an error, and an error here stops the page before the cars come. */
+  const kept = k => { try { return localStorage.getItem(k); } catch { return null; } };
+  const keep = (k, v) => { try { localStorage.setItem(k, v); } catch { /* it counts for this page only */ } };
+  const mobileSaved = kept('fleetView') === '1' ? '1' : '2';
+  const desktopSaved = kept('fleetViewDesktop') === '4' ? '4' : '3';
   const apply = (v) => {
     if (v === '1' || v === '2') {
       grid.classList.toggle('cols-2', v === '2');
-      localStorage.setItem('fleetView', v);
+      keep('fleetView', v);
       toggle.querySelectorAll('.vt-mobile').forEach(b => b.classList.toggle('on', b.dataset.view === v));
     } else {
       grid.classList.toggle('cols-4', v === '4');
-      localStorage.setItem('fleetViewDesktop', v);
+      keep('fleetViewDesktop', v);
       toggle.querySelectorAll('.vt-desktop').forEach(b => b.classList.toggle('on', b.dataset.view === v));
     }
   };

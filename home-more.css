@@ -1,0 +1,24 @@
+/* The home page and the airport pages: a client's words, and the questions about an airport. */
+.said { max-width: 760px; margin: 0 auto 84px; padding: 0 20px; }
+.said figure { margin: 0; padding: 30px 30px 26px; background: var(--card); border: 1px solid var(--line); border-radius: 18px; }
+.said .said-mark { display: block; height: 44px; font: 700 64px/1 'Cormorant Garamond', serif; color: var(--or); }
+.said blockquote { margin: 0; font-size: 18px; line-height: 1.65; color: var(--txt); text-wrap: pretty; }
+.said figcaption { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 13.5px; line-height: 1.5; color: var(--muted); }
+html[lang="ar"] .said .said-mark { font-family: 'Cormorant Garamond', serif; }
+html[lang="ar"] .said blockquote { line-height: 1.9; }
+@media (max-width: 559px) { .said { margin-bottom: 64px; } .said figure { padding: 24px 20px 20px; } .said blockquote { font-size: 16.5px; } }
+
+.place-qa { max-width: 760px; margin: 0 auto 84px; padding: 0 20px; }
+.place-qa h2 { font-size: clamp(1.6rem, 4vw, 2.2rem); font-weight: 600; line-height: 1.2; letter-spacing: -0.01em; margin-bottom: 10px; text-wrap: balance; }
+.place-qa h3 { margin-top: 22px; padding-top: 22px; border-top: 1px solid var(--line); font-family: 'DM Sans', sans-serif; font-size: 16px; font-weight: 600; line-height: 1.4; }
+html[lang="ar"] .place-qa h3 { font-family: 'Cairo', sans-serif; }
+.place-qa p { margin-top: 6px; font-size: 15px; line-height: 1.7; color: #a9a9c8; }
+
+.footer-place { color: inherit; text-decoration: underline; text-decoration-color: rgba(255,255,255,.22); text-underline-offset: 3px; border-radius: 4px; transition: color .18s ease; }
+.footer-place:not([href]) { text-decoration: none; }
+.footer-place[href]:hover { color: var(--txt); }
+.footer-place:focus-visible { outline: 2px solid var(--or-l); outline-offset: 2px; }
+.footer-place[href]:active { opacity: .6; }
+
+/* A car written into an airport page: its button is only a picture of one, the whole card opens the car. */
+.is-written .book-btn { text-align: center; }

@@ -34,9 +34,10 @@
        the languages… First, so all of it is right from the start. The number written
        in this page is only for the day these two files do not load. -->
   <script src="site-settings.js?v=1"></script>
-  <script src="follow-settings.js?v=2"></script>
+  <script src="follow-settings.js?v=3"></script>
   <script src="cars-data.js"></script>
-<script src="app-cars.js?v=9"></script>
+<script src="car-names.js?v=1"></script>
+<script src="app-cars.js?v=10"></script>
 <script>Site.start();</script>
 <script src="motion.js?v=1"></script>
 <script src="visit.js?v=1" defer></script>
@@ -388,6 +389,7 @@
 
     .car-body { padding: 15px; }
     .car-name { font-size: 1.15rem; font-weight: 600; line-height: 1.2; margin-bottom: 11px; }
+    .car-colour { color: var(--muted); font-weight: 400; }
     .car-specs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 13px; }
     .spec-chip {
       display: inline-flex; align-items: center; gap: 4px;
@@ -528,6 +530,7 @@
 <link rel="stylesheet" href="conds.css?v=1" />
 <link rel="stylesheet" href="trip-road.css?v=1" />
 <link rel="stylesheet" href="book-pop.css?v=1" />
+<link rel="stylesheet" href="home-more.css?v=1" />
 </head>
 <body>
 
@@ -598,6 +601,14 @@
   <script>Drive.start(document.getElementById('cars-grid'));</script>
 </section>
 
+<!-- ── A CLIENT'S WORDS ── what a client wrote about us in Arabic (sent by the owner, Dec 2026), word for word on the
+     Arabic page; English and Albanian are translations and say so. Never write or polish a review here. -->
+<section class="said"><figure>
+  <span class="said-mark" aria-hidden="true">“</span>
+  <blockquote data-i18n="saidText">Their service comes from Albanians themselves, people you can trust who take care of you. You pay in cash. The cars have no problems, they deal with you professionally and they help you in Arabic. Just having someone from the country you can trust at your side is something special.</blockquote>
+  <figcaption data-i18n="saidBy">A client who rented with us. Translated from Arabic.</figcaption>
+</figure></section>
+
 <!-- ── HOW IT WORKS: the road (home-motion.js draws it and drives the car) ── -->
 <section class="road" aria-labelledby="road-title">
   <h2 class="sec-title" id="road-title" data-i18n="roadTitle">How it works</h2>
@@ -622,6 +633,9 @@
   <div class="road-end"><button type="button" class="book-btn" data-i18n="roadBtn" onclick="scrollToFleet()">Choose your car</button></div>
 </section>
 
+<!-- ── ABOUT THE AIRPORT: only on the airport pages (build-airport-pages.mjs fills it) ── -->
+<div id="place-qa"></div>
+
 <!-- ── GOOD TO KNOW: what the owner wrote about deposit, age, payment… (nothing written, nothing here) ── -->
 <div class="conds-home" id="conds"></div>
 
@@ -633,7 +647,7 @@
   </picture>
   <p class="footer-txt">
     UDrive Car Rental · Albania &amp; Kosovo<br/>
-    Tirana International Airport (TIA) &amp; Pristina Airport (PRN)
+    <a class="footer-place" data-airport="tia" href="/tirana-airport/">Tirana International Airport (TIA)</a> &amp; <a class="footer-place" data-airport="prn" href="/pristina-airport/">Pristina Airport (PRN)</a>
   </p>
   <div class="footer-langs">
     <button type="button" class="footer-lang" data-lang="en" onclick="setLang('en')">🇬🇧 English</button><span>·</span>
@@ -649,8 +663,8 @@
   <svg width="27" height="27" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
 </a>
 
-<script src="home-motion.js?v=1"></script>
-<script src="trip.js?v=7"></script>
+<script src="home-motion.js?v=2"></script>
+<script src="trip.js?v=8"></script>
 <script src="trip-road.js?v=1"></script>
 <script>
 // ═══════════════════════════════════
@@ -662,6 +676,9 @@ const CAT_LABEL = { economy:'Economy', suv:'SUV', luxury:'Luxury', van:'Van & MP
 const FUEL_ICON  = { Petrol:'⛽', Diesel:'🛢', Hybrid:'🌿', 'Petrol+LPG':'⛽', 'Petrol/LPG':'⛽' };
 
 let activeCat = 'all';
+/* A car's name as shown, and with its colour when two share it (car-names.js). */
+const nameOf = c => (window.CarNames ? CarNames.name(c) : c.name);
+const sayCar = c => (window.CarNames ? CarNames.text(c, window.CARS, lang) : c.name);
 /* Where the car list is: 'loading', 'here', or 'failed' (watchAppCars). The
    error shows only after a real failure, never while the cars are on their way. */
 let listState = 'loading';
@@ -675,6 +692,11 @@ function renderCars(cat, calm) {
   // Link-only cars (set in the fleet app) stay off the list; their own link still opens them.
   const listed = CARS.filter(c => !c.linkOnly);
 
+  /* An airport's page is written with its cars already in it: they stay until the list is here. */
+  const written = grid.querySelector('.is-written');
+  if (written && !listed.length && listState === 'loading') return;
+  if (written && listed.length) calm = true;
+
   if (!listed.length) {
     const t = T[lang] || T.en;
     grid.innerHTML = listState === 'loading' ? Drive.html(t.loading)
@@ -687,9 +709,10 @@ function renderCars(cat, calm) {
   /* Every car is on the page; the ones of another type wait hidden, so picking a
      type only moves them (showCat). */
   let shown = 0;
+  const first = window.innerWidth >= 960 ? 6 : 4;   // the cars on the first screen: their photos come before anything else (firstPhotos)
   grid.innerHTML = listed.map(c => {
     const slug = (window.carSlug ? window.carSlug(c) : c.id);
-    const href = `car.html?car=${slug}`;
+    const href = `/car.html?car=${slug}`;
     /* For the trip they chose, else for one day. The cars never wait for the calendar's script. */
     const price = window.TripPrice ? TripPrice.of(c.ppd) : { num: c.ppd, unit: (T[lang]||T.en).perDay };
     const away = !inCat(c), i = away ? 0 : shown++;
@@ -698,7 +721,7 @@ function renderCars(cat, calm) {
       <div class="car-img-wrap" data-carid="${c.id}" data-asked="${c.id}">
         <div class="ph-row" data-carid="${c.id}" tabindex="-1">${c.imgs.map((src, n) => n
           ? `<div class="ph" data-small="${window.imgSize(src, 320)}"><img class="car-img" data-src="${src}" alt="" draggable="false" /></div>`
-          : `<div class="ph"><img class="car-img" src="${src}" alt="${c.name}" loading="lazy" draggable="false"
+          : `<div class="ph"><img class="car-img" ${!away && i < first ? `src="${src}" fetchpriority="high"` : `data-src="${src}"`} alt="${nameOf(c)}" draggable="false"
           onerror="noPhoto(this)" /></div>`).join('')}</div>
         <div class="car-img-shade"></div>
         ${window.makeBadge ? window.makeBadge(c.name) : ''}
@@ -710,7 +733,7 @@ function renderCars(cat, calm) {
         ` : ''}
       </div>
       <div class="car-body">
-        <div class="car-name">${c.name}</div>
+        <div class="car-name">${window.CarNames ? CarNames.html(c, listed, lang) : c.name}</div>
         <div class="car-specs">
           <span class="spec-chip">👤 ${(T[lang]||T.en).seats(c.seats)}</span>
           <span class="spec-chip">⚙️ ${(T[lang]||T.en).tx[c.tx] || c.tx}</span>
@@ -731,27 +754,58 @@ function renderCars(cat, calm) {
   }).join('') + `<div class="empty-state" id="empty-cat"${shown ? ' hidden' : ''}>${(T[lang]||T.en).emptyCat}</div>`;
 
   if (window.TripPrice) { Asked.draw(); TripPrice.fit(); }
+  const late = lateCovers(grid);
   setTimeout(() => {
     grid.querySelectorAll('.fade-up').forEach(el => el.classList.add('vis'));
     /* Once a card is in, its entrance lets go of it: the rules above held it down, so under a mouse it never lifted. */
     const came = [...grid.querySelectorAll('.car-card.fade-up')];   // these, not the ones a new drawing puts there
     setTimeout(() => came.forEach(el => { el.classList.remove('fade-up', 'vis'); el.style.transitionDelay = ''; }), 950);
-    initAutoCycle();
-    // Fetch a card's second photo only as the card nears the screen, instead
-    // of pulling the second photo of every car in the fleet up front.
-    const warm = el => { const row = el.querySelector('.ph-row'); if (row && row.children.length > 1) Photos.load(row, 1); };
-    if ('IntersectionObserver' in window) {
-      const io = new IntersectionObserver((entries, obs) => {
-        entries.forEach(e => { if (e.isIntersecting) { warm(e.target); obs.unobserve(e.target); } });
-      }, { rootMargin: '300px 0px' });
-      grid.querySelectorAll('.car-card[data-carid]').forEach(el => io.observe(el));
-    } else {
-      [...grid.querySelectorAll('.car-card')].slice(0, 6).forEach(warm);
-    }
-    startClip();
+    firstPhotos(grid).then(() => {
+      if (!grid.isConnected || grid.lateCovers !== late) return;   // drawn again meanwhile
+      late.ahead();
+      initAutoCycle();
+      // Fetch a card's second photo only as the card nears the screen, instead
+      // of pulling the second photo of every car in the fleet up front.
+      const warm = el => { const row = el.querySelector('.ph-row'); if (row && row.children.length > 1) Photos.load(row, 1); };
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver((entries, obs) => {
+          entries.forEach(e => { if (e.isIntersecting) { warm(e.target); obs.unobserve(e.target); } });
+        }, { rootMargin: '300px 0px' });
+        grid.querySelectorAll('.car-card[data-carid]').forEach(el => io.observe(el));
+      } else {
+        [...grid.querySelectorAll('.car-card')].slice(0, 6).forEach(warm);
+      }
+      startClip();
+    });
   }, calm ? 0 : 40);
 }
 const inCat = c => activeCat === 'all' || c.cat === activeCat;
+
+/* ── The photos in the order they are seen ──
+   The cars on the first screen first. All together, every car's photo and the
+   clip shared the line, and the top ones came last. The others wait in data-src:
+   one that comes on screen is fetched at once, and when the first ones are in,
+   also those a screen further down. */
+function firstPhotos(grid) {
+  const waiting = [...grid.querySelectorAll('.car-card:not([hidden]) .car-img[fetchpriority]')].filter(img => !img.complete);
+  return Promise.race([
+    Promise.all(waiting.map(img => new Promise(done => { img.addEventListener('load', done, { once: true }); img.addEventListener('error', done, { once: true }); }))),
+    new Promise(done => setTimeout(done, 9000)),     // a photo that hangs holds nothing else up
+  ]);
+}
+function lateCovers(grid) {
+  if (grid.lateCovers) grid.lateCovers.stop();
+  const rows = [...grid.querySelectorAll('.ph-row')].filter(r => Photos.img(r, 0) && Photos.img(r, 0).dataset.src);
+  if (!('IntersectionObserver' in window)) { rows.forEach(r => Photos.load(r, 0)); return grid.lateCovers = { ahead() {}, stop() {} }; }
+  let io = null;
+  const watch = rootMargin => {
+    if (io) io.disconnect();
+    io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { Photos.load(e.target, 0); io.unobserve(e.target); } }), { rootMargin });
+    rows.filter(r => Photos.img(r, 0).dataset.src).forEach(r => io.observe(r));
+  };
+  watch('0px');
+  return grid.lateCovers = { ahead: () => watch('900px 0px'), stop: () => io.disconnect() };
+}
 
 /* Another type: the cars that fit slide together, the others fade out. */
 function showCat(cat) {
@@ -811,6 +865,10 @@ function tickCycle() {
   if (!centeredCarId || manuallySwiped.has(String(centeredCarId))) return;
   const row = rowOf(centeredCarId);
   if (!row || row.children.length <= 1) return;
+  /* Never on to an empty frame: the next photo is fetched first, and shown a turn later. */
+  const here = Photos.at(row), next = (here + 1) % row.children.length, there = i => { const p = Photos.img(row, i); return p.complete && p.naturalWidth; };
+  if (!there(here)) return;
+  if (!there(next)) { Photos.load(row, next); return; }
   row.turnsItself = true;
   Photos.step(row, 1);
 }
@@ -907,6 +965,7 @@ const T = {
     road2h:'We wait at arrivals', road2s:'Your car is there when you come out.',
     road3h:'You drive', road3s:'No credit card and no hidden fees. We are on WhatsApp 24/7.',
     road4h:'Your deposit comes back', road4s:"In cash when you return the car, right there at the airport. You don't wait weeks for a bank to release it.",
+    saidText:'Their service comes from Albanians themselves, people you can trust who take care of you. You pay in cash. The cars have no problems, they deal with you professionally and they help you in Arabic. Just having someone from the country you can trust at your side is something special.', saidBy:'A client who rented with us. Translated from Arabic.',
     fleetEye:'Our Fleet', fleetTitle:'<span>Choose</span> <span>Your</span> <span>Perfect</span> <span>Ride</span>',
     tabAll:'All Cars', tabEco:'Economy', tabSuv:'SUV', tabLux:'Luxury', tabVan:'Van &amp; MPV',
     loadFail:"We couldn't load the cars just now. Message us on WhatsApp and we'll send you what's free.",
@@ -942,6 +1001,7 @@ const T = {
     road2h:'Ju presim te mbërritjet', road2s:'Makina është aty kur të dilni.',
     road3h:'Ju udhëtoni', road3s:'Pa kartë krediti dhe pa tarifa të fshehura. Jemi në WhatsApp 24/7.',
     road4h:'Depozita ju kthehet', road4s:'Në cash kur ktheni makinën, aty në aeroport. Nuk prisni javë të tëra që ta lirojë banka.',
+    saidText:'Shërbimin e bëjnë vetë shqiptarët, njerëz të besuar që kujdesen për ju. Pagesa bëhet cash. Makinat janë pa probleme, sjellja është profesionale dhe ju ndihmojnë në arabisht. Vetëm fakti që keni pranë një njeri të besuar nga vendi është diçka e veçantë.', saidBy:'Një klient që mori makinë te ne. Përkthyer nga arabishtja.',
     fleetEye:'Flotëza Jonë', fleetTitle:'<span>Zgjidhni</span> <span>Makinën</span> <span>e Duhur</span>',
     tabAll:'Të Gjitha', tabEco:'Ekonomike', tabSuv:'SUV', tabLux:'Luksoze', tabVan:'Van &amp; MPV',
     loadFail:'Makinat nuk u ngarkuan tani. Na shkruani në WhatsApp dhe ju dërgojmë çfarë kemi të lirë.',
@@ -977,6 +1037,7 @@ const T = {
     road2h:'نستقبلك في صالة الوصول', road2s:'تطلع وتلقى سيارتك جاهزة.',
     road3h:'تسوق وانت مرتاح', road3s:'بدون بطاقة ائتمان وبدون رسوم خفية. موجودين على واتساب 24 ساعة.',
     road4h:'وديعتك ترجع لك', road4s:'نقدا وقت ما ترجع السيارة، وانت بالمطار. ما تنتظر اسابيع لين البنك يرجعها.',
+    saidText:'وخدماتهم من البانيين نفسهم وناس ثقة يهتمون فيكم<br>المبلغ يدفع كاش<br>السيارات بدون مشاكل وتعامل احترافي مع دعم باللغة العربية<br>وبس وجود شخص ثقة في جنبك من اهل البلد هذه ميزة خاصة', saidBy:'عميل استأجر من عندنا',
     fleetEye:'سياراتنا', fleetTitle:'<span>اختر</span> <span>سيارتك</span>',
     tabAll:'الكل', tabEco:'اقتصادية', tabSuv:'SUV', tabLux:'فاخرة', tabVan:'فان',
     loadFail:'ما قدرنا نحمل السيارات الحين. راسلنا على واتساب ونرسل لك المتوفر.',
@@ -1004,6 +1065,9 @@ const T = {
   },
 };
 
+/* An airport's page says some things its own way (build-airport-pages.mjs). */
+if (window.PAGE) Object.assign(T[PAGE.lang], PAGE.words);
+
 // ─── INIT ───
 // The list came: the one kept from the page before (savedAppCars), then the fresh one.
 let listSeen = '';
@@ -1029,7 +1093,11 @@ function retryCars() {
 }
 
 /* Tapped by the visitor: kept for the next pages. */
-function setLang(code) { showLang(Site.choose(code)); }
+function setLang(code) {
+  const l = Site.choose(code);
+  if (window.PAGE) { if (l !== PAGE.lang) location.href = PAGE.langs[l] || '/'; return; }   // each language of an airport's page has its own address
+  showLang(l);
+}
 function showLang(code) {
   lang = code;
   const t = T[code];
@@ -1054,6 +1122,10 @@ function showLang(code) {
 /* The parts of the page the owner fills in, in the language on show. */
 function ownWords() {
   Site.tagline(T[lang].navTagline);
+  document.querySelectorAll('.footer-place').forEach(a => {
+    if (Site.places().some(p => p.id === a.dataset.airport)) a.href = `${lang === 'en' ? '' : '/' + lang}/${a.dataset.airport === 'tia' ? 'tirana' : 'pristina'}-airport/`;
+    else a.removeAttribute('href');
+  });
   document.getElementById('conds').innerHTML = Site.conds(lang);
   if (window.Trip) Trip.places(T[lang]);
 }
@@ -1170,10 +1242,10 @@ function openModal(id) {
 /* A file of the booking did not arrive (bad connection): the car by its name, in the same tap. */
 function plainWA(c) {
   const t = T[lang] || T.en, slug = window.carSlug ? window.carSlug(c, CARS) : '';
-  window.open(Site.wa([t.waHello, '', t.waCar([c.name, c.year].filter(Boolean).join(' ')), ...(slug ? ['', `🔗 ${location.origin}/c/${slug}`] : []), '', t.waPlease].join('\n')), '_blank');
+  window.open(Site.wa([t.waHello, '', t.waCar([sayCar(c), c.year].filter(Boolean).join(' ')), ...(slug ? ['', `🔗 ${location.origin}/c/${slug}`] : []), '', t.waPlease].join('\n')), '_blank');
 }
 function carLine() {
-  document.getElementById('modal-sub').textContent = `${activeCar.name} · ${activeCar.ppd > 0 ? (T[lang]||T.en).sumRateVal(activeCar.ppd) : (NO_PRICE[lang]||NO_PRICE.en)}`;
+  document.getElementById('modal-sub').textContent = `${sayCar(activeCar)} · ${activeCar.ppd > 0 ? (T[lang]||T.en).sumRateVal(activeCar.ppd) : (NO_PRICE[lang]||NO_PRICE.en)}`;
 }
 function closeModal() { BookPop.close(); }
 
@@ -1212,13 +1284,13 @@ function sendWA() {
   const { fmtDate, fmtTime } = Trip;
   // Short /c/<slug> link: those pages carry the car's photo for chat previews.
   const slug = window.carSlug ? window.carSlug(activeCar, CARS) : '';
-  const link = slug ? `${location.origin}/c/${slug}` : new URL(`car.html?car=${activeCar.id}`, location.href).href;
+  const link = slug ? `${location.origin}/c/${slug}` : new URL(`/car.html?car=${activeCar.id}`, location.href).href;
   const lines = [
     t.waHello,
     '',
     t.waHeader,
     '',
-    t.waCar([activeCar.name, activeCar.year].filter(Boolean).join(' ')),
+    t.waCar([sayCar(activeCar), activeCar.year].filter(Boolean).join(' ')),
     t.waPickup(loc),
     t.waFrom(fmtDate(pickup), fmtTime(pickup)),
     t.waTo(fmtDate(ret), fmtTime(ret)),

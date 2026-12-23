@@ -33,12 +33,13 @@
        the languages… First, so all of it is right from the start. The number written
        in this page is only for the day these two files do not load. -->
   <script src="site-settings.js?v=1"></script>
-  <script src="follow-settings.js?v=2"></script>
+  <script src="follow-settings.js?v=3"></script>
   <script src="cars-data.js"></script>
-<script src="app-cars.js?v=9"></script>
+<script src="car-names.js?v=1"></script>
+<script src="app-cars.js?v=10"></script>
 <script>Site.start();</script>
 <script src="motion.js?v=1"></script>
-<script src="trip.js?v=7"></script>
+<script src="trip.js?v=8"></script>
 <script src="visit.js?v=1" defer></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -320,6 +321,7 @@
 
     .car-body { padding: 15px; }
     .car-name { font-size: 1.15rem; font-weight: 600; line-height: 1.2; margin-bottom: 11px; }
+    .car-colour { color: var(--muted); font-weight: 400; }
     .car-specs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 13px; }
     .spec-chip {
       display: inline-flex; align-items: center; gap: 4px;
@@ -814,7 +816,7 @@ function render() {
         ${status === 'free' ? `<span class="avail-chip">${t.availChip}</span>` : ''}
       </div>
       <div class="car-body">
-        <div class="car-name">${c.name}</div>
+        <div class="car-name">${window.CarNames ? CarNames.html(c, CARS, lang) : c.name}</div>
         <div class="car-specs">
           <span class="spec-chip">👤 ${c.seats} ${t.seats}</span>
           <span class="spec-chip">⚙️ ${t.tx[c.tx] || c.tx}</span>
@@ -915,7 +917,7 @@ function reserve(id) {
     '',
     t.waHeader,
     '',
-    t.waCar([c.name, c.year].filter(Boolean).join(' ')),
+    t.waCar([window.CarNames ? CarNames.text(c, CARS, lang) : c.name, c.year].filter(Boolean).join(' ')),
     t.waPickup(loc),
     t.waFrom(fmtDate(pickup), fmtTime(pickup)),
     t.waTo(fmtDate(ret), fmtTime(ret)),

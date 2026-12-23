@@ -69,7 +69,7 @@
     const box = document.querySelector('.top-clip'), line = navigator.connection || {};
     if (!box || box.firstChild || stillPage() || line.saveData || /2g|3g/.test(line.effectiveType || '')) return;
     const v = document.createElement('video');
-    Object.assign(v, { muted: true, loop: true, playsInline: true, preload: 'auto', src: `brand_assets/coast${matchMedia('(min-width: 700px)').matches ? '-wide' : ''}.mp4?v=1` });
+    Object.assign(v, { muted: true, loop: true, playsInline: true, preload: 'auto', src: `/brand_assets/coast${matchMedia('(min-width: 700px)').matches ? '-wide' : ''}.mp4?v=1` });
     v.setAttribute('muted', ''); v.setAttribute('playsinline', '');
     v.addEventListener('playing', () => v.classList.add('on'), { once: true });
     box.append(v);

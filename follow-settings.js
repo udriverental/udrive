@@ -142,6 +142,9 @@
     try { history.replaceState(history.state, '', u); } catch { /* the address stays */ }
   }
   Site.lang = () => {
+    /* An airport's page is in the language of its address. It goes along to the next pages only if none was chosen before. */
+    const page = root.PAGE && root.PAGE.lang;
+    if (page && Site.offers(page)) { if (!kept() && !tapped) keep(page); return page; }
     const asked = new URLSearchParams(location.search).get('lang');
     if (!tapped && Site.offers(asked) && keep(asked)) clearAddress();
     return [tapped, asked, kept(), ...phone()].find(Site.offers) || now.lang;
@@ -157,7 +160,7 @@
      other languages in. Until it has, nothing shows, so no English flashes by.
      A second at most, whatever happens. */
   Site.start = () => {
-    if (Site.lang() === 'en') return;
+    if (Site.lang() === (html.lang || 'en')) return;      // an airport's page is written in its own
     html.classList.add('opening-words');
     setTimeout(Site.shown, 1000);
   };

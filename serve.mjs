@@ -27,7 +27,7 @@ const mime = {
 const server = createServer(async (req, res) => {
   try {
     let url = req.url.split('?')[0];
-    let filePath = join(__dirname, decodeURIComponent(url === '/' ? '/index.html' : url));
+    let filePath = join(__dirname, decodeURIComponent(url.endsWith('/') ? url + 'index.html' : url));
 
     /* Nothing outside this folder, and no hidden files (.git). */
     if (!filePath.startsWith(__dirname + sep) || /[\\/]\./.test(filePath.slice(__dirname.length))) {

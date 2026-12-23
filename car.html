@@ -28,9 +28,10 @@
   <!-- What the owner sets in the app: the WhatsApp number, the pickup places,
        the languages… First, so all of it is right from the start. -->
   <script src="site-settings.js?v=1"></script>
-  <script src="follow-settings.js?v=2"></script>
+  <script src="follow-settings.js?v=3"></script>
   <script src="cars-data.js"></script>
-<script src="app-cars.js?v=9"></script>
+<script src="car-names.js?v=1"></script>
+<script src="app-cars.js?v=10"></script>
 <script>Site.start();</script>
 <script src="motion.js?v=1"></script>
 <script src="photo-hold.js?v=1"></script>
@@ -39,7 +40,7 @@
    on it, so the photo they tapped has somewhere to grow (Opening, motion.js). */
 try { if (sessionStorage.getItem('udriveOpen')) { const l = document.createElement('link'); l.rel = 'expect'; l.href = '#car-ready'; l.setAttribute('blocking', 'render'); document.head.append(l); } } catch {}
 </script>
-<script src="trip.js?v=7"></script>
+<script src="trip.js?v=8"></script>
 <script src="trip-road.js?v=1"></script>
 <script src="good-to-know.js?v=2"></script>
 <script src="visit.js?v=1" defer></script>
@@ -432,6 +433,42 @@ try { if (sessionStorage.getItem('udriveOpen')) { const l = document.createEleme
     .notfound .nf-wa { background: var(--wa); box-shadow: 0 8px 22px rgba(37,211,102,0.32); }
     .notfound .nf-wa:hover { background: #1ea851; }
     .notfound.loading h1 { margin-bottom: 0; }
+    .notfound.has-near { justify-content: flex-start; }
+    .notfound.has-near h1 { font-size: 2.1rem; line-height: 1.15; }
+    .near { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; width: 100%; max-width: 520px; margin-bottom: 26px; }
+    @media (min-width: 900px) { .near { grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: 960px; gap: 16px; } }
+    .notfound .near-car { display: flex; flex-direction: column; padding: 0 0 13px; overflow: hidden; text-align: start; background: var(--card); color: var(--txt); border: 1px solid var(--line); border-radius: 14px; box-shadow: none; font-weight: 500; transition: transform .18s ease; }
+    .notfound .near-car:hover { background: var(--raised); }
+    .notfound .near-car:active { transform: scale(.98); }
+    .near-car img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: var(--raised); margin-bottom: 11px; }
+    .near-name { padding: 0 12px; font-size: 15px; line-height: 1.3; }
+    .near-price { padding: 3px 12px 0; font-size: 12px; color: var(--muted); font-weight: 400; margin-top: auto; }
+    .near-price b { font-size: 20px; font-weight: 700; color: var(--or); }
+    .car-colour { color: var(--muted); font-weight: 400; }
+
+    /* ── RESERVE BAR ── (phones and upright tablets: the booking is far down there) */
+    .booking { scroll-margin-top: 84px; outline: none; }
+    .rbar { display: none; }
+    @media (max-width: 899px) {
+      .rbar {
+        position: fixed; z-index: 400; left: 0; right: 0; bottom: 0;
+        display: flex; align-items: center; justify-content: space-between; gap: 14px;
+        padding: 11px 20px calc(11px + env(safe-area-inset-bottom, 0px));
+        background: rgba(13,13,26,0.94); border-top: 1px solid rgba(255,255,255,0.1);
+        backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+        transform: translateY(110%); transition: transform .32s cubic-bezier(.16,1,.3,1);
+      }
+      .rbar.on { transform: none; }
+    }
+    @media (max-width: 699px) { .booking { scroll-margin-top: 14px; } }
+    .rbar-price { min-width: 0; white-space: nowrap; }
+    .rbar-price .price-num { font-family: 'DM Sans', sans-serif; font-size: 1.6rem; }
+    .rbar button { flex: none; min-height: 46px; padding: 0 30px; border: 0; border-radius: 11px; background: var(--or); color: #fff; font: 600 16px 'DM Sans', sans-serif; cursor: pointer; transition: background .18s ease, transform .14s ease; }
+    html[lang="ar"] .rbar button { font-family: 'Cairo', sans-serif; }
+    .rbar button:hover { background: var(--or-d); }
+    .rbar button:active { transform: scale(.97); }
+    .rbar button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+    @media (prefers-reduced-motion: reduce) { .rbar { transition: none; } }
   </style>
 <link rel="stylesheet" href="trip.css?v=5" />
 <link rel="stylesheet" href="trip-road.css?v=1" />
@@ -493,7 +530,7 @@ try { if (sessionStorage.getItem('udriveOpen')) { const l = document.createEleme
       alertDates:'Return date must be after pickup date.',
       notFoundTitle:'Car not found',
       notFoundBody:"The link you opened doesn't match any car in our fleet. It may have been removed or the link is mistyped.",
-      notFoundCta:'See all cars →',
+      notFoundCta:'See all cars →', goneTitle:'This car is off the site now', goneBody:'These are the closest ones we have now:', reserve:'Reserve',
       notFoundWa:'Message us on WhatsApp →',
       notFoundWaMsg:"Hi UDrive! The car link you sent me isn't working:",
       titleSuffix:' | UDrive Car Rental',
@@ -542,7 +579,7 @@ try { if (sessionStorage.getItem('udriveOpen')) { const l = document.createEleme
       alertDates:'Data e kthimit duhet të jetë pas datës së marrjes.',
       notFoundTitle:'Makina nuk u gjet',
       notFoundBody:'Linku që hapet nuk përputhet me asnjë makinë në flotën tonë. Mund të jetë hequr ose linku është gabim.',
-      notFoundCta:'Shiko të gjitha makinat →',
+      notFoundCta:'Shiko të gjitha makinat →', goneTitle:'Kjo makinë nuk është më në faqe', goneBody:'Këto janë më të ngjashmet që kemi tani:', reserve:'Rezervo',
       notFoundWa:'Na shkruani në WhatsApp →',
       notFoundWaMsg:'Përshëndetje UDrive! Linku i makinës që më dërguat nuk punon:',
       titleSuffix:' | UDrive Marrje me Qira',
@@ -590,7 +627,7 @@ try { if (sessionStorage.getItem('udriveOpen')) { const l = document.createEleme
       alertDates:'تاريخ الإرجاع لازم يكون بعد تاريخ الاستلام.',
       notFoundTitle:'ما لقينا السيارة',
       notFoundBody:'الرابط اللي فتحته ما يطابق أي سيارة عندنا. ممكن السيارة انشالت من الموقع أو الرابط فيه غلط.',
-      notFoundCta:'← شاهد كل السيارات',
+      notFoundCta:'← شاهد كل السيارات', goneTitle:'هذي السيارة ما عادت موجودة بالموقع', goneBody:'هذي اقرب سيارات عندنا الحين:', reserve:'احجز',
       notFoundWa:'← راسلنا على واتساب',
       notFoundWaMsg:'مرحبا UDrive، رابط السيارة اللي أرسلتوه ما يفتح:',
       titleSuffix:' | UDrive لتأجير السيارات',
@@ -701,7 +738,48 @@ try { if (sessionStorage.getItem('udriveOpen')) { const l = document.createEleme
   function sized(url, w, best) { return window.imgSize ? window.imgSize(url, w, best) : url; }
   function descText(car) { return (lang === 'ar' ? car.descAr : lang === 'sq' ? car.descSq : car.desc) || ''; }
 
+  /* The car's name as shown, with its colour where two on the list share it. A client link keeps to the name. */
+  const listNow = () => (focus ? [] : window.CARS || []);
+  const carHtml = c => (window.CarNames ? CarNames.html(c, listNow(), lang) : c.name);
+  const carText = c => (window.CarNames ? CarNames.text(c, listNow(), lang) : c.name);
+
+  /* An old link, often from a search engine, to a car that is gone: four from
+     the list, of the kind the address speaks of ("vw-golf-7-2017" → what a VW
+     Golf counts as), the closest price first. */
+  function similar() {
+    const all = window.CARS || [], list = all.filter(c => !c.linkOnly), plain = s => String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-');
+    if (!slugOrId || !list.length) return [];
+    const asked = plain(slugOrId), like = all.filter(c => asked.startsWith(plain(c.name)));
+    const kind = like[0] && like[0].cat, priced = like.filter(c => c.ppd > 0), price = priced.length ? priced.reduce((s, c) => s + c.ppd, 0) / priced.length : 0;
+    const far = c => (c.cat === kind ? 0 : 1000) + (price ? Math.abs(c.ppd - price) : 0);
+    return (kind ? [...list].sort((a, b) => far(a) - far(b)) : list).slice(0, 4);
+  }
+  /* A page about no car: search engines may let go of it. */
+  function noIndex() {
+    if (document.querySelector('meta[name="robots"]')) return;
+    const m = document.createElement('meta'); m.name = 'robots'; m.content = 'noindex'; document.head.append(m);
+  }
+
+  /* ── Price and Reserve at the bottom of a phone ──
+     There until the booking itself comes on screen. Never on a client link. */
+  let barWatch = null;
+  function reserveBar() {
+    if (barWatch) barWatch.disconnect();
+    document.getElementById('rbar')?.remove();
+    const box = main.querySelector('.booking'), t = T[lang] || T.en;
+    if (!box || !('IntersectionObserver' in window)) return;
+    const price = window.TripPrice ? TripPrice.of(car.ppd) : { num: car.ppd, unit: t.perDay }, bar = document.createElement('div');
+    bar.id = 'rbar'; bar.className = 'rbar'; bar.inert = true;
+    bar.innerHTML = `<div class="rbar-price"${car.ppd > 0 ? ` data-ppd="${car.ppd}"` : ''}>${car.ppd > 0 ? `<span class="price-num">${price.num}€</span> <span class="price-unit">${price.unit}</span>` : `<span class="price-ask">${NO_PRICE[lang] || NO_PRICE.en}</span>`}</div><button type="button">${t.reserve}</button>`;
+    bar.querySelector('button').addEventListener('click', () => { box.scrollIntoView({ behavior: stillPage() ? 'instant' : 'smooth', block: 'start' }); box.focus({ preventScroll: true }); });
+    box.tabIndex = -1;
+    document.body.append(bar);
+    barWatch = new IntersectionObserver(es => { const e = es[es.length - 1], on = !e.isIntersecting && e.boundingClientRect.top > 0; bar.classList.toggle('on', on); bar.inert = !on; }, { rootMargin: '0px 0px -90px 0px' });
+    barWatch.observe(box);
+  }
+
   function renderInner() {
+  document.getElementById('rbar')?.remove();
   const t = T[lang] || T.en;
   document.documentElement.lang = lang;
   document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
@@ -725,19 +803,28 @@ try { if (sessionStorage.getItem('udriveOpen')) { const l = document.createEleme
         </div>
       </div>`;
   } else if (!car) {
+    const near = focus ? [] : similar();
+    noIndex();
     main.innerHTML = `
-      <div class="notfound">
-        <h1>${t.notFoundTitle}</h1>
-        <p>${t.notFoundBody}</p>
+      <div class="notfound${near.length ? ' has-near' : ''}">
+        <h1>${near.length ? t.goneTitle : t.notFoundTitle}</h1>
+        <p>${near.length ? t.goneBody : t.notFoundBody}</p>
+        ${near.length ? `<div class="near">${near.map(c => `
+          <a class="near-car" href="/car.html?car=${encodeURIComponent(window.carSlug(c))}">
+            <img src="${sized(c.imgs[0], 1200, true)}" alt="" onerror="noPhoto(this)" />
+            <span class="near-name">${carHtml(c)}</span>
+            <span class="near-price">${c.ppd > 0 ? `<b>${c.ppd}€</b> ${t.perDay}` : (NO_PRICE[lang] || NO_PRICE.en)}</span>
+          </a>`).join('')}</div>` : ''}
         ${focus
           // A shared link must never lead to the rest of the fleet — send them to us instead.
           ? `<a href="${Site.wa(t.notFoundWaMsg + ' ' + location.href)}" target="_blank" rel="noopener">${t.notFoundWa}</a>`
           : `<a href="index.html">${t.notFoundCta}</a>`}
       </div>`;
   } else {
-    document.title = `${car.name}${t.titleSuffix}`;
+    document.querySelector('meta[name="robots"]')?.remove();
+    document.title = `${carText(car)}${t.titleSuffix}`;
     const meta = document.querySelector('meta[name="description"]');
-    if (meta) meta.setAttribute('content', car.ppd > 0 ? t.metaDesc(car.name, car.ppd) : `${car.name} · UDrive · ${NO_PRICE[lang] || NO_PRICE.en}`);
+    if (meta) meta.setAttribute('content', car.ppd > 0 ? t.metaDesc(carText(car), car.ppd) : `${carText(car)} · UDrive · ${NO_PRICE[lang] || NO_PRICE.en}`);
 
     const CAT_LABEL = { economy:t.catEconomy, suv:t.catSuv, luxury:t.catLuxury, van:t.catVan };
     const FUEL_ICON = { Petrol:'⛽', Diesel:'🛢', Hybrid:'🌿', 'Petrol+LPG':'⛽', 'Petrol/LPG':'⛽' };
@@ -770,7 +857,7 @@ try { if (sessionStorage.getItem('udriveOpen')) { const l = document.createEleme
 
         <div class="details">
           <div class="title-row"${focus ? '' : ` data-asked="${car.id}"`}>
-            <h1 class="car-title">${car.name}</h1>
+            <h1 class="car-title">${carHtml(car)}</h1>
             <span class="cat-badge cat-${car.cat}">${CAT_LABEL[car.cat] || car.cat}</span>
           </div>
           ${descText(car) ? `<p class="car-desc car-desc-mobile">${descText(car)}</p>` : ''}
@@ -799,7 +886,7 @@ try { if (sessionStorage.getItem('udriveOpen')) { const l = document.createEleme
 
           ${focus ? GoodToKnow.html(lang, car.dep) : `<div class="booking">
             <h2 class="booking-title">${t.bookTitle}</h2>
-            <div class="booking-sub">${car.name} · ${car.ppd > 0 ? `${car.ppd}€ ${t.perDay}` : (NO_PRICE[lang] || NO_PRICE.en)}</div>
+            <div class="booking-sub">${carText(car)} · ${car.ppd > 0 ? `${car.ppd}€ ${t.perDay}` : (NO_PRICE[lang] || NO_PRICE.en)}</div>
 
             <div class="form-grid">
               <div class="mg-full">
@@ -835,7 +922,7 @@ try { if (sessionStorage.getItem('udriveOpen')) { const l = document.createEleme
 
     ownWords();
     initGallery();
-    if (focus) GoodToKnow.start(main); else initBooking();
+    if (focus) GoodToKnow.start(main); else { initBooking(); reserveBar(); }
   }
   } // end renderInner
 
@@ -1066,7 +1153,7 @@ try { if (sessionStorage.getItem('udriveOpen')) { const l = document.createEleme
   /* A file of the booking did not arrive (bad connection): the car by its name, in the same tap. */
   function plainWA() {
     const t = T[lang] || T.en, slug = window.carSlug ? window.carSlug(car, window.CARS) : '';
-    window.open(Site.wa([t.waHello, '', t.waCar(car.name, car.year).replace(/ \*$/, '*'), ...(slug ? ['', `🔗 ${location.origin}/c/${slug}`] : []), '', t.waPlease].join('\n')), '_blank');
+    window.open(Site.wa([t.waHello, '', t.waCar(carText(car), car.year).replace(/ \*$/, '*'), ...(slug ? ['', `🔗 ${location.origin}/c/${slug}`] : []), '', t.waPlease].join('\n')), '_blank');
   }
   function sendWA() {
     if (!car || focus) return;
@@ -1092,7 +1179,7 @@ try { if (sessionStorage.getItem('udriveOpen')) { const l = document.createEleme
       t.waHeader,
       '',
       /* No year: no space before the closing star, or WhatsApp shows the stars. */
-      t.waCar(car.name, car.year).replace(/ \*$/, '*'),
+      t.waCar(carText(car), car.year).replace(/ \*$/, '*'),
       t.waPickup(loc),
       t.waFrom(fmtDate(pickup), fmtTime(pickup)),
       t.waTo(fmtDate(ret), fmtTime(ret)),

@@ -296,6 +296,12 @@
   }
   document.addEventListener('visibilitychange', () => { if (!document.hidden) keepAhead(); });
 
+  /* An airport's own page: that airport is ticked, here and on the cars opened from it. Another one tapped meanwhile stays. */
+  if (window.PAGE && PAGE.place) {
+    const place = Site.places().find(p => p.id === PAGE.place), was = document.referrer.startsWith(location.origin) && (saved() || {})['m-loc'];
+    if (place && !was) remember({ ...(saved() || {}), 'm-loc': place.value });
+  }
+
   window.Trip = { ahead, keepAhead, mount, places, render, restore, values, fill, check, setLoc, setLeg, choose, chosen, count, days, fmtDate, fmtTime, saved, remember, words, str: () => STR[lang()], onLeg: null };
   // index.html calls mount() once its pop-up is in the page, car.html after it draws its form. book.html has its own boxes.
 })();

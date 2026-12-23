@@ -1,0 +1,1349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Made from index.html by build-airport-pages.mjs: change it there, not here. -->
+  <script>window.PAGE = {"place":"tia","lang":"en","langs":{"en":"/tirana-airport/","sq":"/sq/tirana-airport/","ar":"/ar/tirana-airport/"},"words":{"fleetEye":"Tirana Airport (TIA)","fleetTitle":"Car rental at Tirana Airport","navTagline":"🇦🇱 No credit card · We wait for you at arrivals"}};</script>
+  <title>Car rental at Tirana Airport (TIA), no credit card | UDrive</title>
+  <meta name="description" content="Rent a car at Tirana Airport from 40€ a day. We wait for you at arrivals, you pay in cash and you don't need a credit card. Your deposit comes back in cash when you return the car." />
+
+  <!-- Link preview. Same tag set/order as the /c/<slug> stubs in
+       build-share-pages.mjs; og-home.jpg comes from make-og-images.mjs. -->
+  <link rel="canonical" href="https://rihladrive.com/tirana-airport/" />
+  <link rel="alternate" hreflang="en" href="https://rihladrive.com/tirana-airport/" />
+  <link rel="alternate" hreflang="sq" href="https://rihladrive.com/sq/tirana-airport/" />
+  <link rel="alternate" hreflang="ar" href="https://rihladrive.com/ar/tirana-airport/" />
+  <link rel="alternate" hreflang="x-default" href="https://rihladrive.com/tirana-airport/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="UDrive Car Rental" />
+  <meta property="og:title" content="Car rental at Tirana Airport (TIA), no credit card | UDrive" />
+  <meta property="og:description" content="Rent a car at Tirana Airport from 40€ a day. We wait for you at arrivals, you pay in cash and you don't need a credit card. Your deposit comes back in cash when you return the car." />
+  <meta property="og:image" content="https://rihladrive.com/brand_assets/og-home.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="UDrive Car Rental in Albania and Kosovo" />
+  <meta property="og:url" content="https://rihladrive.com/tirana-airport/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Car rental at Tirana Airport (TIA), no credit card | UDrive" />
+  <meta name="twitter:description" content="Rent a car at Tirana Airport from 40€ a day. We wait for you at arrivals, you pay in cash and you don't need a credit card. Your deposit comes back in cash when you return the car." />
+  <meta name="twitter:image" content="https://rihladrive.com/brand_assets/og-home.jpg" />
+
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"AutoRental","name":"UDrive Car Rental","url":"https://rihladrive.com/","image":"https://rihladrive.com/brand_assets/og-home.jpg","logo":"https://rihladrive.com/brand_assets/udrive-icon.png","telephone":"+355693999646","priceRange":"€€","areaServed":[{"@type":"Country","name":"Albania"},{"@type":"Country","name":"Kosovo"}],"address":{"@type":"PostalAddress","addressLocality":"Tirana","addressCountry":"AL"}}
+  </script>
+  <link rel="icon" type="image/png" href="/brand_assets/udrive-icon.png" />
+  <link rel="apple-touch-icon" href="/brand_assets/udrive-icon.png" />
+  <!-- styling library removed: nothing on this page used it -->
+  <!-- What the owner sets in the app: the WhatsApp number, the pickup places,
+       the languages… First, so all of it is right from the start. The number written
+       in this page is only for the day these two files do not load. -->
+  <script src="/site-settings.js?v=1"></script>
+  <script src="/follow-settings.js?v=3"></script>
+  <script src="/cars-data.js"></script>
+<script src="/car-names.js?v=1"></script>
+<script src="/app-cars.js?v=10"></script>
+<script>Site.start();</script>
+<script src="/motion.js?v=1"></script>
+<script src="/visit.js?v=1" defer></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg:      #07070f;
+      --surface: #0d0d1a;
+      --card:    #111120;
+      --raised:  #181826;
+      --line:    rgba(255,255,255,0.07);
+      --glow:    rgba(234,90,30,0.18);
+      --or:      #EA5A1E;
+      --or-d:    #B33E0E;
+      --or-l:    #FF7A3D;
+      --gold:    #d4a843;
+      --gold-l:  #f0c96a;
+      --txt:     #eeeef5;
+      --muted:   #7878a0;
+      --dim:     #3a3a58;
+      --wa:      #25D366;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--txt);
+      font-family: 'DM Sans', sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4 { font-family: 'Cormorant Garamond', serif; }
+
+    /* ── Grain overlay ── */
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.5;
+    }
+
+    /* ════════════════════════════
+       NAV
+    ════════════════════════════ */
+    .nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 500;
+      padding: 14px 20px;
+      display: flex; align-items: center; justify-content: space-between;
+      background: rgba(7,7,15,0.82);
+      backdrop-filter: blur(24px) saturate(1.4);
+      -webkit-backdrop-filter: blur(24px) saturate(1.4);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-logo { height: 42px; object-fit: contain; display: block; }
+    .nav-left { display: flex; align-items: center; gap: 14px; min-width: 0; }
+    .nav-tagline {
+      display: none;
+      font-size: 12px; font-weight: 500; color: var(--muted);
+      letter-spacing: 0.02em; line-height: 1.3;
+      padding-left: 14px; border-left: 1px solid var(--line);
+      white-space: nowrap;
+    }
+    @media(min-width:768px){ .nav-tagline { display: block; } }
+    .nav-right { display: flex; align-items: center; gap: 10px; }
+    .nav-wa {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 9px 16px;
+      background: var(--wa); color: #fff;
+      border-radius: 100px; font-size: 13px; font-weight: 600;
+      text-decoration: none;
+      box-shadow: 0 4px 18px rgba(37,211,102,0.28);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .nav-wa:hover { transform: translateY(-1px); box-shadow: 0 6px 24px rgba(37,211,102,0.38); }
+    .nav-wa:active { transform: none; }
+    .nav-wa-label { display: none; }
+    @media(min-width:540px){ .nav-wa-label { display: inline; } }
+    .lang-sw { display: flex; gap: 4px; align-items: center; }
+    .lang-btn {
+      padding: 5px 9px; border-radius: 100px;
+      background: transparent; border: 1px solid var(--line);
+      color: var(--muted); font-size: 11.5px; font-weight: 600;
+      cursor: pointer; letter-spacing: 0.04em;
+      font-family: 'DM Sans', sans-serif;
+      transition: border-color 0.18s, color 0.18s, background 0.18s;
+    }
+    .lang-btn:hover { border-color: rgba(255,255,255,0.22); color: var(--txt); }
+    .lang-btn.on { background: var(--or); border-color: var(--or); color: #fff; }
+
+    /* ── Arabic / RTL overrides ── */
+    html[lang="ar"] body { font-family: 'Cairo', sans-serif; }
+    html[lang="ar"] h1, html[lang="ar"] h2, html[lang="ar"] h3, html[lang="ar"] h4 { font-family: 'Cairo', sans-serif; }
+    html[lang="ar"] .hero-title { font-family: 'Cairo', sans-serif; font-style: normal; }
+    html[lang="ar"] .hero-title em { font-style: normal; }
+    html[lang="ar"] .trust-item { flex-direction: row-reverse; text-align: right; }
+    html[lang="ar"] .deposit-chips { justify-content: flex-end; }
+    html[lang="ar"] .loc-card { text-align: right; }
+    html[lang="ar"] .slide-prev { left: auto; right: 8px; }
+    html[lang="ar"] .slide-next { right: auto; left: 8px; }
+    html[lang="ar"] .car-bottom { flex-direction: row-reverse; }
+
+    /* ════════════════════════════
+       HERO
+    ════════════════════════════ */
+    .hero {
+      position: relative;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: flex-start;
+      padding: 130px 20px 80px;
+      overflow: hidden;
+    }
+    .hero-orb1 {
+      position: absolute; pointer-events: none;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 70% 50% at 28% 18%, rgba(234,90,30,0.13) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 50% at 78% 35%, rgba(212,168,67,0.07) 0%, transparent 65%),
+        radial-gradient(ellipse 80% 60% at 50% 100%, rgba(38,32,82,0.45) 0%, transparent 70%);
+    }
+    .hero-orb2 {
+      position: absolute; border-radius: 50%; pointer-events: none;
+      width: 500px; height: 500px; bottom: -120px; right: -150px;
+      background: radial-gradient(ellipse at center, rgba(255,122,61,0.06) 0%, transparent 70%);
+      filter: blur(8px);
+    }
+    .hero-grid {
+      position: absolute; inset: 0; pointer-events: none;
+      background-image:
+        linear-gradient(rgba(234,90,30,0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(234,90,30,0.025) 1px, transparent 1px);
+      background-size: 64px 64px;
+      mask-image: radial-gradient(ellipse 80% 60% at 50% 30%, black 30%, transparent 80%);
+    }
+
+    .hero-inner {
+      position: relative; z-index: 2;
+      text-align: center; width: 100%; max-width: 1000px;
+    }
+    .hero-flag-pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 5px 15px 5px 10px;
+      border: 1px solid rgba(234,90,30,0.22);
+      border-radius: 100px; font-size: 12px; font-weight: 600;
+      color: var(--or-l); background: rgba(234,90,30,0.06);
+      letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 26px;
+    }
+    .hero-flag-pill span { font-size: 16px; }
+
+    .hero-title {
+      font-size: clamp(3rem, 9vw, 5.8rem);
+      font-weight: 600; line-height: 1.04; letter-spacing: -0.025em;
+      margin-bottom: 18px;
+    }
+    .hero-title em { font-style: italic; color: var(--or); }
+
+    .hero-sub {
+      font-family: 'DM Sans', sans-serif;
+      font-size: clamp(0.92rem, 2.2vw, 1.1rem);
+      color: var(--muted); line-height: 1.75; font-weight: 300;
+      max-width: 580px; margin: 0 auto 44px;
+    }
+    .hero-sub strong { color: var(--txt); font-weight: 500; }
+
+    /* Hero CTA */
+    .hero-cta-wrap { display: flex; justify-content: center; margin-top: 8px; }
+    .hero-cta {
+      padding: 16px 32px; font-size: 16px; font-weight: 700;
+      letter-spacing: 0.01em; border-radius: 14px;
+    }
+
+    /* ════════════════════════════
+       FLEET SECTION
+    ════════════════════════════ */
+    .fleet-wrap {
+      max-width: 1140px; margin: 110px auto 80px; padding: 0 20px;
+    }
+    .sec-eye {
+      display: block; font-size: 11px; font-weight: 600;
+      text-transform: uppercase; letter-spacing: 0.13em;
+      color: var(--or); margin-bottom: 10px;
+    }
+    .sec-title {
+      font-size: clamp(1.9rem,5vw,3rem); font-weight: 600;
+      letter-spacing: -0.02em; line-height: 1.15;
+    }
+    .sec-head { text-align: center; margin-bottom: 38px; }
+    /* The deposit promise, above the cars: a tap goes down to the full policy. */
+    .promise {
+      display: inline-flex; align-items: center; gap: 8px; margin-top: 16px;
+      padding: 8px 15px; border-radius: 100px; text-decoration: none;
+      font-size: 13px; font-weight: 600; line-height: 1.35; text-align: start;
+      color: #4ade80; background: rgba(34,197,94,0.08); border: 1px solid rgba(34,197,94,0.22);
+      transition: transform 0.18s cubic-bezier(.2,.8,.2,1);
+    }
+    .promise:hover { background: rgba(34,197,94,0.14); border-color: rgba(34,197,94,0.36); }
+    .promise:focus-visible { outline: 2px solid #4ade80; outline-offset: 3px; }
+    .promise:active { transform: scale(0.97); }
+
+    /* Filter tabs */
+    .tabs-row { display: flex; align-items: center; gap: 10px; margin-bottom: 30px; }
+    .tabs-scroll { overflow-x: auto; scrollbar-width: none; flex: 1; min-width: 0; }
+    .tabs-scroll::-webkit-scrollbar { display: none; }
+    .tabs { display: flex; gap: 7px; justify-content: center; min-width: max-content; padding-bottom: 2px; }
+
+    /* View toggle (mobile-only) */
+    .view-toggle {
+      display: flex; gap: 4px; flex-shrink: 0;
+      background: var(--raised);
+      border: 1px solid var(--line);
+      border-radius: 9px; padding: 3px;
+    }
+    .view-toggle button {
+      width: 30px; height: 30px;
+      background: transparent; border: none;
+      border-radius: 6px; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--muted); transition: background 0.18s, color 0.18s;
+      padding: 0;
+    }
+    .view-toggle button:hover { color: var(--txt); }
+    .view-toggle button.on {
+      background: var(--or); color: #fff;
+      box-shadow: 0 4px 12px rgba(234,90,30,0.28);
+    }
+    .view-toggle svg { width: 14px; height: 14px; display: block; }
+    .view-toggle .vt-desktop { display: none; }
+    @media(min-width:560px) and (max-width:959px){ .view-toggle { display: none; } }
+    @media(min-width:560px){ .view-toggle .vt-mobile { display: none; } }
+    @media(min-width:960px){ .view-toggle .vt-desktop { display: flex; align-items:center; justify-content:center; } }
+    .tab {
+      padding: 9px 20px; border-radius: 100px;
+      border: 1px solid var(--line);
+      background: transparent; color: var(--muted);
+      font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 500;
+      cursor: pointer; white-space: nowrap;
+      transition: all 0.18s;
+    }
+    .tab:hover { border-color: rgba(234,90,30,0.3); color: var(--txt); }
+    .tab.on {
+      background: var(--or); border-color: var(--or); color: #fff;
+      box-shadow: 0 4px 18px rgba(234,90,30,0.32);
+    }
+
+    /* Grid */
+    .cars-grid {
+      display: grid; gap: 18px;
+      grid-template-columns: 1fr;
+    }
+    @media(min-width:560px){ .cars-grid { grid-template-columns: repeat(2,1fr); } }
+    @media(min-width:960px){ .cars-grid { grid-template-columns: repeat(3,1fr); } }
+    @media(min-width:960px){ .cars-grid.cols-4 { grid-template-columns: repeat(4,1fr); gap: 14px; } }
+
+    /* Mobile compact 2-col view */
+    @media(max-width:559px){
+      .cars-grid.cols-2 { grid-template-columns: repeat(2,1fr); gap: 10px; }
+      .cars-grid.cols-2 .car-body { padding: 11px; }
+      .cars-grid.cols-2 .car-name { font-size: 0.95rem; margin-bottom: 8px; }
+      .cars-grid.cols-2 .car-specs { gap: 4px; margin-bottom: 9px; }
+      .cars-grid.cols-2 .spec-chip { font-size: 10px; padding: 2px 6px; }
+      .cars-grid.cols-2 .car-bottom { flex-direction: column; align-items: stretch; gap: 8px; padding-top: 9px; }
+      .cars-grid.cols-2 .car-price-num { font-size: 1.55rem; }
+      .cars-grid.cols-2 .car-price-unit { font-size: 10px; }
+      .cars-grid.cols-2 .car-price-row { gap: 6px; }
+      .cars-grid.cols-2 .car-deposit-inline { font-size: 10px; }
+      .cars-grid.cols-2 .book-btn { padding: 8px 10px; font-size: 12px; width: 100%; }
+      .cars-grid.cols-2 .card-note { font-size: 9.5px; margin-top: 5px; }
+      .cars-grid.cols-2 .cat-badge { font-size: 9px; padding: 2px 6px; }
+      .cars-grid.cols-2 .slide-btn { width: 26px; height: 26px; font-size: 16px; }
+    }
+
+    /* Card */
+    .car-card {
+      display: block;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px; overflow: hidden;
+      color: inherit; text-decoration: none;
+      cursor: pointer;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.04), 0 1px 0 rgba(0,0,0,0.4);
+      transition: transform 0.32s cubic-bezier(0.34,1.56,0.64,1),
+                  box-shadow 0.18s ease-out;
+    }
+    .car-card:focus-visible { outline: 2px solid var(--or-l); outline-offset: 3px; }
+    .car-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(234,90,30,0.22);
+      box-shadow: 0 16px 48px rgba(0,0,0,0.55), 0 0 0 1px rgba(234,90,30,0.07);
+    }
+    .car-img-wrap {
+      position: relative; aspect-ratio: 4/3; overflow: hidden;
+      background: var(--raised);
+    }
+    .car-img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform 0.55s cubic-bezier(0.25,0.46,0.45,0.94);
+      display: block;
+    }
+    .car-card:hover .car-img { transform: scale(1.06); }
+    .car-img-shade {
+      position: absolute; inset: 0;
+      background: linear-gradient(to bottom, transparent 45%, rgba(7,7,15,0.72) 100%);
+    }
+    .car-img-wrap::after {
+      content: ''; position: absolute; inset: 0; pointer-events: none;
+      background: rgba(234,90,30,0.10); mix-blend-mode: multiply;
+      opacity: 0; transition: opacity 0.35s ease;
+      z-index: 2;
+    }
+    .car-card:hover .car-img-wrap::after { opacity: 1; }
+    .slide-btn {
+      position: absolute; top: 50%; transform: translateY(-50%);
+      background: rgba(7,7,15,0.58); border: 1px solid rgba(255,255,255,0.13);
+      color: #fff; font-size: 20px; width: 32px; height: 32px; border-radius: 50%;
+      cursor: pointer; z-index: 6; display: flex; align-items: center; justify-content: center;
+      opacity: 1; transition: background 0.15s; backdrop-filter: blur(4px);
+      line-height: 1; touch-action: manipulation;
+    }
+    .slide-prev { left: 8px; }
+    .slide-next { right: 8px; }
+    .slide-btn { opacity: 1; }
+    .slide-btn:hover { background: rgba(234,90,30,0.72); }
+    .slide-dots {
+      position: absolute; bottom: 9px; left: 50%; transform: translateX(-50%);
+      display: flex; gap: 5px; z-index: 6; pointer-events: none;
+    }
+    .sdot {
+      width: 5px; height: 5px; border-radius: 50%;
+      background: rgba(255,255,255,0.38); transition: background 0.2s, transform 0.2s;
+    }
+    .sdot.on { background: rgba(255,255,255,0.9); transform: scale(1.4); }
+    .cat-badge {
+      position: absolute; top: 11px; left: 11px;
+      padding: 3px 9px; border-radius: 100px;
+      font-size: 10.5px; font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase;
+    }
+    .cat-economy { background: rgba(34,197,94,0.14); border:1px solid rgba(34,197,94,0.24); color:#4ade80; }
+    .cat-suv     { background: rgba(59,130,246,0.14); border:1px solid rgba(59,130,246,0.24); color:#60a5fa; }
+    .cat-luxury  { background: rgba(212,168,67,0.14); border:1px solid rgba(212,168,67,0.24); color:#d4a843; }
+    .cat-van     { background: rgba(168,85,247,0.14); border:1px solid rgba(168,85,247,0.24); color:#c084fc; }
+
+    .car-body { padding: 15px; }
+    .car-name { font-size: 1.15rem; font-weight: 600; line-height: 1.2; margin-bottom: 11px; }
+    .car-colour { color: var(--muted); font-weight: 400; }
+    .car-specs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 13px; }
+    .spec-chip {
+      display: inline-flex; align-items: center; gap: 4px;
+      background: var(--raised); border-radius: 6px;
+      padding: 3px 8px; font-size: 11.5px; color: var(--muted);
+    }
+    .car-bottom {
+      display: flex; align-items: flex-end; justify-content: space-between; gap: 8px;
+      padding-top: 13px; border-top: 1px solid var(--line);
+    }
+    .car-price-num {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 1.6rem; font-weight: 700; line-height: 1; color: var(--or);
+    }
+    .car-price-block { display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; }
+    .car-price-unit { font-family: 'DM Sans',sans-serif; font-size: 11px; color: var(--muted); }
+    .car-price-ask { font-family: 'DM Sans',sans-serif; font-size: 14px; font-weight: 600; color: var(--or); }
+    .car-price-row { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+    .car-deposit-inline { font-size: 11px; color: var(--muted); white-space: nowrap; }
+    .car-deposit-inline b { color: var(--txt); font-weight: 500; }
+    .book-btn {
+      padding: 10px 16px; background: var(--or); color: #fff; border: none;
+      border-radius: 9px; font-family: 'DM Sans',sans-serif; font-size: 13px; font-weight: 600;
+      cursor: pointer; white-space: nowrap; flex-shrink: 0;
+      transition: background 0.18s, transform 0.14s;
+    }
+    .book-btn:hover { background: var(--or-d); transform: translateY(-1px); }
+    .book-btn:active { transform: none; }
+    .card-note { text-align: center; font-size: 10.5px; color: var(--dim); margin-top: 7px; }
+
+    /* Empty state */
+    .empty-state { text-align:center; padding:60px 20px; color:var(--muted); font-size:15px; grid-column: 1/-1; }
+    .empty-state .load-btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 14px; }
+    .empty-state .load-btns .book-btn { display: inline-flex; align-items: center; min-height: 44px; width: auto; padding: 8px 20px; font-size: 14px; text-decoration: none; }
+    .empty-state .load-btns .to-wa, .empty-state .load-btns .to-wa:hover { background: var(--wa); }
+
+    /* ════════════════════════════
+       LOCATIONS
+    ════════════════════════════ */
+    .loc-section {
+      background: var(--surface);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      padding: 68px 20px;
+    }
+    .loc-inner { max-width: 1140px; margin: 0 auto; }
+    .loc-grid {
+      display: grid; gap: 18px; grid-template-columns: 1fr; margin-top: 0;
+    }
+    @media(min-width:700px){ .loc-grid { grid-template-columns: 1fr 1fr; } }
+    .loc-card {
+      background: var(--card); border: 1px solid var(--line);
+      border-radius: 18px; padding: 28px;
+      transition: border-color 0.25s;
+    }
+    .loc-card:hover { border-color: rgba(234,90,30,0.2); }
+    .loc-flag { font-size: 2.2rem; display: block; margin-bottom: 14px; }
+    .loc-name { font-size: 1.35rem; font-weight: 600; margin-bottom: 4px; }
+    .loc-iata { font-size: 12px; color: var(--or); font-weight: 600; letter-spacing: 0.1em; margin-bottom: 12px; }
+    .loc-desc { font-size: 13px; color: var(--muted); line-height: 1.7; }
+    .loc-badge {
+      display: inline-flex; align-items: center; gap: 6px; margin-top: 14px;
+      padding: 6px 13px; border-radius: 100px;
+      font-size: 12px; color: var(--or-l); font-weight: 500;
+      background: rgba(234,90,30,0.07); border: 1px solid rgba(234,90,30,0.15);
+    }
+
+    /* ════════════════════════════
+       FOOTER
+    ════════════════════════════ */
+    .footer { padding: 44px 20px 60px; text-align: center; }
+    .footer-logo { height: 38px; margin: 0 auto 18px; opacity: 0.65; display: block; }
+    .footer-txt { font-size: 12.5px; color: var(--muted); line-height: 1.8; }
+    .footer-langs { display: flex; justify-content: center; align-items: center; gap: 8px; margin-top: 14px; font-size: 12px; color: var(--muted); }
+    .footer-copy { margin-top: 20px; font-size: 11px; color: var(--muted); opacity: 0.75; }
+    .footer-lang { background: none; border: 0; padding: 6px 4px; color: inherit; font: inherit; cursor: pointer; border-radius: 6px; transition: color .18s ease, opacity .18s ease; }
+    .footer-lang:hover { color: var(--txt); }
+    .footer-lang:focus-visible { outline: 2px solid var(--or-l); outline-offset: 2px; }
+    .footer-lang:active { opacity: 0.6; }
+
+    /* ════════════════════════════
+       WA FAB
+    ════════════════════════════ */
+    .wa-fab {
+      position: fixed; bottom: 22px; right: 22px; z-index: 600;
+      width: 58px; height: 58px; border-radius: 50%;
+      background: var(--wa); color: #fff;
+      display: flex; align-items: center; justify-content: center;
+      text-decoration: none;
+      box-shadow: 0 4px 22px rgba(37,211,102,0.38), 0 0 0 0 rgba(37,211,102,0.14);
+      animation: wa-ring 2.8s ease-in-out 3;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .wa-fab:hover {
+      transform: scale(1.1); animation: none;
+      box-shadow: 0 8px 36px rgba(37,211,102,0.5);
+    }
+    @keyframes wa-ring {
+      0%,100% { box-shadow: 0 4px 22px rgba(37,211,102,0.38), 0 0 0 0 rgba(37,211,102,0.14); }
+      55%      { box-shadow: 0 4px 22px rgba(37,211,102,0.38), 0 0 0 14px rgba(37,211,102,0); }
+    }
+
+    /* ════════════════════════════
+       SCROLL REVEAL
+    ════════════════════════════ */
+    .fade-up {
+      opacity: 0; transform: translateY(22px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+    .fade-up.vis { opacity: 1; transform: none; }
+    .car-card.fade-up { opacity: 1; }
+    .car-card.fade-up.vis { transform: none; }
+
+    /* Phones have no room for the tagline in the top bar, so it opens the page. */
+    .phone-tagline { display: none; }
+    @media(max-width:767px){ .phone-tagline { display: block; margin: 0 0 14px; font-size: 12px; font-weight: 500; line-height: 1.4; color: var(--muted); text-align: center; } }
+    /* A line of the owner's own may be long: it wraps, and the buttons beside it keep their width. */
+    .own-line :is(.nav-tagline, .phone-tagline) { white-space: normal; overflow-wrap: anywhere; text-wrap: balance; }
+    .own-line .nav { gap: 16px; }
+    .own-line .nav-right { flex-shrink: 0; }
+    /* Phones: every category on screen, none hidden off the side. */
+    @media(max-width:559px){
+      .tabs-row { align-items: flex-start; }
+      .tabs-scroll { overflow: visible; }
+      .tabs { flex-wrap: wrap; min-width: 0; justify-content: flex-start; }
+      .tab { padding-left: 13px; padding-right: 13px; }
+    }
+    /* Until the screen is wider than the car list plus the button, the floating one sat on top of
+       Reserve (phones and tablets). The green button in the top bar is always on screen instead. */
+    @media (prefers-reduced-motion: reduce) { .wa-fab { animation: none; } }
+    @media(max-width:1299px){ .wa-fab { display: none; } }
+    /* Solid so the category stays readable on any photo. */
+    .cat-economy, .cat-suv, .cat-luxury, .cat-van { background: rgba(7,7,15,0.78); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+  </style>
+<link rel="stylesheet" href="/trip.css?v=5" />
+<link rel="stylesheet" href="/motion.css?v=1" />
+<link rel="stylesheet" href="/home-motion.css?v=1" />
+<link rel="stylesheet" href="/conds.css?v=1" />
+<link rel="stylesheet" href="/trip-road.css?v=1" />
+<link rel="stylesheet" href="/book-pop.css?v=1" />
+<link rel="stylesheet" href="/home-more.css?v=1" />
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav class="nav">
+  <div class="nav-left">
+    <picture>
+      <source srcset="/brand_assets/udrive-lockup.png" media="(prefers-color-scheme: dark)" />
+      <img src="/brand_assets/udrive-lockup.png" alt="UDrive Car Rental" class="nav-logo" />
+    </picture>
+    <span class="nav-tagline" data-i18n="navTagline">🇦🇱 No credit card · We wait for you at arrivals</span>
+  </div>
+  <div class="nav-right">
+    <div class="lang-sw">
+      <button class="lang-btn on" data-lang="en" onclick="setLang('en')">ENG</button>
+      <button class="lang-btn" data-lang="sq" onclick="setLang('sq')">SHQ</button>
+      <button class="lang-btn" data-lang="ar" onclick="setLang('ar')">عربي</button>
+    </div>
+    <a href="https://wa.me/355693999646?text=Hello%20UDrive!%20I'd%20like%20to%20inquire%20about%20renting%20a%20car." target="_blank" rel="noopener" class="nav-wa">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      <span class="nav-wa-label" data-i18n="navWa">WhatsApp Us</span>
+    </a>
+  </div>
+</nav>
+
+<!-- ── FLEET ── -->
+<div class="top-clip" aria-hidden="true"></div>
+<section class="fleet-wrap" id="fleet">
+  <div class="sec-head">
+    <p class="phone-tagline" data-i18n="navTagline">🇦🇱 No credit card · We wait for you at arrivals</p>
+    <span class="sec-eye" data-i18n="fleetEye">Tirana Airport (TIA)</span>
+    <h1 class="sec-title" data-i18n="fleetTitle">Car rental at Tirana Airport</h1>
+    <a class="promise" href="#deposit"><span aria-hidden="true">💵</span><span data-i18n="promise">Deposit back in cash when you return the car</span></a>
+  </div>
+  <script>Site.dress();</script>
+
+  <div class="tabs-row">
+    <div class="tabs-scroll">
+      <div class="tabs" id="tabs">
+        <button class="tab on" data-cat="all" data-i18n="tabAll">All Cars</button>
+        <button class="tab" data-cat="economy" data-i18n="tabEco">Economy</button>
+        <button class="tab" data-cat="suv" data-i18n="tabSuv">SUV</button>
+        <button class="tab" data-cat="luxury" data-i18n="tabLux">Luxury</button>
+        <button class="tab" data-cat="van" data-i18n="tabVan">Van &amp; MPV</button>
+      </div>
+    </div>
+    <!-- The visitor's days, in the empty space beside the types (trip-road.js) -->
+    <button type="button" class="trip-pill" id="trip-pill" aria-haspopup="dialog" aria-expanded="false" hidden></button>
+    <div class="view-toggle" id="view-toggle" aria-label="View density">
+      <button class="vt-mobile on" data-view="1" aria-label="One per row">
+        <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1.5" y="2" width="11" height="4" rx="1"/><rect x="1.5" y="8" width="11" height="4" rx="1"/></svg>
+      </button>
+      <button class="vt-mobile" data-view="2" aria-label="Two per row">
+        <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1.5" y="2" width="4.5" height="10" rx="1"/><rect x="8" y="2" width="4.5" height="10" rx="1"/></svg>
+      </button>
+      <button class="vt-desktop on" data-view="3" aria-label="Three per row">
+        <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1" y="2" width="3.3" height="10" rx="0.8"/><rect x="5.35" y="2" width="3.3" height="10" rx="0.8"/><rect x="9.7" y="2" width="3.3" height="10" rx="0.8"/></svg>
+      </button>
+      <button class="vt-desktop" data-view="4" aria-label="Four per row">
+        <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1" y="2" width="2.5" height="10" rx="0.6"/><rect x="4.25" y="2" width="2.5" height="10" rx="0.6"/><rect x="7.5" y="2" width="2.5" height="10" rx="0.6"/><rect x="10.75" y="2" width="2.5" height="10" rx="0.6"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="cars-grid cols-2" id="cars-grid">
+<a class="car-card is-written" href="/car.html?car=vw-jetta"><div class="car-img-wrap"><img class="car-img" src="https://res.cloudinary.com/drykjcnte/image/upload/f_auto,q_auto:best,c_limit,w_1200/v1796895781/ekq6bpsjsaqarswjxdh2.png" alt="VW Jetta" fetchpriority="high" /><div class="car-img-shade"></div><span class="cat-badge cat-economy">Economy</span></div><div class="car-body"><h2 class="car-name">VW Jetta</h2><div class="car-specs"><span class="spec-chip">👤 5 seats</span><span class="spec-chip">⚙️ Automatic</span></div><div class="car-bottom"><div class="car-price-block"><span class="car-price-num">50€</span> <span class="car-price-unit">per day</span></div><span class="book-btn">Reserve</span></div></div></a>
+<a class="car-card is-written" href="/car.html?car=volvo-xc70"><div class="car-img-wrap"><img class="car-img" src="https://res.cloudinary.com/drykjcnte/image/upload/f_auto,q_auto:best,c_limit,w_1200/v1797011150/lnkgfrwlftrzc5ywsl1i.jpg" alt="Volvo XC70" fetchpriority="high" /><div class="car-img-shade"></div><span class="cat-badge cat-suv">SUV</span></div><div class="car-body"><h2 class="car-name">Volvo XC70</h2><div class="car-specs"><span class="spec-chip">👤 5 seats</span><span class="spec-chip">⚙️ Automatic</span></div><div class="car-bottom"><div class="car-price-block"><span class="car-price-num">50€</span> <span class="car-price-unit">per day</span></div><span class="book-btn">Reserve</span></div></div></a>
+<a class="car-card is-written" href="/car.html?car=toyota-rav4-lmmm"><div class="car-img-wrap"><img class="car-img" src="https://res.cloudinary.com/drykjcnte/image/upload/f_auto,q_auto:best,c_limit,w_1200/v1796841391/cumpmuf1iptijzuhjugt.jpg" alt="Toyota RAV4" fetchpriority="high" /><div class="car-img-shade"></div><span class="cat-badge cat-suv">SUV</span></div><div class="car-body"><h2 class="car-name">Toyota RAV4</h2><div class="car-specs"><span class="spec-chip">👤 5 seats</span><span class="spec-chip">⚙️ Automatic</span></div><div class="car-bottom"><div class="car-price-block"><span class="car-price-num">65€</span> <span class="car-price-unit">per day</span></div><span class="book-btn">Reserve</span></div></div></a>
+<a class="car-card is-written" href="/car.html?car=vw-jetta-black"><div class="car-img-wrap"><img class="car-img" src="https://res.cloudinary.com/drykjcnte/image/upload/f_auto,q_auto:best,c_limit,w_1200/v1797881599/b2h9qfzl4qjq44qy1dx9.jpg" alt="VW Jetta" fetchpriority="high" /><div class="car-img-shade"></div><span class="cat-badge cat-economy">Economy</span></div><div class="car-body"><h2 class="car-name">VW Jetta <span class="car-colour">Black</span></h2><div class="car-specs"><span class="spec-chip">👤 5 seats</span><span class="spec-chip">⚙️ Automatic</span></div><div class="car-bottom"><div class="car-price-block"><span class="car-price-num">50€</span> <span class="car-price-unit">per day</span></div><span class="book-btn">Reserve</span></div></div></a>
+<a class="car-card is-written" href="/car.html?car=vw-touran"><div class="car-img-wrap"><img class="car-img" src="https://res.cloudinary.com/drykjcnte/image/upload/f_auto,q_auto:best,c_limit,w_1200/v1797524179/qxkcunmngseqsvllkdhj.jpg" alt="VW Touran" /><div class="car-img-shade"></div><span class="cat-badge cat-van">Van &amp; MPV</span></div><div class="car-body"><h2 class="car-name">VW Touran</h2><div class="car-specs"><span class="spec-chip">👤 7 seats</span><span class="spec-chip">⚙️ Automatic</span></div><div class="car-bottom"><div class="car-price-block"><span class="car-price-num">60€</span> <span class="car-price-unit">per day</span></div><span class="book-btn">Reserve</span></div></div></a>
+<a class="car-card is-written" href="/car.html?car=vw-tiguan-gri"><div class="car-img-wrap"><img class="car-img" src="https://res.cloudinary.com/drykjcnte/image/upload/f_auto,q_auto:best,c_limit,w_1200/v1796897244/ygoqxud2jtqtzulwsuhi.png" alt="VW Tiguan" /><div class="car-img-shade"></div><span class="cat-badge cat-suv">SUV</span></div><div class="car-body"><h2 class="car-name">VW Tiguan</h2><div class="car-specs"><span class="spec-chip">👤 5 seats</span><span class="spec-chip">⚙️ Automatic</span></div><div class="car-bottom"><div class="car-price-block"><span class="car-price-num">60€</span> <span class="car-price-unit">per day</span></div><span class="book-btn">Reserve</span></div></div></a>
+<a class="car-card is-written" href="/car.html?car=opel-insignia"><div class="car-img-wrap"><img class="car-img" data-src="https://res.cloudinary.com/drykjcnte/image/upload/f_auto,q_auto:best,c_limit,w_1200/v1797011152/ch51m27rzohlpazqdec6.jpg" alt="Opel Insignia" /><div class="car-img-shade"></div><span class="cat-badge cat-economy">Economy</span></div><div class="car-body"><h2 class="car-name">Opel Insignia</h2><div class="car-specs"><span class="spec-chip">👤 5 seats</span><span class="spec-chip">⚙️ Automatic</span></div><div class="car-bottom"><div class="car-price-block"><span class="car-price-num">50€</span> <span class="car-price-unit">per day</span></div><span class="book-btn">Reserve</span></div></div></a>
+<a class="car-card is-written" href="/car.html?car=audi-a5-white"><div class="car-img-wrap"><img class="car-img" data-src="https://res.cloudinary.com/drykjcnte/image/upload/f_auto,q_auto:best,c_limit,w_1200/v1797882305/hmhdlsm9y4gxpvki0mqb.jpg" alt="Audi A5" /><div class="car-img-shade"></div><span class="cat-badge cat-luxury">Luxury</span></div><div class="car-body"><h2 class="car-name">Audi A5</h2><div class="car-specs"><span class="spec-chip">👤 5 seats</span><span class="spec-chip">⚙️ Automatic</span></div><div class="car-bottom"><div class="car-price-block"><span class="car-price-num">85€</span> <span class="car-price-unit">per day</span></div><span class="book-btn">Reserve</span></div></div></a>
+<a class="car-card is-written" href="/car.html?car=audi-a3"><div class="car-img-wrap"><img class="car-img" data-src="https://res.cloudinary.com/drykjcnte/image/upload/f_auto,q_auto:best,c_limit,w_1200/v1797882898/mrdtwilaou6mkggjm6cd.jpg" alt="Audi A3" /><div class="car-img-shade"></div><span class="cat-badge cat-economy">Economy</span></div><div class="car-body"><h2 class="car-name">Audi A3</h2><div class="car-specs"><span class="spec-chip">👤 5 seats</span><span class="spec-chip">⚙️ Automatic</span></div><div class="car-bottom"><div class="car-price-block"><span class="car-price-num">40€</span> <span class="car-price-unit">per day</span></div><span class="book-btn">Reserve</span></div></div></a>
+<a class="car-card is-written" href="/car.html?car=audi-a6-grey"><div class="car-img-wrap"><img class="car-img" data-src="https://res.cloudinary.com/drykjcnte/image/upload/f_auto,q_auto:best,c_limit,w_1200/v1797875974/jhp0z2fyl2mih2sljlyy.png" alt="Audi A6" /><div class="car-img-shade"></div><span class="cat-badge cat-luxury">Luxury</span></div><div class="car-body"><h2 class="car-name">Audi A6</h2><div class="car-specs"><span class="spec-chip">👤 5 seats</span><span class="spec-chip">⚙️ Automatic</span></div><div class="car-bottom"><div class="car-price-block"><span class="car-price-num">80€</span> <span class="car-price-unit">per day</span></div><span class="book-btn">Reserve</span></div></div></a>
+<a class="car-card is-written" href="/car.html?car=toyota-rav4-4ptj"><div class="car-img-wrap"><img class="car-img" data-src="https://res.cloudinary.com/drykjcnte/image/upload/f_auto,q_auto:best,c_limit,w_1200/v1797880238/xt3kx85xe0razty6vyfg.jpg" alt="Toyota RAV4" /><div class="car-img-shade"></div><span class="cat-badge cat-suv">SUV</span></div><div class="car-body"><h2 class="car-name">Toyota RAV4</h2><div class="car-specs"><span class="spec-chip">👤 5 seats</span><span class="spec-chip">⚙️ Automatic</span></div><div class="car-bottom"><div class="car-price-block"><span class="car-price-num">70€</span> <span class="car-price-unit">per day</span></div><span class="book-btn">Reserve</span></div></div></a>
+<a class="car-card is-written" href="/car.html?car=hyundai-starex-limousine"><div class="car-img-wrap"><img class="car-img" data-src="https://res.cloudinary.com/drykjcnte/image/upload/f_auto,q_auto:best,c_limit,w_1200/v1797011164/xbwr1bi7uxztezpk5zvn.jpg" alt="Hyundai StareX" /><div class="car-img-shade"></div><span class="cat-badge cat-van">Van &amp; MPV</span></div><div class="car-body"><h2 class="car-name">Hyundai StareX</h2><div class="car-specs"><span class="spec-chip">👤 8 seats</span><span class="spec-chip">⚙️ Automatic</span></div><div class="car-bottom"><div class="car-price-block"><span class="car-price-num">130€</span> <span class="car-price-unit">per day</span></div><span class="book-btn">Reserve</span></div></div></a>
+  </div>
+  <script>Drive.start(document.getElementById('cars-grid'));</script>
+</section>
+
+<!-- ── A CLIENT'S WORDS ── what a client wrote about us in Arabic (sent by the owner, Dec 2026), word for word on the
+     Arabic page; English and Albanian are translations and say so. Never write or polish a review here. -->
+<section class="said"><figure>
+  <span class="said-mark" aria-hidden="true">“</span>
+  <blockquote data-i18n="saidText">Their service comes from Albanians themselves, people you can trust who take care of you. You pay in cash. The cars have no problems, they deal with you professionally and they help you in Arabic. Just having someone from the country you can trust at your side is something special.</blockquote>
+  <figcaption data-i18n="saidBy">A client who rented with us. Translated from Arabic.</figcaption>
+</figure></section>
+
+<!-- ── HOW IT WORKS: the road (home-motion.js draws it and drives the car) ── -->
+<section class="road" aria-labelledby="road-title">
+  <h2 class="sec-title" id="road-title" data-i18n="roadTitle">How it works</h2>
+  <div class="road-map">
+    <div class="r-stop is-left" style="--y:160" data-y="154">
+      <svg viewBox="0 0 62 62" aria-hidden="true"><g class="r-plane" fill="none" stroke="#eeeef5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M8 34L22 30L12 14L18 12L34 26L48 21C53 19.5 57 21 57 23.5C57 26 54 28 50 29.5L20 40C15 42 11 40 8 34Z"/></g><path d="M8 54H54" fill="none" stroke="#ea5a1e" stroke-width="3" stroke-linecap="round"/></svg>
+      <h3 data-i18n="road1h">You land</h3><p data-i18n="road1s">Any time, day or night.</p>
+    </div>
+    <div class="r-stop is-right" style="--y:416" data-y="410">
+      <svg viewBox="0 0 62 62" aria-hidden="true"><g class="r-sign"><rect x="8" y="8" width="46" height="28" rx="4" fill="#ea5a1e"/><path d="M16 18H46M16 26H36" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M31 36V56" fill="none" stroke="#eeeef5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g></svg>
+      <h3 data-i18n="road2h">We wait at arrivals</h3><p data-i18n="road2s">Your car is there when you come out.</p>
+    </div>
+    <div class="r-stop is-left" style="--y:732" data-y="726">
+      <svg viewBox="0 0 62 62" aria-hidden="true"><g class="r-hill" fill="none" stroke="#eeeef5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 50L22 20L32 36L40 25L57 50Z"/><path d="M17 29L22 33L26 28"/></g><circle cx="47" cy="13" r="5" fill="#f0c96a"/></svg>
+      <h3 data-i18n="road3h">You drive</h3><p data-i18n="road3s">No credit card and no hidden fees. We are on WhatsApp 24/7.</p>
+    </div>
+    <div class="r-stop is-right" id="deposit" style="--y:1000" data-y="994">
+      <svg viewBox="0 0 62 62" aria-hidden="true"><g class="r-cash"><rect x="5" y="17" width="52" height="29" rx="4" fill="#1f8a4c"/><circle cx="31" cy="31.5" r="7.5" fill="none" stroke="#d6f5e3" stroke-width="2.5"/><path d="M12 24H15M47 39H50" stroke="#d6f5e3" stroke-width="2.5" stroke-linecap="round"/></g></svg>
+      <h3 data-i18n="road4h">Your deposit comes back</h3><p data-i18n="road4s">In cash when you return the car, right there at the airport. You don't wait weeks for a bank to release it.</p>
+    </div>
+  </div>
+  <div class="road-end"><button type="button" class="book-btn" data-i18n="roadBtn" onclick="scrollToFleet()">Choose your car</button></div>
+</section>
+
+<!-- ── ABOUT THE AIRPORT: only on the airport pages (build-airport-pages.mjs fills it) ── -->
+<section class="place-qa"><h2>Renting a car at Tirana Airport</h2><h3>Where do I get the car?</h3><p>At arrivals, any time of the day or night. Your car is there when you come out.</p><h3>Do I need a credit card?</h3><p>No. You pay in cash, and the deposit is in cash too (300€). You get it back when you return the car at the airport.</p><h3>How do I book?</h3><p>Choose your days and a car, and send it to us on WhatsApp. We answer you there and confirm the car.</p></section>
+
+<!-- ── GOOD TO KNOW: what the owner wrote about deposit, age, payment… (nothing written, nothing here) ── -->
+<div class="conds-home" id="conds"></div>
+
+<!-- ── FOOTER ── -->
+<footer class="footer">
+  <picture>
+    <source srcset="/brand_assets/udrive-lockup.png" media="(prefers-color-scheme: dark)" />
+    <img src="/brand_assets/udrive-lockup.png" alt="UDrive" class="footer-logo" />
+  </picture>
+  <p class="footer-txt">
+    UDrive Car Rental · Albania &amp; Kosovo<br/>
+    <a class="footer-place" data-airport="tia" href="/tirana-airport/">Tirana International Airport (TIA)</a> &amp; <a class="footer-place" data-airport="prn" href="/pristina-airport/">Pristina Airport (PRN)</a>
+  </p>
+  <div class="footer-langs">
+    <button type="button" class="footer-lang" data-lang="en" onclick="setLang('en')">🇬🇧 English</button><span>·</span>
+    <button type="button" class="footer-lang" data-lang="sq" onclick="setLang('sq')">🇦🇱 Shqip</button><span>·</span>
+    <button type="button" class="footer-lang" data-lang="ar" onclick="setLang('ar')">🇸🇦 العربية</button>
+  </div>
+  <p class="footer-copy" dir="ltr">© <span id="yr">2026</span> UDrive Car Rental. All rights reserved.</p>
+  <script>document.getElementById('yr').textContent = new Date().getFullYear();</script>
+</footer>
+
+<!-- ── WA FAB ── -->
+<a class="wa-fab" href="https://wa.me/355693999646?text=Hello%20UDrive!%20I'd%20like%20to%20inquire%20about%20renting%20a%20car." target="_blank" rel="noopener" title="Chat on WhatsApp">
+  <svg width="27" height="27" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<script src="/home-motion.js?v=2"></script>
+<script src="/trip.js?v=8"></script>
+<script src="/trip-road.js?v=1"></script>
+<script>
+// ═══════════════════════════════════
+// CAR DATA
+// ═══════════════════════════════════
+let CARS = (window.CARS || []).slice();
+
+const CAT_LABEL = { economy:'Economy', suv:'SUV', luxury:'Luxury', van:'Van & MPV' };
+const FUEL_ICON  = { Petrol:'⛽', Diesel:'🛢', Hybrid:'🌿', 'Petrol+LPG':'⛽', 'Petrol/LPG':'⛽' };
+
+let activeCat = 'all';
+/* A car's name as shown, and with its colour when two share it (car-names.js). */
+const nameOf = c => (window.CarNames ? CarNames.name(c) : c.name);
+const sayCar = c => (window.CarNames ? CarNames.text(c, window.CARS, lang) : c.name);
+/* Where the car list is: 'loading', 'here', or 'failed' (watchAppCars). The
+   error shows only after a real failure, never while the cars are on their way. */
+let listState = 'loading';
+
+// ─── RENDER ───
+/* `calm`: the cars came with the visitor from the page before, so they are
+   simply there and don't rise into place. */
+function renderCars(cat, calm) {
+  activeCat = cat || 'all';
+  const grid = document.getElementById('cars-grid');
+  // Link-only cars (set in the fleet app) stay off the list; their own link still opens them.
+  const listed = CARS.filter(c => !c.linkOnly);
+
+  /* An airport's page is written with its cars already in it: they stay until the list is here. */
+  const written = grid.querySelector('.is-written');
+  if (written && !listed.length && listState === 'loading') return;
+  if (written && listed.length) calm = true;
+
+  if (!listed.length) {
+    const t = T[lang] || T.en;
+    grid.innerHTML = listState === 'loading' ? Drive.html(t.loading)
+      : `<div class="empty-state" role="alert">${t.loadFail}<div class="load-btns"><button type="button" class="book-btn" onclick="retryCars()">${t.tryAgain}</button><a class="book-btn to-wa" href="${Site.wa()}" target="_blank" rel="noopener">WhatsApp</a></div></div>`;
+    Drive.start(grid);
+    return;
+  }
+
+  Drive.leave(grid);
+  /* Every car is on the page; the ones of another type wait hidden, so picking a
+     type only moves them (showCat). */
+  let shown = 0;
+  const first = window.innerWidth >= 960 ? 6 : 4;   // the cars on the first screen: their photos come before anything else (firstPhotos)
+  grid.innerHTML = listed.map(c => {
+    const slug = (window.carSlug ? window.carSlug(c) : c.id);
+    const href = `/car.html?car=${slug}`;
+    /* For the trip they chose, else for one day. The cars never wait for the calendar's script. */
+    const price = window.TripPrice ? TripPrice.of(c.ppd) : { num: c.ppd, unit: (T[lang]||T.en).perDay };
+    const away = !inCat(c), i = away ? 0 : shown++;
+    return `
+    <a class="car-card fade-up${calm ? ' vis' : ''}" href="${href}"${away ? ' hidden' : ''} style="transition-delay:${(i % 6) * 0.055}s" data-carid="${c.id}">
+      <div class="car-img-wrap" data-carid="${c.id}" data-asked="${c.id}">
+        <div class="ph-row" data-carid="${c.id}" tabindex="-1">${c.imgs.map((src, n) => n
+          ? `<div class="ph" data-small="${window.imgSize(src, 320)}"><img class="car-img" data-src="${src}" alt="" draggable="false" /></div>`
+          : `<div class="ph"><img class="car-img" ${!away && i < first ? `src="${src}" fetchpriority="high"` : `data-src="${src}"`} alt="${nameOf(c)}" draggable="false"
+          onerror="noPhoto(this)" /></div>`).join('')}</div>
+        <div class="car-img-shade"></div>
+        ${window.makeBadge ? window.makeBadge(c.name) : ''}
+        <span class="cat-badge cat-${c.cat}">${(T[lang]||T.en).cat[c.cat] || CAT_LABEL[c.cat] || ''}</span>
+        ${c.imgs.length > 1 ? `
+          <button class="slide-btn slide-prev" onclick="event.preventDefault(); event.stopPropagation(); manualSlide('${c.id}',-1)">&#8249;</button>
+          <button class="slide-btn slide-next" onclick="event.preventDefault(); event.stopPropagation(); manualSlide('${c.id}',1)">&#8250;</button>
+          <div class="slide-dots">${c.imgs.map((_,idx)=>`<span class="sdot${idx===0?' on':''}"></span>`).join('')}</div>
+        ` : ''}
+      </div>
+      <div class="car-body">
+        <div class="car-name">${window.CarNames ? CarNames.html(c, listed, lang) : c.name}</div>
+        <div class="car-specs">
+          <span class="spec-chip">👤 ${(T[lang]||T.en).seats(c.seats)}</span>
+          <span class="spec-chip">⚙️ ${(T[lang]||T.en).tx[c.tx] || c.tx}</span>
+        </div>
+        <div class="car-bottom">
+          <div class="car-price-block"${c.ppd > 0 ? ` data-ppd="${c.ppd}"` : ''}>
+            ${c.ppd > 0
+              ? `<span class="car-price-num">${price.num}€</span>
+            <span class="car-price-unit">${price.unit}</span>`
+              : `<span class="car-price-ask">${NO_PRICE[lang]||NO_PRICE.en}</span>`}
+          </div>
+          <button class="book-btn" type="button"
+            onclick="event.preventDefault(); event.stopPropagation(); openModal('${c.id}')">${(T[lang]||T.en).bookNow}</button>
+        </div>
+      </div>
+    </a>
+  `;
+  }).join('') + `<div class="empty-state" id="empty-cat"${shown ? ' hidden' : ''}>${(T[lang]||T.en).emptyCat}</div>`;
+
+  if (window.TripPrice) { Asked.draw(); TripPrice.fit(); }
+  const late = lateCovers(grid);
+  setTimeout(() => {
+    grid.querySelectorAll('.fade-up').forEach(el => el.classList.add('vis'));
+    /* Once a card is in, its entrance lets go of it: the rules above held it down, so under a mouse it never lifted. */
+    const came = [...grid.querySelectorAll('.car-card.fade-up')];   // these, not the ones a new drawing puts there
+    setTimeout(() => came.forEach(el => { el.classList.remove('fade-up', 'vis'); el.style.transitionDelay = ''; }), 950);
+    firstPhotos(grid).then(() => {
+      if (!grid.isConnected || grid.lateCovers !== late) return;   // drawn again meanwhile
+      late.ahead();
+      initAutoCycle();
+      // Fetch a card's second photo only as the card nears the screen, instead
+      // of pulling the second photo of every car in the fleet up front.
+      const warm = el => { const row = el.querySelector('.ph-row'); if (row && row.children.length > 1) Photos.load(row, 1); };
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver((entries, obs) => {
+          entries.forEach(e => { if (e.isIntersecting) { warm(e.target); obs.unobserve(e.target); } });
+        }, { rootMargin: '300px 0px' });
+        grid.querySelectorAll('.car-card[data-carid]').forEach(el => io.observe(el));
+      } else {
+        [...grid.querySelectorAll('.car-card')].slice(0, 6).forEach(warm);
+      }
+      startClip();
+    });
+  }, calm ? 0 : 40);
+}
+const inCat = c => activeCat === 'all' || c.cat === activeCat;
+
+/* ── The photos in the order they are seen ──
+   The cars on the first screen first. All together, every car's photo and the
+   clip shared the line, and the top ones came last. The others wait in data-src:
+   one that comes on screen is fetched at once, and when the first ones are in,
+   also those a screen further down. */
+function firstPhotos(grid) {
+  const waiting = [...grid.querySelectorAll('.car-card:not([hidden]) .car-img[fetchpriority]')].filter(img => !img.complete);
+  return Promise.race([
+    Promise.all(waiting.map(img => new Promise(done => { img.addEventListener('load', done, { once: true }); img.addEventListener('error', done, { once: true }); }))),
+    new Promise(done => setTimeout(done, 9000)),     // a photo that hangs holds nothing else up
+  ]);
+}
+function lateCovers(grid) {
+  if (grid.lateCovers) grid.lateCovers.stop();
+  const rows = [...grid.querySelectorAll('.ph-row')].filter(r => Photos.img(r, 0) && Photos.img(r, 0).dataset.src);
+  if (!('IntersectionObserver' in window)) { rows.forEach(r => Photos.load(r, 0)); return grid.lateCovers = { ahead() {}, stop() {} }; }
+  let io = null;
+  const watch = rootMargin => {
+    if (io) io.disconnect();
+    io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { Photos.load(e.target, 0); io.unobserve(e.target); } }), { rootMargin });
+    rows.filter(r => Photos.img(r, 0).dataset.src).forEach(r => io.observe(r));
+  };
+  watch('0px');
+  return grid.lateCovers = { ahead: () => watch('900px 0px'), stop: () => io.disconnect() };
+}
+
+/* Another type: the cars that fit slide together, the others fade out. */
+function showCat(cat) {
+  const grid = document.getElementById('cars-grid'), cards = [...grid.querySelectorAll('.car-card')];
+  activeCat = cat || 'all';
+  if (!cards.length) return;
+  const byId = new Map(CARS.map(c => [String(c.id), c]));
+  Glide(grid, () => {
+    let shown = 0;
+    cards.forEach(el => { el.hidden = !inCat(byId.get(el.dataset.carid)); if (!el.hidden) shown++; });
+    document.getElementById('empty-cat').hidden = shown > 0;
+  });
+  /* A card that was hidden comes back on the photo its dots say. */
+  cards.forEach(el => { const row = !el.hidden && el.querySelector('.ph-row'); if (row && Photos.at(row)) Photos.go(row, Photos.at(row), false); });
+  initAutoCycle();
+}
+
+// ─── PHOTOS ─── (the rows that follow the finger are in motion.js)
+const rowOf = id => document.querySelector(`.ph-row[data-carid="${CSS.escape(String(id))}"]`);
+function manualSlide(carId, dir) {
+  manuallySwiped.add(String(carId));
+  const row = rowOf(carId);
+  if (row) Photos.step(row, dir);
+}
+let fingerDown = false;
+['touchstart', 'touchend', 'touchcancel'].forEach(k => window.addEventListener(k, e => { fingerDown = e.touches.length > 0; }, { passive: true }));
+document.getElementById('cars-grid').addEventListener('ph:turn', e => {
+  const row = e.target;
+  row.parentElement.querySelectorAll('.sdot').forEach((d, i) => d.classList.toggle('on', i === e.detail));
+  if (row.turnsItself) row.turnsItself = false;
+  else manuallySwiped.add(row.dataset.carid);   // someone is looking through this car's photos: they stop turning by themselves
+});
+
+// ─── AUTO-CYCLE (mobile only): the card nearest viewport center advances photos every 2.5s ───
+const AUTO_CYCLE_MS = 2500;
+const isMobile = () => window.matchMedia('(max-width: 768px)').matches;
+const manuallySwiped = new Set();
+let centeredCarId = null;
+let cycleTimerId = null;
+let cardObserver = null;
+const visibleCards = new Map(); // carId -> .car-img-wrap element
+
+function pickCentered() {
+  if (!visibleCards.size) { centeredCarId = null; return; }
+  const mid = window.innerHeight / 2;
+  let bestId = null, bestDist = Infinity;
+  visibleCards.forEach((el, id) => {
+    const r = el.getBoundingClientRect();
+    const dist = Math.abs((r.top + r.bottom) / 2 - mid);
+    if (dist < bestDist) { bestDist = dist; bestId = id; }
+  });
+  centeredCarId = bestId;
+}
+
+function tickCycle() {
+  if (!isMobile() || stillPage() || fingerDown || document.hidden) return;
+  if (!centeredCarId || manuallySwiped.has(String(centeredCarId))) return;
+  const row = rowOf(centeredCarId);
+  if (!row || row.children.length <= 1) return;
+  /* Never on to an empty frame: the next photo is fetched first, and shown a turn later. */
+  const here = Photos.at(row), next = (here + 1) % row.children.length, there = i => { const p = Photos.img(row, i); return p.complete && p.naturalWidth; };
+  if (!there(here)) return;
+  if (!there(next)) { Photos.load(row, next); return; }
+  row.turnsItself = true;
+  Photos.step(row, 1);
+}
+
+function teardownAutoCycle() {
+  if (cardObserver) { cardObserver.disconnect(); cardObserver = null; }
+  if (cycleTimerId) { clearInterval(cycleTimerId); cycleTimerId = null; }
+  visibleCards.clear();
+  centeredCarId = null;
+}
+
+function initAutoCycle() {
+  teardownAutoCycle();
+  if (!isMobile()) return;
+  cardObserver = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      const id = e.target.dataset.carid;
+      if (!id) return;
+      if (e.isIntersecting) visibleCards.set(id, e.target);
+      else visibleCards.delete(id);
+    });
+    pickCentered();
+  }, { rootMargin: '-40% 0px -40% 0px', threshold: 0 });
+  document.querySelectorAll('.car-img-wrap[data-carid]').forEach(el => cardObserver.observe(el));
+  cycleTimerId = setInterval(tickCycle, AUTO_CYCLE_MS);
+}
+
+window.addEventListener('resize', () => initAutoCycle());
+
+// ─── TABS ───
+document.getElementById('tabs').addEventListener('click', e => {
+  const btn = e.target.closest('.tab');
+  if (!btn) return;
+  const was = document.querySelector('.tab.on');
+  if (was === btn) return;
+  was.classList.remove('on');
+  btn.classList.add('on');
+  slideTab(was, btn);
+  showCat(btn.dataset.cat);
+});
+
+// ─── VIEW TOGGLE (mobile 1/2 + desktop 3/4) ───
+(function initViewToggle(){
+  const grid = document.getElementById('cars-grid');
+  const toggle = document.getElementById('view-toggle');
+  if (!grid || !toggle) return;
+  /* With cookies blocked, and in some apps' own browsers, just asking what was
+     kept is an error, and an error here stops the page before the cars come. */
+  const kept = k => { try { return localStorage.getItem(k); } catch { return null; } };
+  const keep = (k, v) => { try { localStorage.setItem(k, v); } catch { /* it counts for this page only */ } };
+  const mobileSaved = kept('fleetView') === '1' ? '1' : '2';
+  const desktopSaved = kept('fleetViewDesktop') === '4' ? '4' : '3';
+  const apply = (v) => {
+    if (v === '1' || v === '2') {
+      grid.classList.toggle('cols-2', v === '2');
+      keep('fleetView', v);
+      toggle.querySelectorAll('.vt-mobile').forEach(b => b.classList.toggle('on', b.dataset.view === v));
+    } else {
+      grid.classList.toggle('cols-4', v === '4');
+      keep('fleetViewDesktop', v);
+      toggle.querySelectorAll('.vt-desktop').forEach(b => b.classList.toggle('on', b.dataset.view === v));
+    }
+  };
+  apply(mobileSaved);
+  apply(desktopSaved);
+  toggle.addEventListener('click', e => {
+    const btn = e.target.closest('button[data-view]');
+    if (!btn) return;
+    Glide(grid, () => apply(btn.dataset.view));
+    /* The rows are another width now: back to the photo that was in front. */
+    grid.querySelectorAll('.ph-row').forEach(row => { if (Photos.at(row)) Photos.go(row, Photos.at(row), false); });
+    if (window.TripPrice) TripPrice.fit();
+  });
+})();
+
+// ─── SCROLL TO FLEET ───
+function scrollToFleet() {
+  document.getElementById('fleet').scrollIntoView({ behavior:'smooth', block:'start' });
+}
+
+// ─── TRANSLATIONS ───
+let lang = 'en';
+/* A car with no price set says "ask for the price", never 0€. */
+const NO_PRICE = { en:'Ask for the price', sq:'Pyet për çmimin', ar:'اسأل عن السعر' };
+const WA_NO_PRICE = { en:'💰 Price: please send me the price', sq:'💰 Ju lutem më dërgoni çmimin', ar:'💰 السعر: ممكن ترسلون لي السعر؟' };
+const T = {
+  en: {
+    navWa:'WhatsApp Us', navTagline:'🇦🇱 Albania &amp; Kosovo · Airport pickup · No credit card 🇽🇰', heroPill:'<span>🇦🇱</span> Albania &amp; Kosovo Car Rental <span>🇽🇰</span>',
+    heroTitle:'',
+    heroSub:'Premium car rental from <strong>Tirana Airport (TIA)</strong> and <strong>Pristina Airport (PRN)</strong>. No hidden fees, no credit card, <strong>deposit returned in cash the moment you hand back the keys.</strong>',
+    promise:'Deposit back in cash when you return the car',
+    roadTitle:'How it works', roadBtn:'Choose your car',
+    road1h:'You land', road1s:'Any time, day or night.',
+    road2h:'We wait at arrivals', road2s:'Your car is there when you come out.',
+    road3h:'You drive', road3s:'No credit card and no hidden fees. We are on WhatsApp 24/7.',
+    road4h:'Your deposit comes back', road4s:"In cash when you return the car, right there at the airport. You don't wait weeks for a bank to release it.",
+    saidText:'Their service comes from Albanians themselves, people you can trust who take care of you. You pay in cash. The cars have no problems, they deal with you professionally and they help you in Arabic. Just having someone from the country you can trust at your side is something special.', saidBy:'A client who rented with us. Translated from Arabic.',
+    fleetEye:'Our Fleet', fleetTitle:'<span>Choose</span> <span>Your</span> <span>Perfect</span> <span>Ride</span>',
+    tabAll:'All Cars', tabEco:'Economy', tabSuv:'SUV', tabLux:'Luxury', tabVan:'Van &amp; MPV',
+    loadFail:"We couldn't load the cars just now. Message us on WhatsApp and we'll send you what's free.",
+    loading:'Loading cars…', tryAgain:'Try again', emptyCat:'No cars in this category right now.',
+    seats:(n)=>`${n} seats`, tx:{ Automatic:'Automatic', Manual:'Manual' },
+    cat:{ economy:'Economy', suv:'SUV', luxury:'Luxury', van:'Van &amp; MPV' },
+    perDay:'per day', depositLabel:'Deposit', bookNow:'Reserve', waSend:'Send Request on WhatsApp', noCard:'✓ No credit card · Cash deposit only',
+    locEye:'Pickup Points', locTitle:'Two Countries, One Service',
+    tiaName:'Tirana International Airport', tiaIata:'TIA · Nënë Tereza',
+    tiaDesc:"Serving all arrivals at Albania's main international gateway. Meet &amp; greet at arrivals terminal, we'll be there whenever your flight lands.",
+    prnName:'Pristina International Airport', prnIata:'PRN · Adem Jashari',
+    prnDesc:"Serving Kosovo's capital and the wider region. Full fleet available at Pristina Airport, Gulf, Albanian, and international guests welcome.",
+    locOpen:'🕐 Open 24 / 7, Always Available',
+    mTitle:'Book Your Car', labelLoc:'📍 Airport', airportTia:'🇦🇱 Tirana Airport', airportPrn:'🇽🇰 Pristina Airport', alertLoc:'Choose your pickup airport',
+    sumDur:'Duration', sumRate:'Rate', sumTotal:'Total', mNote:'💳 No credit card · Cash deposit · Returned instantly on key handover',
+    alertDates:'Return date must be after pickup date.',
+    sumDays:(d)=>`${d} day${d!==1?'s':''}`, sumRateVal:(p)=>`${p}€/day`,
+    sumDepLine:(dep)=>`💵 Security deposit: <b>${dep}€</b>, returned in cash when you hand back the keys.`,
+    waHello:'Hello UDrive! 🚗', waHeader:'*Booking Request*',
+    waCar:(n)=>`🚙 Car: *${n}*`, waPickup:(loc)=>`📍 Pickup: *${loc}*`,
+    waFrom:(d,t)=>`📅 From: *${d} at ${t}*`, waTo:(d,t)=>`📅 To:   *${d} at ${t}*`,
+    waDur:(d)=>`⏱️ Duration: *${d} day${d!==1?'s':''}*`, waRate:(p)=>`💰 Rate: ${p}€/day`,
+    waTotal:(t)=>`💳 Total Rental: *${t}€*`, waDep:(dep)=>`🏦 Deposit: *${dep}€* _(returned in cash on key handover)_`,
+    waPlease:'Please confirm availability. Thank you!',
+  },
+  sq: {
+    navWa:'Na Kontaktoni', navTagline:'🇦🇱 Shqipëri &amp; Kosovë · Marrje në aeroport · Pa kartë 🇽🇰', heroPill:'<span>🇦🇱</span> Shqipëri &amp; Kosovë - Marrje me Qira <span>🇽🇰</span>',
+    heroTitle:'',
+    heroSub:'Marrje me qira makinash nga <strong>Aeroporti i Tiranës (TIA)</strong> dhe <strong>Aeroporti i Prishtinës (PRN)</strong>. Pa tarifa të fshehura, pa kartë krediti, <strong>depozita kthehet në cash sapo dorëzoni çelësat.</strong>',
+    promise:'Depozita kthehet cash sapo ktheni makinën',
+    roadTitle:'Si funksionon', roadBtn:'Zgjidhni makinën',
+    road1h:'Ju zbarkoni', road1s:'Në çdo orë, ditën apo natën.',
+    road2h:'Ju presim te mbërritjet', road2s:'Makina është aty kur të dilni.',
+    road3h:'Ju udhëtoni', road3s:'Pa kartë krediti dhe pa tarifa të fshehura. Jemi në WhatsApp 24/7.',
+    road4h:'Depozita ju kthehet', road4s:'Në cash kur ktheni makinën, aty në aeroport. Nuk prisni javë të tëra që ta lirojë banka.',
+    saidText:'Shërbimin e bëjnë vetë shqiptarët, njerëz të besuar që kujdesen për ju. Pagesa bëhet cash. Makinat janë pa probleme, sjellja është profesionale dhe ju ndihmojnë në arabisht. Vetëm fakti që keni pranë një njeri të besuar nga vendi është diçka e veçantë.', saidBy:'Një klient që mori makinë te ne. Përkthyer nga arabishtja.',
+    fleetEye:'Flotëza Jonë', fleetTitle:'<span>Zgjidhni</span> <span>Makinën</span> <span>e Duhur</span>',
+    tabAll:'Të Gjitha', tabEco:'Ekonomike', tabSuv:'SUV', tabLux:'Luksoze', tabVan:'Van &amp; MPV',
+    loadFail:'Makinat nuk u ngarkuan tani. Na shkruani në WhatsApp dhe ju dërgojmë çfarë kemi të lirë.',
+    loading:'Po ngarkohen makinat…', tryAgain:'Provo përsëri', emptyCat:'Nuk ka makina në këtë kategori tani.',
+    seats:(n)=>`${n} vende`, tx:{ Automatic:'Automatik', Manual:'Manual' },
+    cat:{ economy:'Ekonomike', suv:'SUV', luxury:'Luksoze', van:'Van &amp; MPV' },
+    perDay:'në ditë', depositLabel:'Depozitë', bookNow:'Rezervo', waSend:'Dërgo Kërkesën në WhatsApp', noCard:'✓ Pa kartë · Vetëm cash',
+    locEye:'Pikat e Marrjes', locTitle:'Dy Vende, Një Shërbim',
+    tiaName:'Aeroporti Ndërkombëtar i Tiranës', tiaIata:'TIA · Nënë Tereza',
+    tiaDesc:'Duke shërbyer të gjithë pasagjerët në portën kryesore ndërkombëtare të Shqipërisë. Takim dhe përshëndetje në terminalin e mbërritjeve, jemi aty kur zbret fluturimi juaj.',
+    prnName:'Aeroporti Ndërkombëtar i Prishtinës', prnIata:'PRN · Adem Jashari',
+    prnDesc:'Duke shërbyer kryeqytetin e Kosovës dhe rajonin e gjerë. Flotëza e plotë disponueshme në Aeroportin e Prishtinës, mysafirë nga Gjiri, shqiptarë dhe ndërkombëtarë të mirëpritur.',
+    locOpen:'🕐 Hapur 24/7, Gjithmonë i Disponueshëm',
+    mTitle:'Rezervoni Makinën', labelLoc:'📍 Aeroporti', airportTia:'🇦🇱 Aeroporti i Tiranës', airportPrn:'🇽🇰 Aeroporti i Prishtinës', alertLoc:'Zgjidhni aeroportin e marrjes',
+    sumDur:'Kohëzgjatja', sumRate:'Tarifa', sumTotal:'Totali', mNote:'💳 Pa kartë krediti · Depozitë cash · Kthim i menjëhershëm',
+    alertDates:'Data e kthimit duhet të jetë pas datës së marrjes.',
+    sumDays:(d)=>`${d} ditë`, sumRateVal:(p)=>`${p}€/ditë`,
+    sumDepLine:(dep)=>`💵 Depozita e sigurisë: <b>${dep}€</b>, kthehet në cash menjëherë sapo dorëzoni çelësat. Pa vonesa.`,
+    waHello:'Përshëndetje UDrive! 🚗', waHeader:'*Kërkesë Rezervimi*',
+    waCar:(n)=>`🚙 Makina: *${n}*`, waPickup:(loc)=>`📍 Marrja: *${loc}*`,
+    waFrom:(d,t)=>`📅 Nga: *${d} në ${t}*`, waTo:(d,t)=>`📅 Deri: *${d} në ${t}*`,
+    waDur:(d)=>`⏱️ Kohëzgjatja: *${d} ditë*`, waRate:(p)=>`💰 Tarifa: ${p}€/ditë`,
+    waTotal:(t)=>`💳 Totali: *${t}€*`, waDep:(dep)=>`🏦 Depozita: *${dep}€* _(kthim në cash sapo dorëzoni çelësat)_`,
+    waPlease:'Ju lutem konfirmoni disponueshmërinë. Faleminderit!',
+  },
+  ar: {
+    navWa:'واتساب', navTagline:'🇦🇱 ألبانيا وكوسوفو · استلام من المطار · بدون بطاقة 🇽🇰', heroPill:'<span>🇦🇱</span> تأجير سيارات، ألبانيا وكوسوفو <span>🇽🇰</span>',
+    heroTitle:'',
+    heroSub:'تأجير سيارات فاخر من <strong>مطار تيرانا (TIA)</strong> و<strong>مطار بريشتينا (PRN)</strong>. لا رسوم خفية، لا بطاقة ائتمان، <strong>الوديعة ترجع نقدا فور تسليم المفاتيح.</strong>',
+    promise:'الوديعة ترجع لك نقدا فور تسليم السيارة',
+    roadTitle:'كيف تستأجر معنا', roadBtn:'اختر سيارتك',
+    road1h:'توصل المطار', road1s:'اي وقت، بالليل او بالنهار.',
+    road2h:'نستقبلك في صالة الوصول', road2s:'تطلع وتلقى سيارتك جاهزة.',
+    road3h:'تسوق وانت مرتاح', road3s:'بدون بطاقة ائتمان وبدون رسوم خفية. موجودين على واتساب 24 ساعة.',
+    road4h:'وديعتك ترجع لك', road4s:'نقدا وقت ما ترجع السيارة، وانت بالمطار. ما تنتظر اسابيع لين البنك يرجعها.',
+    saidText:'وخدماتهم من البانيين نفسهم وناس ثقة يهتمون فيكم<br>المبلغ يدفع كاش<br>السيارات بدون مشاكل وتعامل احترافي مع دعم باللغة العربية<br>وبس وجود شخص ثقة في جنبك من اهل البلد هذه ميزة خاصة', saidBy:'عميل استأجر من عندنا',
+    fleetEye:'سياراتنا', fleetTitle:'<span>اختر</span> <span>سيارتك</span>',
+    tabAll:'الكل', tabEco:'اقتصادية', tabSuv:'SUV', tabLux:'فاخرة', tabVan:'فان',
+    loadFail:'ما قدرنا نحمل السيارات الحين. راسلنا على واتساب ونرسل لك المتوفر.',
+    loading:'لحظة، جاري تحميل السيارات', tryAgain:'جرب مرة ثانية', emptyCat:'ما في سيارات بهذي الفئة حاليا.',
+    seats:(n)=>`${n} مقاعد`, tx:{ Automatic:'اوتوماتيك', Manual:'عادي' },
+    cat:{ economy:'اقتصادية', suv:'SUV', luxury:'فاخرة', van:'فان' },
+    perDay:'في اليوم', depositLabel:'الوديعة', bookNow:'احجز', waSend:'أرسل الطلب على واتساب', noCard:'✓ بدون بطاقة · وديعة نقدية',
+    locEye:'نقاط الاستلام', locTitle:'نستقبلك في ألبانيا وكوسوفو',
+    tiaName:'مطار تيرانا الدولي', tiaIata:'TIA · نينا تيريزا',
+    tiaDesc:'نستقبلك في صالة الوصول بمطار تيرانا، أي وقت توصل طيارتك.',
+    prnName:'مطار بريشتينا الدولي', prnIata:'PRN · آدم ياشاري',
+    prnDesc:'نسلمك السيارة في مطار بريشتينا، وكل سياراتنا متوفرة هناك.',
+    locOpen:'🕐 مفتوح 24/7، متاح دائما',
+    mTitle:'احجز سيارتك', labelLoc:'📍 المطار', airportTia:'🇦🇱 مطار تيرانا', airportPrn:'🇽🇰 مطار بريشتينا', alertLoc:'اختر مطار الاستلام',
+    sumDur:'المدة', sumRate:'السعر', sumTotal:'الاجمالي', mNote:'💳 بدون بطاقة ائتمان · وديعة نقدية · ترجع فورا عند تسليم المفاتيح',
+    alertDates:'تاريخ الارجاع لازم يكون بعد تاريخ الاستلام.',
+    sumDays:(d)=>d===1?'يوم واحد':d===2?'يومين':d<=10?`${d} ايام`:`${d} يوم`, sumRateVal:(p)=>`\u200E${p}€ في اليوم`,
+    sumDepLine:(dep)=>`💵 الوديعة: <b>\u200E${dep}€</b>، ترجع لك كاش أول ما تسلم المفاتيح.`,
+    waHello:'مرحبا UDrive! 🚗', waHeader:'*طلب حجز*',
+    waCar:(n)=>`🚙 السيارة: *${n}*`, waPickup:(loc)=>`📍 الاستلام: *${loc}*`,
+    waFrom:(d,t)=>`📅 من: *${d} الساعة ${t}*`, waTo:(d,t)=>`📅 الى: *${d} الساعة ${t}*`,
+    waDur:(d)=>`⏱️ المدة: *${d===1?'يوم واحد':d===2?'يومين':d<=10?d+' ايام':d+' يوم'}*`, waRate:(p)=>`💰 السعر: \u200E${p}€ في اليوم`,
+    waTotal:(t)=>`💳 الاجمالي: *\u200E${t}€*`, waDep:(dep)=>`🏦 الوديعة: *\u200E${dep}€* _(ترجع نقدا عند تسليم المفاتيح)_`,
+    waPlease:'ممكن تأكدون لي التوفر؟ شكرا!',
+  },
+};
+
+/* An airport's page says some things its own way (build-airport-pages.mjs). */
+if (window.PAGE) Object.assign(T[PAGE.lang], PAGE.words);
+
+// ─── INIT ───
+// The list came: the one kept from the page before (savedAppCars), then the fresh one.
+let listSeen = '';
+window.__udriveApplyCars = function(arr, calm) {
+  const now = JSON.stringify(arr);
+  listState = 'here';
+  if (now === listSeen) return;   // the fresh list says what is already on screen: nothing to redraw
+  listSeen = now;
+  CARS = arr;
+  window.CARS = arr; // keep window.CARS in sync so openModal lookups find the live ids
+  renderCars(activeCat, calm === true);
+};
+window.__udriveCarsFailed = function() {
+  if (CARS.length) return;        // the list from a minute ago is on screen
+  listState = 'failed';
+  renderCars(activeCat);
+};
+// "Try again". __udriveRetryCars comes from the loader further down.
+function retryCars() {
+  listState = 'loading';
+  renderCars(activeCat);
+  window.__udriveRetryCars();
+}
+
+/* Tapped by the visitor: kept for the next pages. */
+function setLang(code) {
+  const l = Site.choose(code);
+  if (window.PAGE) { if (l !== PAGE.lang) location.href = PAGE.langs[l] || '/'; return; }   // each language of an airport's page has its own address
+  showLang(l);
+}
+function showLang(code) {
+  lang = code;
+  const t = T[code];
+  document.documentElement.lang = code;
+  document.documentElement.dir = code === 'ar' ? 'rtl' : 'ltr';
+  if (window.Trip) Trip.render();   // dates in words follow the language
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const k = el.dataset.i18n;
+    if (t[k] !== undefined) el.innerHTML = t[k];
+  });
+  document.querySelectorAll('[data-i18n-opt]').forEach(el => {
+    const k = el.dataset.i18nOpt;
+    if (t[k] !== undefined) el.textContent = t[k];
+  });
+  document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('on', b.dataset.lang === code));
+  ownWords();
+  Site.shown();
+  const activeTab = document.querySelector('.tab.on');
+  renderCars(activeTab ? activeTab.dataset.cat : 'all');
+  if (window.TripWords) TripWords();
+}
+/* The parts of the page the owner fills in, in the language on show. */
+function ownWords() {
+  Site.tagline(T[lang].navTagline);
+  document.querySelectorAll('.footer-place').forEach(a => {
+    if (Site.places().some(p => p.id === a.dataset.airport)) a.href = `${lang === 'en' ? '' : '/' + lang}/${a.dataset.airport === 'tia' ? 'tirana' : 'pristina'}-airport/`;
+    else a.removeAttribute('href');
+  });
+  document.getElementById('conds').innerHTML = Site.conds(lang);
+  if (window.Trip) Trip.places(T[lang]);
+}
+/* The app's list brought newer settings than the page opened with. The pop-up
+   may be open: what is chosen and typed in it stays. */
+Site.changed = () => {
+  const now = Site.lang();
+  if (now === lang) { ownWords(); if (window.BookPop) BookPop.words(); return; }
+  showLang(now);
+  if (!window.BookPop) return;
+  if (activeCar) { carLine(); calcSummary(); }
+  BookPop.words();
+};
+
+// Force Cloudinary delivery to a browser-friendly format (HEIC -> JPG/WebP).
+function toDeliveryUrl(url){
+  if (!url || typeof url !== 'string' || !url.includes('/upload/')) return url;
+  let out = url.replace(/\.(heic|heif)(\?.*)?$/i, '.jpg$2');
+  if (!/\/upload\/(f_auto|.*[,/]f_auto)/.test(out)) {
+    out = out.replace('/upload/', '/upload/f_auto,q_auto/');
+  }
+  return window.imgSize ? window.imgSize(out, 1200, true) : out;   // sharp on a phone with one car a row; the original is untouched
+}
+
+// The page is written in English; any other language goes on here (which one: Site.lang).
+if (Site.lang() !== lang) showLang(Site.lang());
+else ownWords();
+
+// Back from a car's page: the cars are there at once, on the photo last looked at.
+function backFromCar() {
+  const from = Opening.back(), row = from && rowOf(from.id);
+  if (!row) return;
+  document.querySelectorAll('.is-opening').forEach(el => el.classList.remove('is-opening'));
+  row.parentElement.classList.add('is-opening');
+  row.turnsItself = false;
+  Photos.near(row, from.i); Photos.go(row, from.i, false);
+}
+{
+  const kept = window.savedAppCars(toDeliveryUrl);
+  if (kept) { window.__udriveApplyCars(kept, true); backFromCar(); }
+}
+window.addEventListener('pageshow', e => {
+  if (!e.persisted) return;
+  /* Taken out of the phone's memory as it was: the language may have changed since. */
+  if (Site.lang() !== lang) showLang(Site.lang());
+  backFromCar();
+});
+</script>
+
+<!-- ═══ LOADS THE CAR LIST ═══ -->
+<script type="module">
+
+  // One car list: the cars come from the fleet-manager app (app-cars.js).
+  window.__udriveRetryCars = window.watchAppCars(toDeliveryUrl, window.__udriveApplyCars, window.__udriveCarsFailed);
+</script>
+
+<!-- ── BOOKING MODAL ── -->
+<div class="modal-bg" id="modal-bg">
+  <div class="modal-dark" onclick="closeModal()"></div>
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" tabindex="-1">
+    <div class="modal-in" id="modal-in">
+      <div class="modal-drag"></div>
+      <h2 class="modal-title" id="modal-title" data-i18n="mTitle">Book Your Car</h2>
+      <div class="modal-sub" id="modal-sub"></div>
+
+      <div class="modal-place">
+        <span class="f-label" id="m-loc-label"></span>
+        <div class="loc-pick" id="m-loc-pick" role="radiogroup" aria-labelledby="m-loc-label"></div>
+        <div class="loc-err" role="alert"></div>
+        <input type="hidden" id="m-loc" value="" />
+      </div>
+      <div id="trip-dates"></div>
+
+      <div class="summary" id="summary">
+        <div class="sum-row"><span class="sum-lbl" data-i18n="sumDur">Duration</span><span class="sum-val" id="s-days">—</span></div>
+        <div class="sum-row"><span class="sum-lbl" data-i18n="sumRate">Rate</span><span class="sum-val" id="s-rate">—</span></div>
+        <div class="sum-dep" id="s-dep"></div>
+      </div>
+      <div class="modal-note" data-i18n="mNote">💳 No credit card · Cash deposit · Returned instantly on key handover</div>
+    </div>
+    <button class="modal-close-btn" onclick="closeModal()" aria-label="Close">✕</button>
+    <div class="modal-cal" id="modal-cal"></div>
+    <!-- Price and button never leave the screen. -->
+    <div class="modal-foot">
+      <div class="foot-price" aria-live="polite"><b id="s-total"></b><span id="s-for"></span></div>
+      <button class="wa-book-btn" onclick="sendWA()">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+        <span id="s-send">Send on WhatsApp</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>Trip.mount();</script>
+<script src="/book-pop.js?v=1"></script>
+<script>
+// ── BOOKING MODAL LOGIC ──
+let activeCar = null;
+
+function openModal(id) {
+  activeCar = (window.CARS || []).find(c => String(c.id) === String(id));
+  if (!activeCar) return;
+  if (!window.Asked || !window.BookPop) { plainWA(activeCar); return; }
+  carLine();
+  // Default dates if blank
+  const mPd = document.getElementById('m-pd');
+  const mRd = document.getElementById('m-rd');
+  // Default week only on a blank form: a pickup the customer chose keeps its empty return.
+  if (!mPd.value && !mRd.value) { mPd.value = mPd.dataset.default || ''; mRd.value = mRd.dataset.default || ''; }
+  Trip.setLeg('');
+  calcSummary();
+  BookPop.open();
+}
+/* A file of the booking did not arrive (bad connection): the car by its name, in the same tap. */
+function plainWA(c) {
+  const t = T[lang] || T.en, slug = window.carSlug ? window.carSlug(c, CARS) : '';
+  window.open(Site.wa([t.waHello, '', t.waCar([sayCar(c), c.year].filter(Boolean).join(' ')), ...(slug ? ['', `🔗 ${location.origin}/c/${slug}`] : []), '', t.waPlease].join('\n')), '_blank');
+}
+function carLine() {
+  document.getElementById('modal-sub').textContent = `${sayCar(activeCar)} · ${activeCar.ppd > 0 ? (T[lang]||T.en).sumRateVal(activeCar.ppd) : (NO_PRICE[lang]||NO_PRICE.en)}`;
+}
+function closeModal() { BookPop.close(); }
+
+/* pd, rd: from the calendar while it is being pulled, else what stands in the form. */
+function calcSummary(pd, rd) {
+  if (!activeCar) return;
+  if (typeof pd !== 'string') { pd = document.getElementById('m-pd').value; rd = document.getElementById('m-rd').value; }
+  const t = T[lang] || T.en, priced = activeCar.ppd > 0;
+  const days = pd && rd ? Trip.count(pd, rd) : 0;
+  document.getElementById('s-days').textContent = days ? t.sumDays(days) : '—';
+  document.getElementById('s-rate').textContent = priced ? t.sumRateVal(activeCar.ppd) : (NO_PRICE[lang]||NO_PRICE.en);
+  document.getElementById('s-dep').innerHTML    = t.sumDepLine(activeCar.dep);
+  /* Without a return day it is the price of one day; without a price it says so, never 0€. */
+  BookPop.price(priced ? `${(days || 1) * activeCar.ppd}€` : (NO_PRICE[lang]||NO_PRICE.en), days ? t.sumDays(days) : priced ? t.perDay : '', priced);
+}
+
+['m-pd','m-pt','m-rd','m-rt'].forEach(id =>
+  document.getElementById(id).addEventListener('change', () => calcSummary())
+);
+
+function sendWA() {
+  if (!activeCar) return;
+  if (Trip.keepAhead()) return;                          // the day had passed: they see the new dates first
+  if (!Trip.check()) { BookPop.missing(); return; }   // marks a missing place or date in red
+  const t = T[lang] || T.en;
+  const loc = document.getElementById('m-loc').value;
+  const pd  = document.getElementById('m-pd').value;
+  const pt  = document.getElementById('m-pt').value || '00:00';
+  const rd  = document.getElementById('m-rd').value;
+  const rt  = document.getElementById('m-rt').value || '00:00';
+  const pickup = new Date(`${pd}T${pt}`);
+  const ret    = new Date(`${rd}T${rt}`);
+  if (ret <= pickup) { alert(t.alertDates); return; }
+  const days = Trip.days(pd, pt, rd, rt);
+  const total = days * activeCar.ppd;
+  const { fmtDate, fmtTime } = Trip;
+  // Short /c/<slug> link: those pages carry the car's photo for chat previews.
+  const slug = window.carSlug ? window.carSlug(activeCar, CARS) : '';
+  const link = slug ? `${location.origin}/c/${slug}` : new URL(`/car.html?car=${activeCar.id}`, location.href).href;
+  const lines = [
+    t.waHello,
+    '',
+    t.waHeader,
+    '',
+    t.waCar([sayCar(activeCar), activeCar.year].filter(Boolean).join(' ')),
+    t.waPickup(loc),
+    t.waFrom(fmtDate(pickup), fmtTime(pickup)),
+    t.waTo(fmtDate(ret), fmtTime(ret)),
+    t.waDur(days),
+    ...(activeCar.ppd > 0 ? [t.waRate(activeCar.ppd), t.waTotal(total)] : [WA_NO_PRICE[lang]||WA_NO_PRICE.en]),
+    t.waDep(activeCar.dep),
+    '',
+    `🔗 ${link}`,
+    '',
+    t.waPlease,
+  ];
+  Asked.open(Site.wa(lines.join('\n')), activeCar.id, { away: hidden => BookPop.close(hidden) });
+}
+
+// Default dates: tomorrow → +7 days
+(function setDates() {
+  const fmt = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;   // the visitor's own date, not London's
+  const today    = new Date();
+  const tomorrow = new Date(today); tomorrow.setDate(today.getDate()+1);
+  const weekOut  = new Date(today); weekOut.setDate(today.getDate()+7);
+  const mPd = document.getElementById('m-pd');
+  const mRd = document.getElementById('m-rd');
+  mPd.min = fmt(today); mRd.min = fmt(today);
+  mPd.dataset.default = fmt(tomorrow);
+  mRd.dataset.default = fmt(weekOut);
+  Trip.places(T[lang]);
+  Trip.restore();   // a trip typed earlier wins over the default week
+  // The pop-up sits below the script that applies a saved language on load,
+  // so a returning Arabic or Albanian visitor would get it in English: apply it here.
+  const t = T[lang] || T.en;
+  document.querySelectorAll('#modal-bg [data-i18n]').forEach(el => {
+    if (t[el.dataset.i18n] !== undefined) el.innerHTML = t[el.dataset.i18n];
+  });
+})();
+
+</script>
+
+</body>
+</html>

@@ -14,6 +14,8 @@
 import { mkdir, writeFile, readFile, readdir, unlink } from 'node:fs/promises';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { buildAirportPages } from './build-airport-pages.mjs';
+import './car-names.js';
 
 const ROOT = dirname(fileURLToPath(import.meta.url));
 const OUT_DIR = join(ROOT, 'c');
@@ -35,7 +37,7 @@ async function fetchAppCars() {
     if (!rows.length) return null;
     return rows.map((r, i) => ({
       id: String(r.car.id || r.rid), name: r.car.name, year: r.car.year || '', variant: r.car.variant || '',
-      ppd: Number(r.car.ppd) || 0, hidden: false,
+      ppd: Number(r.car.ppd) || 0, dep: r.car.dep == null ? 300 : Number(r.car.dep) || 0, cat: r.car.cat || 'economy', color: r.car.color || '', hidden: false,
       order: typeof r.car.order === 'number' ? r.car.order : 1e9 + i,
       imgs: r.car.imgs, desc: r.car.desc || '',
       tx: r.car.tx || '', fuel: r.car.fuel || '', seats: Number(r.car.seats) || 0,
@@ -147,6 +149,7 @@ function esc(s) {
 }
 
 function stubHtml(car, slug) {
+  car = { ...car, name: CarNames.name(car) };   // "VW Tiguan · Gri" is called VW Tiguan on every page
   const title = `${car.name} | UDrive Car Rental`;
   const ogTitle = `${car.name} | UDrive`;
   // Just the price under the title; no line at all when the car has none.
@@ -262,11 +265,16 @@ for (const car of cars) {
   await writeFile(join(OUT_DIR, `${alias}.html`), stubHtml(car, slug));
 }
 
-// Sitemap for search engines: the home page and each car on the main list.
+// The airport pages: the home page again, with the airport's own words and address.
+const airportUrls = await buildAirportPages({ root: ROOT, site: SITE, cars: cars.filter(c => c.main !== false).map(c => ({ ...c, slug: carSlug(c, cars) })) })
+  .catch(e => { console.warn('Airport pages left as they are:', e.message); return null; });
+
+// Sitemap for search engines: the home page, the airport pages and each car on the main list.
 // Link-only cars stay out (they are shared by hand, not listed). No dates in
 // it, so the hourly run only commits when the list of cars really changes.
 {
-  const urls = [`${SITE}/`, ...cars.filter(c => c.main !== false).map(c => `${SITE}/car.html?car=${carSlug(c, cars)}`)];
+  const kept = airportUrls || [...(await readFile(join(ROOT, 'sitemap.xml'), 'utf8').catch(() => '')).matchAll(/<loc>([^<]*-airport\/)<\/loc>/g)].map(m => m[1]);
+  const urls = [`${SITE}/`, ...kept, ...cars.filter(c => c.main !== false).map(c => `${SITE}/car.html?car=${carSlug(c, cars)}`)];
   await writeFile(join(ROOT, 'sitemap.xml'),
     `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `  <url><loc>${esc(u)}</loc></url>`).join('\n')}\n</urlset>\n`);
 }

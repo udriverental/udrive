@@ -1,12 +1,16 @@
 /* The home page and the airport pages: a client's words, and the questions about an airport. */
-.said { max-width: 760px; margin: 0 auto 84px; padding: 0 20px; }
-.said figure { margin: 0; padding: 30px 30px 26px; background: var(--card); border: 1px solid var(--line); border-radius: 18px; }
-.said .said-mark { display: block; height: 44px; font: 700 64px/1 'Cormorant Garamond', serif; color: var(--or); }
-.said blockquote { margin: 0; font-size: 18px; line-height: 1.65; color: var(--txt); text-wrap: pretty; }
-.said figcaption { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 13.5px; line-height: 1.5; color: var(--muted); }
-html[lang="ar"] .said .said-mark { font-family: 'Cormorant Garamond', serif; }
-html[lang="ar"] .said blockquote { line-height: 1.9; }
-@media (max-width: 559px) { .said { margin-bottom: 64px; } .said figure { padding: 24px 20px 20px; } .said blockquote { font-size: 16.5px; } }
+.said { max-width: 720px; margin: 0 auto 84px; padding: 0 20px; }
+.said figure { margin: 0; padding: 34px 44px 30px; text-align: center; background: var(--card); border: 1px solid var(--line); border-radius: 18px; }
+.said .said-mark { display: block; height: 34px; margin-bottom: 16px; font: 700 72px/1 'Cormorant Garamond', serif; color: var(--or); }
+.said blockquote { margin: 0; font-size: 17px; line-height: 1.6; color: var(--txt); }
+/* Each thought on its own, as the client wrote them. */
+.said blockquote span { display: block; text-wrap: balance; }
+.said blockquote span + span { margin-top: 12px; }
+.said figcaption { margin-top: 24px; font-size: 14px; font-weight: 600; line-height: 1.5; color: #c9c9dd; }
+.said figcaption::before { content: ''; display: block; width: 36px; height: 2px; margin: 0 auto 16px; border-radius: 2px; background: var(--or); }
+.said figcaption small { display: block; margin-top: 2px; font-size: 12.5px; font-weight: 400; color: #8f8fb0; }
+html[lang="ar"] .said blockquote { line-height: 1.8; }
+@media (max-width: 559px) { .said { margin-bottom: 64px; } .said figure { padding: 26px 22px 24px; } .said blockquote { font-size: 16px; } }
 
 .place-qa { max-width: 760px; margin: 0 auto 84px; padding: 0 20px; }
 .place-qa h2 { font-size: clamp(1.6rem, 4vw, 2.2rem); font-weight: 600; line-height: 1.2; letter-spacing: -0.01em; margin-bottom: 10px; text-wrap: balance; }

@@ -242,7 +242,7 @@
       55%     { box-shadow: 0 0 0 6px rgba(74,222,128,0); }
     }
     @media (prefers-reduced-motion: reduce) {
-      .trip-count .dot, .wa-fab { animation: none; }
+      .trip-count .dot { animation: none; }
     }
     .trip-warn {
       width: 100%; font-size: 12px; color: var(--gold-l);
@@ -399,13 +399,14 @@
       display: flex; align-items: center; justify-content: center;
       text-decoration: none;
       box-shadow: 0 4px 22px rgba(37,211,102,0.38), 0 0 0 0 rgba(37,211,102,0.14);
-      animation: wa-ring 2.8s ease-in-out infinite;
+      animation: wa-ring 2.8s ease-in-out 3;
       transition: transform 0.2s, box-shadow 0.2s;
     }
     .wa-fab:hover {
       transform: scale(1.1); animation: none;
       box-shadow: 0 8px 36px rgba(37,211,102,0.5);
     }
+    @media (prefers-reduced-motion: reduce) { .wa-fab { animation: none; } }
     @media(max-width:1299px){ .wa-fab { display: none; } }   /* it lay over Reserve; WhatsApp stays in the top bar */
     @keyframes wa-ring {
       0%,100% { box-shadow: 0 4px 22px rgba(37,211,102,0.38), 0 0 0 0 rgba(37,211,102,0.14); }
@@ -837,6 +838,9 @@ function render() {
   }).join('');
 
   setTimeout(() => grid.querySelectorAll('.fade-up').forEach(el => el.classList.add('vis')), 40);
+  /* Once a card is in, its entrance lets go of it: the rules above held it down, so under a mouse it never lifted. */
+  const came = [...grid.querySelectorAll('.car-card.fade-up')];   // these, not the ones a new drawing puts there
+  setTimeout(() => came.forEach(el => { el.classList.remove('fade-up', 'vis'); el.style.transitionDelay = ''; }), 950);
 }
 
 // ─── UPDATED LINE ───

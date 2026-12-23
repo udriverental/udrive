@@ -478,7 +478,7 @@
       display: flex; align-items: center; justify-content: center;
       text-decoration: none;
       box-shadow: 0 4px 22px rgba(37,211,102,0.38), 0 0 0 0 rgba(37,211,102,0.14);
-      animation: wa-ring 2.8s ease-in-out infinite;
+      animation: wa-ring 2.8s ease-in-out 3;
       transition: transform 0.2s, box-shadow 0.2s;
     }
     .wa-fab:hover {
@@ -517,6 +517,7 @@
     }
     /* Until the screen is wider than the car list plus the button, the floating one sat on top of
        Reserve (phones and tablets). The green button in the top bar is always on screen instead. */
+    @media (prefers-reduced-motion: reduce) { .wa-fab { animation: none; } }
     @media(max-width:1299px){ .wa-fab { display: none; } }
     /* Solid so the category stays readable on any photo. */
     .cat-economy, .cat-suv, .cat-luxury, .cat-van { background: rgba(7,7,15,0.78); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
@@ -732,6 +733,9 @@ function renderCars(cat, calm) {
   if (window.TripPrice) { Asked.draw(); TripPrice.fit(); }
   setTimeout(() => {
     grid.querySelectorAll('.fade-up').forEach(el => el.classList.add('vis'));
+    /* Once a card is in, its entrance lets go of it: the rules above held it down, so under a mouse it never lifted. */
+    const came = [...grid.querySelectorAll('.car-card.fade-up')];   // these, not the ones a new drawing puts there
+    setTimeout(() => came.forEach(el => { el.classList.remove('fade-up', 'vis'); el.style.transitionDelay = ''; }), 950);
     initAutoCycle();
     // Fetch a card's second photo only as the card nears the screen, instead
     // of pulling the second photo of every car in the fleet up front.

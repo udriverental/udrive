@@ -650,7 +650,7 @@
 </a>
 
 <script src="home-motion.js?v=1"></script>
-<script src="trip.js?v=6"></script>
+<script src="trip.js?v=7"></script>
 <script src="trip-road.js?v=1"></script>
 <script>
 // ═══════════════════════════════════
@@ -1196,6 +1196,7 @@ function calcSummary(pd, rd) {
 
 function sendWA() {
   if (!activeCar) return;
+  if (Trip.keepAhead()) return;                          // the day had passed: they see the new dates first
   if (!Trip.check()) { BookPop.missing(); return; }   // marks a missing place or date in red
   const t = T[lang] || T.en;
   const loc = document.getElementById('m-loc').value;

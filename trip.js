@@ -262,6 +262,7 @@
   window.addEventListener('pageshow', e => {
     if (!e.persisted || !el('m-pd')) return;
     restore();
+    if (keepAhead()) return;
     el('m-rd').dispatchEvent(new Event('change', { bubbles: true }));   // the page's summary follows
   });
   document.addEventListener('change', e => { if (e.target && IDS.includes(e.target.id)) save(); });
@@ -273,6 +274,28 @@
     return ms > 0 ? Math.ceil(ms / 86400000) : 0;
   }
 
-  window.Trip = { mount, places, render, restore, values, fill, check, setLoc, setLeg, choose, chosen, count, days, fmtDate, fmtTime, saved, remember, words, str: () => STR[lang()], onLeg: null };
+  // A pickup that has passed (typed, or a page left open since yesterday) becomes
+  // tomorrow, for as many days as it was. The app takes no request for days gone
+  // by, so WhatsApp opened and nothing reached it. True = the boxes just changed.
+  function ahead(pdId, rdId) {
+    const p = el(pdId), r = el(rdId);
+    if (!p || !r || !p.value || p.value >= today()) return false;
+    const t = new Date(), later = n => iso(new Date(t.getFullYear(), t.getMonth(), t.getDate() + n));
+    const n = r.value ? Math.round((fromIso(r.value) - fromIso(p.value)) / 86400000) : 0;
+    p.value = later(1);
+    if (n >= 1 && n <= 90) r.value = later(1 + n);
+    else if (r.value && r.value <= p.value) r.value = later(4);   // nonsense: the usual three days
+    return true;
+  }
+  // The same for this form, with everything on the page that follows it.
+  function keepAhead() {
+    if (!ahead('m-pd', 'm-rd')) return false;
+    render();
+    el('m-rd').dispatchEvent(new Event('change', { bubbles: true }));
+    return true;
+  }
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) keepAhead(); });
+
+  window.Trip = { ahead, keepAhead, mount, places, render, restore, values, fill, check, setLoc, setLeg, choose, chosen, count, days, fmtDate, fmtTime, saved, remember, words, str: () => STR[lang()], onLeg: null };
   // index.html calls mount() once its pop-up is in the page, car.html after it draws its form. book.html has its own boxes.
 })();

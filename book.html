@@ -38,7 +38,7 @@
 <script src="app-cars.js?v=9"></script>
 <script>Site.start();</script>
 <script src="motion.js?v=1"></script>
-<script src="trip.js?v=6"></script>
+<script src="trip.js?v=7"></script>
 <script src="visit.js?v=1" defer></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -899,6 +899,7 @@ function reserve(id) {
   const c = CARS.find(x => String(x.id) === String(id));
   if (!c) return;
   const t = tt();
+  if (keepAhead()) return;                      // the day had passed: they see the new dates and cars first
   if (!rangeValid()) { alert(t.fillDates); return; }
   const loc = val('b-loc');
   if (!loc) { alert(Site.airports(Site.places(mine)) ? t.fillLoc : t.fillPlace); locSel.focus(); return; }
@@ -954,8 +955,10 @@ function syncAskLinks() {
 /* ─── THE SAME TRIP ON EVERY PAGE ───
    What is chosen here is kept where the home page and a car's page keep it
    (trip.js), so a car opened from this list has these dates and airport. */
+let picked = false;                             // these days are the visitor's, not the ones this page fills in
 function rememberTrip(chosen) {
   if (!rangeValid()) return;
+  if (chosen === true) picked = true;
   /* Days they set here, or came with, are their trip: the home page then shows its price on every car. The days this page fills in by itself are not. */
   const was = Trip.saved() || {}, own = chosen === true || (was.own && was['m-pd'] === val('b-pd') && was['m-rd'] === val('b-rd'));
   Trip.remember({ ...(own ? { own: 1 } : {}), 'm-loc': val('b-loc'), 'm-pd': val('b-pd'), 'm-pt': val('b-pt') || '00:00', 'm-rd': val('b-rd'), 'm-rt': val('b-rt') || '00:00' });
@@ -974,7 +977,7 @@ function syncAddress() {
 // Back from a car whose dates were changed there, with this page kept by the browser as it was.
 window.addEventListener('pageshow', e => {
   if (!e.persisted) return;
-  fillTrip(); render(); syncAskLinks(); syncAddress();
+  fillTrip(); if (!keepAhead()) { render(); syncAskLinks(); syncAddress(); }
 });
 
 // ─── INPUTS ───
@@ -982,6 +985,16 @@ window.addEventListener('pageshow', e => {
   document.getElementById(id).addEventListener('change', () => { render(); syncAskLinks(); rememberTrip(true); syncAddress(); })
 );
 locSel.addEventListener('change', () => { mine = locSel.value; rememberTrip(); syncAddress(); });
+
+// A pickup in the past never stays: looked at when a date box is left, when the
+// page is opened again and before Reserve (Trip.ahead).
+function keepAhead() {
+  if (!Trip.ahead('b-pd', 'b-rd')) return false;
+  render(); syncAskLinks(); rememberTrip(picked); syncAddress();
+  return true;
+}
+['b-pd', 'b-rd'].forEach(id => document.getElementById(id).addEventListener('blur', keepAhead));
+document.addEventListener('visibilitychange', () => { if (!document.hidden) keepAhead(); });
 
 // Defaults: tomorrow 10:00 → +3 days 10:00
 function setDates() {
@@ -1001,6 +1014,7 @@ function startTrip() { setDates(); fillTrip(); }
 function fillTrip() {
   const t = Trip.saved();
   if (!t) return;
+  if (t.own && t['m-pd']) picked = true;
   if (t['m-loc']) setPlace(t['m-loc']);
   if (t['m-pd']) [['b-pd', 'm-pd'], ['b-pt', 'm-pt'], ['b-rd', 'm-rd'], ['b-rt', 'm-rt']].forEach(([id, k]) => { if (t[k]) document.getElementById(id).value = t[k]; });
 }

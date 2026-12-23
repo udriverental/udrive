@@ -39,7 +39,7 @@
    on it, so the photo they tapped has somewhere to grow (Opening, motion.js). */
 try { if (sessionStorage.getItem('udriveOpen')) { const l = document.createElement('link'); l.rel = 'expect'; l.href = '#car-ready'; l.setAttribute('blocking', 'render'); document.head.append(l); } } catch {}
 </script>
-<script src="trip.js?v=6"></script>
+<script src="trip.js?v=7"></script>
 <script src="trip-road.js?v=1"></script>
 <script src="good-to-know.js?v=2"></script>
 <script src="visit.js?v=1" defer></script>
@@ -1077,6 +1077,7 @@ try { if (sessionStorage.getItem('udriveOpen')) { const l = document.createEleme
     const rd  = document.getElementById('m-rd').value;
     const rt  = document.getElementById('m-rt').value || '00:00';
     const t = T[lang] || T.en;
+    if (Trip.keepAhead()) return;   // the day had passed: they see the new dates first
     if (!Trip.check()) return;   // marks a missing place or date in red
     const pickup = new Date(`${pd}T${pt}`);
     const ret    = new Date(`${rd}T${rt}`);

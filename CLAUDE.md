@@ -10,7 +10,7 @@ UDrive's car rental website. Plain HTML, CSS and JavaScript, no framework and no
 - `trip.js`: the date picker. `motion.js` and `home-motion.js`: what moves. `good-to-know.js`: the end of a car link sent to a client. `visit.js`: counts visits by country only.
 - **Made by a GitHub job, never edited by hand:** `c/` (the pages behind WhatsApp link previews), `sitemap.xml`, `site-settings.js`, and the airport pages `tirana-airport/`, `pristina-airport/`, `sq/`, `ar/`. To change them, change `build-share-pages.mjs`, and for the airport pages `build-airport-pages.mjs` (their words) or `index.html` (they are made from it).
 - `make-og-images.mjs`: run by hand to redraw the preview pictures of the home and dates pages.
-- Retired: `admin.html`, `migrate.html`, `SETUP.md`.
+- Retired: `admin.html` (only a notice), and `cars/`, the photos of the first website: no page uses them.
 
 ## How to work here
 - **Start from the live version.** The job pushes here on its own and this folder is often far behind: `git fetch`, then work in a temporary worktree of `origin/main`. Run `git pull --rebase` before pushing.
